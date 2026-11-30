@@ -1,0 +1,23 @@
+{
+  "name": "gpxed-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GPX-editoren som app (Capacitor): web/ fra repoets rod med native åbn/gem",
+  "scripts": {
+    "web": "node scripts/kopier-web.mjs",
+    "sync": "npm run web && cap sync",
+    "postinstall": "node scripts/patch-dialoger.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.5.2",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.5.2",
+    "@capacitor/filesystem": "8.1.4",
+    "@capacitor/ios": "8.5.2",
+    "@capacitor/share": "8.0.3",
+    "@capawesome/capacitor-file-picker": "8.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.5.2"
+  }
+}

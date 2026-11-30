@@ -1,0 +1,75 @@
+# Bygning af GPX-editor-appen i Codemagic (https://codemagic.io).
+# Appen ligger i mappen mobile/ og bygges af web/. Hvert script starter i repoets rod.
+# Bygninger startes manuelt i Codemagic (ingen automatiske triggers).
+# Opsætningen følger MitSpors codemagic.yaml.
+
+workflows:
+  android-test:
+    name: Android-testversion (APK)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      node: 22
+      java: 21
+    scripts:
+      - name: Installér npm-pakker
+        script: |
+          cd mobile
+          npm ci
+      - name: Byg www/ og kopiér ind i Android-projektet
+        script: |
+          cd mobile
+          npm run web
+          npx cap sync android
+      - name: Byg debug-APK
+        script: |
+          cd mobile/android
+          ./gradlew assembleDebug
+    artifacts:
+      # Debug-APK'en er signeret med en midlertidig testnøgle og kan
+      # installeres direkte på en Android-telefon (ikke til Google Play).
+      - mobile/android/app/build/outputs/apk/debug/*.apk
+
+  ios-adhoc:
+    name: iOS-testversion (ad hoc, til Diawi)
+    # Kræver, at app-id'et dk.rpix.gpxed er oprettet hos Apple (Identifiers),
+    # og at test-iPhonerne er registreret. Kun registrerede enheder kan
+    # installere bygningen.
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    integrations:
+      # Samme API-nøgle som MitSpor (Personal Account → Integrations → Developer Portal)
+      app_store_connect: mitspor
+    environment:
+      node: 22
+      xcode: 26.6
+      groups:
+        # CERTIFICATE_PRIVATE_KEY: den private nøgle til Apple Distribution-certifikatet
+        - mitspor_ios
+    scripts:
+      - name: Installér npm-pakker
+        script: |
+          cd mobile
+          npm ci
+      - name: Byg www/ og kopiér ind i iOS-projektet
+        script: |
+          cd mobile
+          npm run web
+          npx cap sync ios
+      - name: Hent certifikat og profil fra Apple
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files dk.rpix.gpxed --type IOS_APP_ADHOC --strict-match-identifier --create
+          keychain add-certificates
+      - name: Brug signeringsprofilen i Xcode-projektet
+        script: xcode-project use-profiles
+      - name: Sæt build-nummer
+        script: |
+          cd mobile/ios/App
+          agvtool new-version -all "$((1000 + BUILD_NUMBER))"
+      - name: Byg IPA
+        script: |
+          xcode-project build-ipa --project mobile/ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log

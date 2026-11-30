@@ -6,5 +6,3 @@
 *.mobileprovision
 local.properties
 node_modules/
-mobile/android/
-mobile/ios/
