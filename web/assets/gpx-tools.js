@@ -297,6 +297,9 @@ window.GpxTools = (function () {
         options = options || {};
         var proxyUrl = options.proxyUrl || "elevation-proxy.php";
         var onProgress = options.onProgress || function () {};
+        // Appen kalder Open Topo Data direkte via native HTTP (ingen CORS)
+        // og sender sin egen fetch-funktion med. Afviger fra MitSpor.
+        var doFetch = options.fetch || function (url) { return fetch(url); };
         var points = allPoints(gpx);
         var CHUNK_SIZE = 100;
         var elevations = [];
@@ -308,7 +311,7 @@ window.GpxTools = (function () {
             var chunk = points.slice(i, i + CHUNK_SIZE);
             var locations = chunk.map(function (p) { return p.lat + "," + p.lon; }).join("|");
 
-            return fetch(proxyUrl + "?locations=" + locations)
+            return doFetch(proxyUrl + "?locations=" + locations)
                 .then(function (res) {
                     if (!res.ok) throw new Error("API'et svarede med fejl " + res.status);
                     return res.json();

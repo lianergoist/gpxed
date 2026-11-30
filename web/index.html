@@ -6,41 +6,53 @@
 <link rel="icon" type="image/svg+xml" href="grafik/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="grafik/favicon-32.png">
 <title>GPX-editor</title>
+<link rel="alternate" hreflang="da" href="https://rpix.dk/gpxed/web/?lang=da">
+<link rel="alternate" hreflang="en" href="https://rpix.dk/gpxed/web/?lang=en">
+<link rel="alternate" hreflang="de" href="https://rpix.dk/gpxed/web/?lang=de">
+<link rel="alternate" hreflang="fr" href="https://rpix.dk/gpxed/web/?lang=fr">
+<link rel="alternate" hreflang="es" href="https://rpix.dk/gpxed/web/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://rpix.dk/gpxed/web/">
 <meta name="description" content="Åbn en GPX-fil fra din enhed, redigér den på kortet, og gem den igen. Filen forlader ikke din enhed.">
 
 <script src="assets/tema.js?v=1"></script>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
 <link rel="stylesheet" href="style.css?v=1" />
-<link rel="stylesheet" href="lokal.css?v=1" />
+<link rel="stylesheet" href="lokal.css?v=3" />
 </head>
 <body>
 
 <div id="toolbar">
-  <div class="toolbar-group tool-group" role="group" aria-label="Fil">
-    <button id="btn-open" title="Åbn en GPX-fil fra enheden (Ctrl+O)" aria-label="Åbn"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="btn-text">Åbn</span></button>
-    <button id="btn-new" title="Tegn en ny rute" aria-label="Ny"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6"/><path d="M9 15h6"/></svg><span class="btn-text">Ny</span></button>
+  <div class="toolbar-group tool-group" role="group" aria-label="Fil" data-i18n-attr="aria-label">
+    <button id="btn-open" title="Åbn en GPX-fil fra enheden (Ctrl+O)" aria-label="Åbn" data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="btn-text" data-i18n>Åbn</span></button>
+    <button id="btn-new" title="Tegn en ny rute" aria-label="Ny" data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6"/><path d="M9 15h6"/></svg><span class="btn-text" data-i18n>Ny</span></button>
   </div>
 
-  <div class="toolbar-group tool-group" role="group" aria-label="Redigering">
-    <button id="btn-save-server" title="Gem filen på enheden (Ctrl+S)" aria-label="Gem" disabled><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg><span class="btn-text">Gem</span></button>
-    <button id="btn-undo" title="Fortryd (Ctrl+Z)" aria-label="Fortryd" disabled><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span class="btn-text">Fortryd</span></button>
-    <button id="btn-redo" title="Gendan (Ctrl+Y)" aria-label="Gendan" disabled><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span class="btn-text">Gendan</span></button>
+  <div class="toolbar-group tool-group" role="group" aria-label="Redigering" data-i18n-attr="aria-label">
+    <button id="btn-save-server" title="Gem filen på enheden (Ctrl+S)" aria-label="Gem" disabled data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg><span class="btn-text" data-i18n>Gem</span></button>
+    <button id="btn-undo" title="Fortryd (Ctrl+Z)" aria-label="Fortryd" disabled data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span class="btn-text" data-i18n>Fortryd</span></button>
+    <button id="btn-redo" title="Gendan (Ctrl+Y)" aria-label="Gendan" disabled data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span class="btn-text" data-i18n>Gendan</span></button>
   </div>
 
   <div class="toolbar-group toolbar-group-help">
+    <!-- Sprog: knappen viser koden; den usynlige select ovenpå åbner listen. -->
+    <label class="lang-picker" title="Language · Sprog · Sprache · Langue · Idioma">
+      <svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+      <span id="lang-code" aria-hidden="true">DA</span>
+      <select id="lang-select" aria-label="Language"></select>
+    </label>
     <div class="menu-wrap">
-      <button id="btn-menu" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="editor-menu"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><span class="btn-text">Menu</span></button>
+      <button id="btn-menu" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="editor-menu" data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><span class="btn-text" data-i18n>Menu</span></button>
       <div id="editor-menu" class="editor-menu" role="menu" hidden>
-        <button type="button" role="menuitem" data-menu="saveas">Gem som …</button>
-        <button type="button" role="menuitem" data-menu="share" hidden>Del filen …</button>
+        <button type="button" role="menuitem" data-menu="saveas" data-i18n>Gem som …</button>
+        <button type="button" role="menuitem" data-menu="share" hidden data-i18n>Del filen …</button>
         <div class="editor-menu-sep" role="separator"></div>
-        <button type="button" role="menuitem" data-menu="meta">Rediger metadata</button>
-        <button type="button" role="menuitem" data-menu="strip">Slet datafelter</button>
-        <button type="button" role="menuitem" data-menu="ele">Rediger højdedata</button>
-        <button type="button" role="menuitem" data-menu="thin">Udtynd punkter</button>
+        <button type="button" role="menuitem" data-menu="meta" data-i18n>Rediger metadata</button>
+        <button type="button" role="menuitem" data-menu="strip" data-i18n>Slet datafelter</button>
+        <button type="button" role="menuitem" data-menu="ele" data-i18n>Rediger højdedata</button>
+        <button type="button" role="menuitem" data-menu="thin" data-i18n>Udtynd punkter</button>
         <div class="editor-menu-sep" role="separator"></div>
-        <button type="button" role="menuitem" data-menu="help">Hjælp</button>
-        <button type="button" role="menuitem" data-menu="about">Om editoren</button>
+        <button type="button" role="menuitem" data-menu="help" data-i18n>Hjælp</button>
+        <button type="button" role="menuitem" data-menu="about" data-i18n>Om editoren</button>
       </div>
     </div>
   </div>
@@ -49,176 +61,176 @@
 <!-- Filens titel, antal punkter og længde, og under dem den seneste besked. -->
 <div id="route-title-bar">
   <div class="route-title-line">
-    <strong id="route-title-kind">Fil:</strong> <span id="route-title-label" class="truncate">—</span>
+    <strong id="route-title-kind" data-i18n>Fil:</strong> <span id="route-title-label" class="truncate">—</span>
     <span id="route-stats"></span>
   </div>
   <div id="status" role="status"></div>
 </div>
 
 <dialog id="edit-meta-dialog" class="modal-dialog">
-  <button type="button" id="edit-meta-dialog-close" class="modal-close" aria-label="Luk">&times;</button>
-  <h2 id="edit-meta-heading">Rediger metadata</h2>
+  <button type="button" id="edit-meta-dialog-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
+  <h2 id="edit-meta-heading" data-i18n>Rediger metadata</h2>
   <div id="edit-meta-errors" class="modal-errors" hidden></div>
   <div id="meta-panel">
     <label>
-      Titel
-      <input type="text" id="meta-title" maxlength="200" placeholder="Rutens titel">
+      <span data-i18n>Titel</span>
+      <input type="text" id="meta-title" maxlength="200" placeholder="Rutens titel" data-i18n-attr="placeholder">
     </label>
     <label>
-      Beskrivelse
-      <textarea id="meta-description" placeholder="Valgfri beskrivelse"></textarea>
+      <span data-i18n>Beskrivelse</span>
+      <textarea id="meta-description" placeholder="Valgfri beskrivelse" data-i18n-attr="placeholder"></textarea>
     </label>
-    <p class="thin-hint">Titlen skrives i filens &lt;metadata&gt; og som navn på det første spor eller den første rute. Beskrivelsen skrives i &lt;metadata&gt;. Du kan fortryde, og intet gemmes, før du trykker Gem.</p>
+    <p class="thin-hint" data-i18n>Titlen skrives i filens &lt;metadata&gt; og som navn på det første spor eller den første rute. Beskrivelsen skrives i &lt;metadata&gt;. Du kan fortryde, og intet gemmes, før du trykker Gem.</p>
   </div>
-  <button type="button" id="btn-save-meta-dialog" class="btn btn-primary">Anvend</button>
+  <button type="button" id="btn-save-meta-dialog" class="btn btn-primary" data-i18n>Anvend</button>
 </dialog>
 
 <div id="map"></div>
 
 <!-- Vises, når en fil trækkes ind over siden. -->
-<div id="drop-overlay" hidden><div>Slip GPX-filen for at åbne den</div></div>
+<div id="drop-overlay" hidden><div data-i18n>Slip GPX-filen for at åbne den</div></div>
 
 <!-- Markerings-tilstand: vises, når en strækning er markeret. -->
 <div id="selection-bar" class="selection-bar" hidden>
   <span id="selection-summary" class="selection-summary"></span>
   <div class="selection-buttons">
-    <button type="button" id="btn-selection-stats">Statistik</button>
-    <button type="button" id="btn-selection-save">Gem som ny fil</button>
-    <button type="button" id="btn-selection-delete" class="selection-delete">Slet</button>
-    <button type="button" id="btn-selection-clear" class="selection-clear" aria-label="Ryd markeringen" title="Ryd markeringen">&times;</button>
+    <button type="button" id="btn-selection-stats" data-i18n>Statistik</button>
+    <button type="button" id="btn-selection-save" data-i18n>Gem som ny fil</button>
+    <button type="button" id="btn-selection-delete" class="selection-delete" data-i18n>Slet</button>
+    <button type="button" id="btn-selection-clear" class="selection-clear" aria-label="Ryd markeringen" title="Ryd markeringen" data-i18n-attr="title,aria-label">&times;</button>
   </div>
 </div>
 
 <dialog id="selection-stats-dialog" class="modal-dialog">
-  <button type="button" id="selection-stats-close" class="modal-close" aria-label="Luk">&times;</button>
-  <h2>Statistik for markeringen</h2>
+  <button type="button" id="selection-stats-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
+  <h2 data-i18n>Statistik for markeringen</h2>
   <dl id="selection-stats" class="ele-stats"></dl>
-  <p class="thin-hint">Tid og hastighed kræver tidsstempler i filen. Afstanden regnes ikke mellem to segmenter.</p>
+  <p class="thin-hint" data-i18n>Tid og hastighed kræver tidsstempler i filen. Afstanden regnes ikke mellem to segmenter.</p>
 </dialog>
 
 <dialog id="point-info-dialog" class="modal-dialog">
-  <button type="button" id="point-info-close" class="modal-close" aria-label="Luk">&times;</button>
-  <h2>Info om punktet</h2>
+  <button type="button" id="point-info-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
+  <h2 data-i18n>Info om punktet</h2>
   <dl id="point-info" class="ele-stats"></dl>
-  <p class="thin-hint">Afstanden måles langs ruten og regnes ikke mellem to segmenter. Tid og hastighed kræver tidsstempler i filen.</p>
+  <p class="thin-hint" data-i18n>Afstanden måles langs ruten og regnes ikke mellem to segmenter. Tid og hastighed kræver tidsstempler i filen.</p>
 </dialog>
 
 <dialog id="save-selection-dialog" class="modal-dialog">
-  <button type="button" id="save-selection-close" class="modal-close" aria-label="Luk">&times;</button>
-  <h2>Gem som ny fil</h2>
+  <button type="button" id="save-selection-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
+  <h2 data-i18n>Gem som ny fil</h2>
   <div id="save-selection-errors" class="modal-errors" hidden></div>
   <div id="save-selection-form" class="modal-dialog-body">
     <p id="save-selection-text" class="thin-hint"></p>
     <label>
-      Titel
+      <span data-i18n>Titel</span>
       <input type="text" id="save-selection-title" maxlength="200">
     </label>
   </div>
-  <button type="button" id="btn-save-selection" class="btn btn-primary"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Gem som ny fil</button>
+  <button type="button" id="btn-save-selection" class="btn btn-primary"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> <span data-i18n>Gem som ny fil</span></button>
 </dialog>
 
 <!-- Opdel-tilstand: vises, mens tilstanden er valgt. -->
 <div id="split-bar" class="selection-bar" hidden>
   <span id="split-summary" class="selection-summary"></span>
   <div class="selection-buttons">
-    <button type="button" id="btn-split-segments">Opdel ved filens spor</button>
-    <button type="button" id="btn-split-save">Gem etaperne</button>
-    <button type="button" id="btn-split-clear" class="selection-clear" aria-label="Fjern alle delepunkter" title="Fjern alle delepunkter">&times;</button>
+    <button type="button" id="btn-split-segments" data-i18n>Opdel ved filens spor</button>
+    <button type="button" id="btn-split-save" data-i18n>Gem etaperne</button>
+    <button type="button" id="btn-split-clear" class="selection-clear" aria-label="Fjern alle delepunkter" title="Fjern alle delepunkter" data-i18n-attr="title,aria-label">&times;</button>
   </div>
 </div>
 
 <dialog id="split-dialog" class="modal-dialog">
-  <button type="button" id="split-close" class="modal-close" aria-label="Luk">&times;</button>
-  <h2>Gem etaperne som filer</h2>
+  <button type="button" id="split-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
+  <h2 data-i18n>Gem etaperne som filer</h2>
   <div id="split-errors" class="modal-errors" hidden></div>
   <div id="split-form" class="modal-dialog-body">
-    <p class="thin-hint">Hver etape gemmes som sin egen GPX-fil. Waypoints kommer med i den etape, de ligger nærmest. Den fil, du redigerer, ændres ikke.</p>
+    <p class="thin-hint" data-i18n>Hver etape gemmes som sin egen GPX-fil. Waypoints kommer med i den etape, de ligger nærmest. Den fil, du redigerer, ændres ikke.</p>
     <ol id="split-stage-list" class="split-stage-list"></ol>
   </div>
-  <button type="button" id="btn-split-confirm" class="btn btn-primary"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Gem etaperne</button>
+  <button type="button" id="btn-split-confirm" class="btn btn-primary"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> <span data-i18n>Gem etaperne</span></button>
 </dialog>
 
 <dialog id="insert-waypoint-dialog" class="modal-dialog">
-  <button type="button" id="insert-waypoint-dialog-close" class="modal-close" aria-label="Luk">&times;</button>
-  <h2 id="insert-waypoint-dialog-title">Indsæt waypoint</h2>
+  <button type="button" id="insert-waypoint-dialog-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
+  <h2 id="insert-waypoint-dialog-title" data-i18n>Indsæt waypoint</h2>
   <div id="insert-waypoint-errors" class="modal-errors" hidden></div>
   <div class="modal-dialog-body">
     <label>
-      Navn
-      <input type="text" id="insert-waypoint-name" maxlength="200" placeholder="Navn på waypointet">
+      <span data-i18n>Navn</span>
+      <input type="text" id="insert-waypoint-name" maxlength="200" placeholder="Navn på waypointet" data-i18n-attr="placeholder">
     </label>
     <label>
-      Beskrivelse
-      <textarea id="insert-waypoint-desc" placeholder="Valgfri beskrivelse"></textarea>
+      <span data-i18n>Beskrivelse</span>
+      <textarea id="insert-waypoint-desc" placeholder="Valgfri beskrivelse" data-i18n-attr="placeholder"></textarea>
     </label>
   </div>
-  <button type="button" id="btn-save-insert-waypoint" class="btn btn-primary">Anvend</button>
-  <button type="button" id="btn-links-insert-waypoint" class="link-btn" hidden>🔗 Links og billeder</button>
-  <button type="button" id="btn-delete-insert-waypoint" class="link-btn danger" hidden>🗑 Slet waypoint</button>
+  <button type="button" id="btn-save-insert-waypoint" class="btn btn-primary" data-i18n>Anvend</button>
+  <button type="button" id="btn-links-insert-waypoint" class="link-btn" hidden data-i18n>🔗 Links og billeder</button>
+  <button type="button" id="btn-delete-insert-waypoint" class="link-btn danger" hidden data-i18n>🗑 Slet waypoint</button>
 </dialog>
 
 <dialog id="thin-dialog" class="modal-dialog">
-  <button type="button" id="thin-dialog-close" class="modal-close" aria-label="Luk">&times;</button>
-  <h2 id="thin-dialog-heading">Mange punkter</h2>
+  <button type="button" id="thin-dialog-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
+  <h2 id="thin-dialog-heading" data-i18n>Mange punkter</h2>
   <p id="thin-dialog-text"></p>
-  <p class="thin-hint">Udtynding fjerner punkter på lige strækninger og bevarer sving, slingrende stier og bakker. Let, Middel og Kraftig tillader 2, 5 og 10 meters afvigelse. Der bliver højst 50 m og 60 sekunder mellem de punkter, der er tilbage. Du kan fortryde, og intet gemmes, før du trykker Gem.</p>
+  <p class="thin-hint" data-i18n>Udtynding fjerner punkter på lige strækninger og bevarer sving, slingrende stier og bakker. Let, Middel og Kraftig tillader 2, 5 og 10 meters afvigelse. Der bliver højst 50 m og 60 sekunder mellem de punkter, der er tilbage. Du kan fortryde, og intet gemmes, før du trykker Gem.</p>
   <div class="thin-buttons">
-    <button type="button" class="btn-primary" data-thin-tolerance="2">Let</button>
-    <button type="button" class="btn-primary" data-thin-tolerance="5">Middel</button>
-    <button type="button" class="btn-primary" data-thin-tolerance="10">Kraftig</button>
+    <button type="button" class="btn-primary" data-thin-tolerance="2" data-i18n>Let</button>
+    <button type="button" class="btn-primary" data-thin-tolerance="5" data-i18n>Middel</button>
+    <button type="button" class="btn-primary" data-thin-tolerance="10" data-i18n>Kraftig</button>
   </div>
-  <button type="button" id="thin-dialog-skip" class="link-btn thin-skip">Fortsæt uden at udtynde</button>
+  <button type="button" id="thin-dialog-skip" class="link-btn thin-skip" data-i18n>Fortsæt uden at udtynde</button>
 </dialog>
 
 <dialog id="strip-dialog" class="modal-dialog">
-  <button type="button" id="strip-dialog-close" class="modal-close" aria-label="Luk">&times;</button>
-  <h2>Slet datafelter</h2>
-  <p class="thin-hint">De datafelter, filen indeholder. Slet fjerner feltets data fra selve filen. Du kan fortryde, og intet gemmes, før du trykker Gem.</p>
+  <button type="button" id="strip-dialog-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
+  <h2 data-i18n>Slet datafelter</h2>
+  <p class="thin-hint" data-i18n>De datafelter, filen indeholder. Slet fjerner feltets data fra selve filen. Du kan fortryde, og intet gemmes, før du trykker Gem.</p>
   <ul id="strip-list" class="data-fields-list"></ul>
 </dialog>
 
 <dialog id="ele-dialog" class="modal-dialog">
-  <button type="button" id="ele-dialog-close" class="modal-close" aria-label="Luk">&times;</button>
-  <h2>Rediger højdedata</h2>
+  <button type="button" id="ele-dialog-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
+  <h2 data-i18n>Rediger højdedata</h2>
   <div id="ele-errors" class="modal-errors" hidden></div>
   <dl id="ele-stats" class="ele-stats"></dl>
-  <p class="thin-hint">"Hent fra internettet" slår højden op for hvert punkt i en højdemodel (SRTM, 30 m opløsning, via Open Topo Data) og overskriver de højder, filen har. Punkternes koordinater sendes til Open Topo Data. Det tager cirka et sekund pr. 100 punkter. Du kan fortryde, og intet gemmes, før du trykker Gem.</p>
+  <p class="thin-hint" data-i18n>"Hent fra internettet" slår højden op for hvert punkt i en højdemodel (SRTM, 30 m opløsning, via Open Topo Data) og overskriver de højder, filen har. Punkternes koordinater sendes til Open Topo Data. Det tager cirka et sekund pr. 100 punkter. Du kan fortryde, og intet gemmes, før du trykker Gem.</p>
   <div class="thin-buttons">
-    <button type="button" class="btn-primary" id="ele-fetch">Hent fra internettet</button>
-    <button type="button" class="btn-primary btn-danger" id="ele-delete" hidden>Slet højdedata</button>
+    <button type="button" class="btn-primary" id="ele-fetch" data-i18n>Hent fra internettet</button>
+    <button type="button" class="btn-primary btn-danger" id="ele-delete" hidden data-i18n>Slet højdedata</button>
   </div>
   <p id="ele-status" class="thin-hint" hidden></p>
 </dialog>
 
 <dialog id="edit-images-dialog" class="modal-dialog images-dialog">
-  <button type="button" id="edit-images-dialog-close" class="modal-close" aria-label="Luk">&times;</button>
-  <h2 id="edit-images-dialog-title">Links og billeder</h2>
+  <button type="button" id="edit-images-dialog-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
+  <h2 id="edit-images-dialog-title" data-i18n>Links og billeder</h2>
   <div id="edit-images-errors" class="modal-errors" hidden></div>
   <div class="modal-dialog-body">
     <label>
-      Titel
-      <input type="text" id="edit-images-waypoint-name" maxlength="200" placeholder="Navn på waypointet">
+      <span data-i18n>Titel</span>
+      <input type="text" id="edit-images-waypoint-name" maxlength="200" placeholder="Navn på waypointet" data-i18n-attr="placeholder">
     </label>
     <label>
-      Beskrivelse
-      <textarea id="edit-images-waypoint-desc" rows="3" placeholder="Valgfri beskrivelse"></textarea>
+      <span data-i18n>Beskrivelse</span>
+      <textarea id="edit-images-waypoint-desc" rows="3" placeholder="Valgfri beskrivelse" data-i18n-attr="placeholder"></textarea>
     </label>
-    <p class="images-dialog-hint">Waypointets &lt;link&gt;-felter. Links til billeder på nettet vises som miniaturer. Træk i <strong>⠿</strong> for at ændre rækkefølgen.</p>
+    <p class="images-dialog-hint" data-i18n>Waypointets &lt;link&gt;-felter. Links til billeder på nettet vises som miniaturer. Træk i ⠿ for at ændre rækkefølgen.</p>
     <ul id="edit-images-list" class="images-sortable-list"></ul>
     <div class="images-dialog-add-actions">
-      <button type="button" id="btn-add-link" class="link-btn">🔗 Tilføj link</button>
+      <button type="button" id="btn-add-link" class="link-btn" data-i18n>🔗 Tilføj link</button>
     </div>
   </div>
-  <button type="button" id="btn-save-edit-images" class="btn btn-primary">Anvend</button>
-  <button type="button" id="btn-delete-edit-images-waypoint" class="link-btn danger" hidden>🗑 Slet waypoint</button>
+  <button type="button" id="btn-save-edit-images" class="btn btn-primary" data-i18n>Anvend</button>
+  <button type="button" id="btn-delete-edit-images-waypoint" class="link-btn danger" hidden data-i18n>🗑 Slet waypoint</button>
 </dialog>
 
 <dialog id="about-dialog">
   <div class="dialog-header">
-    <h2>Om editoren</h2>
-    <button type="button" id="about-dialog-close" class="close-btn" aria-label="Luk">&times;</button>
+    <h2 data-i18n>Om editoren</h2>
+    <button type="button" id="about-dialog-close" class="close-btn" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
   </div>
-  <div class="dialog-content">
+  <div class="dialog-content" data-i18n-html="@about">
     <p>En GPX-editor, der arbejder direkte på filer på din egen enhed. Du åbner en GPX-fil, redigerer den på kortet og gemmer den igen. Filen bliver på din enhed og sendes ikke til nogen server.</p>
     <p>Kortet hentes fra OpenStreetMap. Bruger du "Hent fra internettet" under højdedata, sendes punkternes koordinater til Open Topo Data for at slå højderne op.</p>
     <p>Editoren er en udgave af GPX-editoren fra <a href="https://mitspor.dk" target="_blank" rel="noopener">MitSpor</a>, hvor du også kan gemme, vise og dele dine ruter.</p>
@@ -227,15 +239,15 @@
 
 <dialog id="help-dialog">
   <div class="dialog-header">
-    <h2>Hjælp</h2>
-    <button id="btn-close-help" class="close-btn" title="Luk">✖</button>
+    <h2 data-i18n>Hjælp</h2>
+    <button id="btn-close-help" class="close-btn" title="Luk" data-i18n-attr="title">✖</button>
   </div>
-  <div class="dialog-content">
+  <div class="dialog-content" data-i18n-html="@help">
     <h3>Åbn og gem</h3>
     <ul>
-      <li><strong>Åbn:</strong> vælg en GPX-fil på enheden. På en computer kan du også trække filen ind på kortet.</li>
+      <li data-help="open"><strong>Åbn:</strong> vælg en GPX-fil på enheden. På en computer kan du også trække filen ind på kortet.</li>
       <li><strong>Ny:</strong> start en tom rute. Klik på kortet for at placere punkter ét efter ét.</li>
-      <li><strong>Gem:</strong> gemmer filen på enheden. I Chrome og Edge på en computer gemmes den direkte oven i den fil, du åbnede. I andre browsere og på telefoner hentes den som en ny fil (en download).</li>
+      <li data-help="save"><strong>Gem:</strong> gemmer filen på enheden. I Chrome og Edge på en computer gemmes den direkte oven i den fil, du åbnede. I andre browsere og på telefoner hentes den som en ny fil (en download).</li>
       <li><strong>Gem som …</strong> og <strong>Del filen …</strong> i menuen (☰) gemmer under et nyt navn eller sender filen til en anden app, fx Filer på iPhone.</li>
       <li>Knappen Gem er rød, når der er ugemte ændringer. Editoren husker også dine ugemte ændringer i browseren, så du kan få dem tilbage, hvis siden lukkes ved et uheld.</li>
       <li>Alle øvrige data i filen (puls, kadence osv.) bevares uændret, når du gemmer.</li>
@@ -286,13 +298,19 @@
   </div>
 </dialog>
 
-<script src="config.js?v=1"></script>
+<script src="config.js?v=3"></script>
+<script src="i18n.js?v=1"></script>
+<script src="i18n/en.js?v=2"></script>
+<script src="i18n/de.js?v=2"></script>
+<script src="i18n/fr.js?v=2"></script>
+<script src="i18n/es.js?v=2"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/leaflet-path-drag/index.js"></script>
+<script src="tilecache.js?v=1"></script>
 <script src="vendor/sortablejs/Sortable.min.js"></script>
 <script src="assets/gpx-field-labels.js?v=1"></script>
-<script src="assets/gpx-tools.js?v=1"></script>
+<script src="assets/gpx-tools.js?v=2"></script>
 <script src="fil.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

@@ -54,13 +54,17 @@
   function setRouteTitleLabel(title) {
     const label = el("route-title-label");
     if (!label) return;
-    label.textContent = title || "Ny rute (ikke gemt endnu)";
+    label.textContent = title || t("Ny rute (ikke gemt endnu)");
     label.title = title || "";
-    document.title = (title ? title + " – " : "") + "GPX-editor";
+    document.title = (title ? title + " – " : "") + t("GPX-editor");
   }
   let idCounter = 1;
 
   const el = (id) => document.getElementById(id);
+  // Oversættelse (i18n.js): den danske tekst er nøglen.
+  const t = (text, params) => window.I18N.t(text, params);
+  const loc = () => window.I18N.locale();
+  const fmtNum = (n, decimals) => Number(n).toLocaleString(loc(), { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
   function nextId() {
     return "p" + (idCounter++);
@@ -79,8 +83,7 @@
           totalMeters += map.distance(p1, p2);
         }
       });
-      const km = (totalMeters / 1000).toFixed(2).replace(".", ",");
-      statsText = `· ${countPoints()} punkter · ${km} km`;
+      statsText = "· " + t("{n} punkter", { n: fmtNum(countPoints(), 0) }) + " · " + formatKm(totalMeters);
     }
     el("route-stats").textContent = statsText;
     el("status").textContent = msg || "";
@@ -126,7 +129,7 @@
       markDirty();
     }
 
-    setStatus("Fortrudt seneste handling");
+    setStatus(t("Fortrudt seneste handling"));
   }
 
   function performRedo() {
@@ -143,7 +146,7 @@
     render();
     updateUndoRedoButtons();
     markDirty();
-    setStatus("Gendannet handling");
+    setStatus(t("Gendannet handling"));
   }
 
   function restoreStateFromXml(xmlStr, filename, resetHistory = false) {
@@ -160,6 +163,15 @@
   }
 
   // ---------- Init kort ----------
+  let tileLayer = null;
+
+  // OSMs kildeangivelse (krav) og et link til at melde fejl i kortet (anbefalet).
+  function osmAttribution() {
+    const osm = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+    return "&copy; " + t("{osm}-bidragydere", { osm }) +
+      ' · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">' + escapeHtml(t("Fejl i kortet?")) + "</a>";
+  }
+
   function initMap() {
     map = L.map("map").setView([55.8559, 9.8773], 13);
     // Linjen over kortet bliver højere, når en besked bryder om på flere
@@ -167,11 +179,15 @@
     if (window.ResizeObserver) {
       new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(el("map"));
     }
+    // Fliserne gemmes lokalt efter OSMs regler (se tilecache.js).
     const cfg = window.GPXED_CONFIG || {};
-    L.tileLayer(cfg.tileUrl || "https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    const tileOptions = {
       maxZoom: cfg.tileMaxZoom || 19,
-      attribution: cfg.tileAttribution || "&copy; OpenStreetMap-bidragydere"
-    }).addTo(map);
+      attribution: cfg.tileAttribution || osmAttribution()
+    };
+    if (cfg.tileReferrerPolicy) tileOptions.referrerPolicy = cfg.tileReferrerPolicy;
+    const tileUrl = cfg.tileUrl || "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+    tileLayer = (L.tileLayer.cached ? L.tileLayer.cached(tileUrl, tileOptions) : L.tileLayer(tileUrl, tileOptions)).addTo(map);
 
     // Tilstandsvælgeren ligger på selve kortet (ved zoom-knapperne), ikke i
     // værktøjslinjen — den skal være synlig, lige der hvor man klikker, mens
@@ -184,7 +200,7 @@
         const btn = L.DomUtil.create("button", "waypoint-mode-map-btn", wrap);
         btn.type = "button";
         btn.id = "btn-edit-mode";
-        btn.title = "Vælg, hvad et klik på kortet gør";
+        btn.title = t("Vælg, hvad et klik på kortet gør");
         btn.setAttribute("aria-haspopup", "true");
         btn.setAttribute("aria-expanded", "false");
         btn.setAttribute("aria-controls", "edit-mode-list");
@@ -197,7 +213,7 @@
           item.type = "button";
           item.setAttribute("role", "menuitemradio");
           item.setAttribute("data-edit-mode", m.key);
-          item.innerHTML = `<span aria-hidden="true">${m.icon}</span> <span><strong>${m.label}</strong><small>${m.hint}</small></span>`;
+          item.innerHTML = editModeItemHtml(m);
         });
         L.DomEvent.disableClickPropagation(wrap);
         L.DomEvent.disableScrollPropagation(wrap);
@@ -248,7 +264,7 @@
         // Samme lille menu som på et trackpoint (Indsæt waypoint / Indsæt billede),
         // bare uden "Slet punkt". Waypointet oprettes først, når dialogen gemmes.
         openFreeWaypointPopup(e.latlng);
-        setStatus('Giv waypointet et navn. Klik et nyt sted for at sætte flere, eller vælg Rute-tilstand for at tegne videre på ruten.');
+        setStatus(t("Giv waypointet et navn. Klik et nyt sted for at sætte flere, eller vælg Rute-tilstand for at tegne videre på ruten."));
         return;
       }
 
@@ -273,7 +289,7 @@
 
       markDirty();
       render();
-      setStatus("Trackpoint tilføjet i slutningen af ruten");
+      setStatus(t("Trackpoint tilføjet i slutningen af ruten"));
     });
   }
 
@@ -413,7 +429,7 @@
     const err = xml.querySelector("parsererror");
     if (err) {
       console.error("GPX parser-fejl:", err.textContent);
-      throw new Error("Kunne ikke fortolke GPX-filen. Se konsollen (F12) for detaljer.");
+      throw new Error(t("Kunne ikke fortolke GPX-filen. Se konsollen (F12) for detaljer."));
     }
 
     const ns = xml.documentElement.namespaceURI || "http://www.topografix.com/GPX/1/1";
@@ -550,8 +566,8 @@
     // Grøn ("gemt") giver kun mening for en fil, der findes på enheden.
     btn.classList.toggle("save-clean", !geometryDirty && everSaved);
     btn.title = geometryDirty
-      ? "Der er ugemte ændringer (Ctrl+S)"
-      : (everSaved ? "Filen er gemt" : "Filen er ikke gemt endnu");
+      ? t("Der er ugemte ændringer (Ctrl+S)")
+      : (everSaved ? t("Filen er gemt") : t("Filen er ikke gemt endnu"));
   }
 
   // ---------- Rendering ----------
@@ -666,7 +682,7 @@
 
           markDirty();
           render();
-          setStatus("Trackpoint flyttet");
+          setStatus(t("Trackpoint flyttet"));
         });
       });
     });
@@ -739,7 +755,7 @@
 
         markDirty();
         render();
-        setStatus("Waypoint flyttet");
+        setStatus(t("Waypoint flyttet"));
       });
 
       wptMarkers[w.id] = marker;
@@ -765,11 +781,16 @@
   // ---------- Markering ----------
   // Tilstandene i tilstandsvælgeren på kortet.
   const EDIT_MODES = [
+    // label og hint oversættes, når de vises (editModeItemHtml()).
     { key: "route", icon: "🔵", label: "Rute-tilstand", hint: "Klik tegner ruten" },
     { key: "waypoint", icon: "📍", label: "Waypoint-tilstand", hint: "Klik sætter et waypoint" },
     { key: "select", icon: "🟢", label: "Markerings-tilstand", hint: "Tryk på to punkter" },
     { key: "split", icon: "✂️", label: "Opdel-tilstand", hint: "Del ruten i etaper" }
   ];
+
+  function editModeItemHtml(m) {
+    return `<span aria-hidden="true">${m.icon}</span> <span><strong>${escapeHtml(t(m.label))}</strong><small>${escapeHtml(t(m.hint))}</small></span>`;
+  }
 
   // Alle punkter i filens rækkefølge, med segmentets nummer.
   function flatPoints() {
@@ -812,9 +833,9 @@
   }
 
   function selectionHint() {
-    if (!selection.a) return "Markerings-tilstand: tryk på det første punkt af strækningen.";
-    if (!selection.b) return "Tryk på det sidste punkt af strækningen.";
-    return "Strækningen er markeret. Tryk på et nyt punkt for at begynde en ny markering.";
+    if (!selection.a) return t("Markerings-tilstand: tryk på det første punkt af strækningen.");
+    if (!selection.b) return t("Tryk på det sidste punkt af strækningen.");
+    return t("Strækningen er markeret. Tryk på et nyt punkt for at begynde en ny markering.");
   }
 
   function selectPoint(id) {
@@ -842,7 +863,7 @@
   }
 
   function formatKm(meters) {
-    return (meters / 1000).toFixed(2).replace(".", ",") + " km";
+    return fmtNum(meters / 1000, 2) + " km";
   }
 
   function updateSelectionBar() {
@@ -851,7 +872,7 @@
     bar.hidden = pts.length === 0;
     if (bar.hidden) return;
     const cum = selectionDistances(pts);
-    el("selection-summary").textContent = `${pts.length.toLocaleString("da-DK")} punkter · ${formatKm(cum[cum.length - 1])}`;
+    el("selection-summary").textContent = t("{n} punkter", { n: fmtNum(pts.length, 0) }) + " · " + formatKm(cum[cum.length - 1]);
     el("btn-selection-save").disabled = pts.length < 2;
   }
 
@@ -862,12 +883,12 @@
     const pts = editMode === "select" && selection.b ? selectedPoints() : [];
     if (pts.length === 0) return;
     if (countPoints() - pts.length < 2) {
-      window.alert("Ruten skal have mindst to punkter tilbage. Markér en mindre strækning.");
+      window.alert(t("Ruten skal have mindst to punkter tilbage. Markér en mindre strækning."));
       return;
     }
     const cum = selectionDistances(pts);
-    const antal = pts.length.toLocaleString("da-DK");
-    if (!window.confirm(`Slet de ${antal} markerede punkter (${formatKm(cum[cum.length - 1])})?\n\nDu kan fortryde med Fortryd, og intet gemmes, før du trykker Gem.`)) return;
+    const antal = fmtNum(pts.length, 0);
+    if (!window.confirm(t("Slet de {n} markerede punkter ({km})?", { n: antal, km: formatKm(cum[cum.length - 1]) }) + "\n\n" + t("Du kan fortryde med Fortryd, og intet gemmes, før du trykker Gem."))) return;
 
     pushHistory();
     const ids = new Set(pts.map((x) => x.p.id));
@@ -887,7 +908,7 @@
     render._hasFitBounds = true;
     render();
     updateSelectionBar();
-    setStatus(`${antal} punkter slettet. Tryk Gem for at gemme ændringen.`);
+    setStatus(t("{n} punkter slettet. Tryk Gem for at gemme ændringen.", { n: antal }));
   }
 
   // ---- Statistik for markeringen ----
@@ -901,11 +922,11 @@
     const h = Math.floor(seconds / 3600);
     const m = Math.floor((seconds % 3600) / 60);
     const sec = seconds % 60;
-    return (h > 0 ? h + "t " : "") + m + "m " + sec + "s";
+    return (h > 0 ? h + t("t") + " " : "") + m + "m " + sec + "s";
   }
 
   function formatSpeed(mps) {
-    return (mps * 3.6).toFixed(1).replace(".", ",") + " km/t";
+    return fmtNum(mps * 3.6, 1) + " " + t("km/t");
   }
 
   // Tal fra et felt i punktets <extensions> (fx puls), eller null.
@@ -923,8 +944,8 @@
   function selectionStats(pts) {
     const cum = selectionDistances(pts);
     const rows = [
-      ["Punkter", pts.length.toLocaleString("da-DK")],
-      ["Afstand", formatKm(cum[cum.length - 1])]
+      [t("Punkter"), fmtNum(pts.length, 0)],
+      [t("Afstand"), formatKm(cum[cum.length - 1])]
     ];
 
     // Tid og hastighed
@@ -957,11 +978,11 @@
         }
       }
       if (total > 0) {
-        rows.push(["Tid", formatDuration(total)]);
-        rows.push(["Tid i bevægelse", formatDuration(movingTime)]);
-        rows.push(["Gennemsnit", formatSpeed(dist / total)]);
-        rows.push(["Gns. i bevægelse", movingTime > 0 ? formatSpeed(movingDist / movingTime) : "–"]);
-        if (maxSpeed !== null) rows.push(["Maks. hastighed", formatSpeed(maxSpeed)]);
+        rows.push([t("Tid"), formatDuration(total)]);
+        rows.push([t("Tid i bevægelse"), formatDuration(movingTime)]);
+        rows.push([t("Gennemsnit"), formatSpeed(dist / total)]);
+        rows.push([t("Gns. i bevægelse"), movingTime > 0 ? formatSpeed(movingDist / movingTime) : "–"]);
+        if (maxSpeed !== null) rows.push([t("Maks. hastighed"), formatSpeed(maxSpeed)]);
       }
     }
 
@@ -983,11 +1004,11 @@
       prevSeg = x.segIndex;
     });
     if (minEle !== null) {
-      const m = (v) => Math.round(v).toLocaleString("da-DK") + " m";
-      rows.push(["Laveste punkt", m(minEle)]);
-      rows.push(["Højeste punkt", m(maxEle)]);
-      rows.push(["Stigning i alt", m(gain)]);
-      rows.push(["Fald i alt", m(loss)]);
+      const m = (v) => fmtNum(Math.round(v), 0) + " m";
+      rows.push([t("Laveste punkt"), m(minEle)]);
+      rows.push([t("Højeste punkt"), m(maxEle)]);
+      rows.push([t("Stigning i alt"), m(gain)]);
+      rows.push([t("Fald i alt"), m(loss)]);
     }
 
     // Puls, kadence og watt: gennemsnit og maksimum
@@ -999,8 +1020,8 @@
       const vals = pts.map((x) => extensionNumber(x.p.node, names)).filter((v) => v !== null);
       if (!vals.length) return;
       const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-      rows.push([label + ", gns.", Math.round(avg) + " " + unit]);
-      rows.push([label + ", maks.", Math.round(Math.max(...vals)) + " " + unit]);
+      rows.push([t("{felt}, gns.", { felt: t(label) }), Math.round(avg) + " " + t(unit)]);
+      rows.push([t("{felt}, maks.", { felt: t(label) }), Math.round(Math.max(...vals)) + " " + t(unit)]);
     });
 
     return rows;
@@ -1051,25 +1072,25 @@
     if (i === -1) return [];
     const x = flat[i];
     const cum = selectionDistances(flat);
-    const rows = [["Punkt", `${(i + 1).toLocaleString("da-DK")} af ${flat.length.toLocaleString("da-DK")}`]];
+    const rows = [[t("Punkt"), t("{a} af {b}", { a: fmtNum(i + 1, 0), b: fmtNum(flat.length, 0) })]];
     const segCount = state.segments.filter((seg) => seg.length).length;
     if (segCount > 1) {
       const segNo = state.segments.slice(0, x.segIndex + 1).filter((seg) => seg.length).length;
-      rows.push(["Segment", `${segNo} af ${segCount}`]);
+      rows.push([t("Segment"), t("{a} af {b}", { a: segNo, b: segCount })]);
     }
-    rows.push(["Afstand fra start", formatKm(cum[i])]);
-    rows.push(["Afstand til slut", formatKm(cum[cum.length - 1] - cum[i])]);
+    rows.push([t("Afstand fra start"), formatKm(cum[i])]);
+    rows.push([t("Afstand til slut"), formatKm(cum[cum.length - 1] - cum[i])]);
 
     const ele = x.p.ele === null || x.p.ele === "" ? NaN : parseFloat(x.p.ele);
-    if (!Number.isNaN(ele)) rows.push(["Højde", Math.round(ele).toLocaleString("da-DK") + " m"]);
+    if (!Number.isNaN(ele)) rows.push([t("Højde"), fmtNum(Math.round(ele), 0) + " m"]);
 
-    const t = pointTime(x);
-    if (t !== null) {
-      rows.push(["Tidspunkt", new Date(t * 1000).toLocaleString("da-DK", { dateStyle: "short", timeStyle: "medium" })]);
+    const tt = pointTime(x);
+    if (tt !== null) {
+      rows.push([t("Tidspunkt"), new Date(tt * 1000).toLocaleString(loc(), { dateStyle: "short", timeStyle: "medium" })]);
       const first = flat.find((y) => pointTime(y) !== null);
-      if (first && first !== x) rows.push(["Tid fra start", formatDuration(t - pointTime(first))]);
+      if (first && first !== x) rows.push([t("Tid fra start"), formatDuration(tt - pointTime(first))]);
       const speed = pointSpeed(flat, cum, i);
-      if (speed !== null) rows.push(["Hastighed", formatSpeed(speed)]);
+      if (speed !== null) rows.push([t("Hastighed"), formatSpeed(speed)]);
     }
 
     [
@@ -1078,10 +1099,10 @@
       ["Watt", ["power"], "W"]
     ].forEach(([label, names, unit]) => {
       const v = extensionNumber(x.p.node, names);
-      if (v !== null) rows.push([label, Math.round(v) + " " + unit]);
+      if (v !== null) rows.push([t(label), Math.round(v) + " " + t(unit)]);
     });
 
-    rows.push(["Koordinater", `${x.p.lat.toFixed(6)}, ${x.p.lon.toFixed(6)}`]);
+    rows.push([t("Koordinater"), `${x.p.lat.toFixed(6)}, ${x.p.lon.toFixed(6)}`]);
     return rows;
   }
 
@@ -1147,7 +1168,7 @@
 
   // Titlen til nye filer: filens <metadata><name>, ellers filnavnet.
   function currentRouteTitle() {
-    return docTitle() || (currentFilename || "").replace(/\.gpx$/i, "") || "Ny rute";
+    return docTitle() || (currentFilename || "").replace(/\.gpx$/i, "") || t("Ny rute");
   }
 
   function openSaveSelectionDialog() {
@@ -1155,9 +1176,9 @@
     if (pts.length < 2) return;
     el("save-selection-errors").hidden = true;
     el("btn-save-selection").disabled = false;
-    el("save-selection-title").value = currentRouteTitle() + " (udsnit)";
+    el("save-selection-title").value = currentRouteTitle() + " " + t("(udsnit)");
     el("save-selection-text").textContent =
-      `${pts.length.toLocaleString("da-DK")} punkter gemmes i en ny GPX-fil. Den fil, du redigerer, ændres ikke.`;
+      t("{n} punkter gemmes i en ny GPX-fil. Den fil, du redigerer, ændres ikke.", { n: fmtNum(pts.length, 0) });
     el("save-selection-dialog").showModal();
   }
 
@@ -1226,7 +1247,7 @@
     const errors = el("save-selection-errors");
     errors.hidden = true;
     if (title.length < 1) {
-      errors.textContent = "Skriv en titel.";
+      errors.textContent = t("Skriv en titel.");
       errors.hidden = false;
       return;
     }
@@ -1239,9 +1260,9 @@
         return; // fortrudt
       }
       el("save-selection-dialog").close();
-      setStatus(`Udsnittet er gemt som "${result.name}"`);
+      setStatus(result.message || t("Udsnittet er gemt som \"{name}\"", { name: result.name }));
     } catch (e) {
-      errors.textContent = "Filen kunne ikke gemmes: " + (e.message || e);
+      errors.textContent = t("Filen kunne ikke gemmes: {fejl}", { fejl: e.message || e });
       errors.hidden = false;
       btn.disabled = false;
     }
@@ -1307,10 +1328,10 @@
   }
 
   function splitHint() {
-    if (!state || countPoints() < 2) return "Opdel-tilstand: ruten har for få punkter til at blive delt.";
+    if (!state || countPoints() < 2) return t("Opdel-tilstand: ruten har for få punkter til at blive delt.");
     const n = splitStages().length;
-    if (n <= 1) return "Opdel-tilstand: tryk på de punkter, hvor en ny etape skal begynde.";
-    return `Ruten er delt i ${n} etaper. Tryk på et delepunkt igen for at fjerne det.`;
+    if (n <= 1) return t("Opdel-tilstand: tryk på de punkter, hvor en ny etape skal begynde.");
+    return t("Ruten er delt i {n} etaper. Tryk på et delepunkt igen for at fjerne det.", { n });
   }
 
   function changeSplitCuts(fn) {
@@ -1331,7 +1352,7 @@
     updateUndoRedoButtons();
     render._hasFitBounds = true;
     render();
-    setStatus(`${label}. ${splitHint()}`);
+    setStatus(`${t(label)}. ${splitHint()}`);
   }
 
   function toggleSplitCut(id) {
@@ -1339,7 +1360,7 @@
     const i = flat.findIndex((x) => x.p.id === id);
     const edge = i <= 0 || i === flat.length - 1;
     if (!splitCuts.has(id) && edge) {
-      setStatus("Rutens første og sidste punkt kan ikke være delepunkter.");
+      setStatus(t("Rutens første og sidste punkt kan ikke være delepunkter."));
       return;
     }
     changeSplitCuts(() => {
@@ -1370,7 +1391,7 @@
     bar.hidden = !show;
     if (!show) return;
     const n = splitStages().length;
-    el("split-summary").textContent = n <= 1 ? "Ingen delepunkter" : `${n} etaper`;
+    el("split-summary").textContent = n <= 1 ? t("Ingen delepunkter") : t("{n} etaper", { n });
     el("btn-split-save").disabled = n <= 1;
     el("btn-split-clear").disabled = splitCuts.size === 0;
     el("btn-split-segments").hidden = state.segments.filter((seg) => seg.length).length <= 1;
@@ -1410,12 +1431,12 @@
       head.className = "split-stage-head";
       head.innerHTML = `<span class="split-swatch" style="background:${stageColor(j)}"></span>`;
       head.appendChild(document.createTextNode(
-        `Etape ${j + 1} · ${formatKm(stageDistance(part))} · ${part.length.toLocaleString("da-DK")} punkter`
+        t("Etape {n}", { n: j + 1 }) + " · " + formatKm(stageDistance(part)) + " · " + t("{n} punkter", { n: fmtNum(part.length, 0) })
       ));
       const input = document.createElement("input");
       input.type = "text";
       input.maxLength = 200;
-      input.value = `${title} – etape ${j + 1}`;
+      input.value = `${title} – ${t("etape {n}", { n: j + 1 })}`;
       input.setAttribute("data-split-part", String(j));
       label.appendChild(head);
       label.appendChild(input);
@@ -1437,18 +1458,18 @@
     }
     const inputs = Array.from(document.querySelectorAll("[data-split-part]"));
     if (inputs.length !== parts.length) {
-      fail("Etaperne er ændret. Luk dialogen og prøv igen.");
+      fail(t("Etaperne er ændret. Luk dialogen og prøv igen."));
       return;
     }
     const titles = inputs.map((inp) => inp.value.trim());
     const noTitle = titles.findIndex((t) => t.length < 1);
     if (noTitle !== -1) {
-      fail(`Skriv en titel til etape ${noTitle + 1}.`);
+      fail(t("Skriv en titel til etape {n}.", { n: noTitle + 1 }));
       return;
     }
     const fewPoints = parts.findIndex((part) => part.length < 2);
     if (fewPoints !== -1) {
-      fail(`Etape ${fewPoints + 1} har kun ét punkt. En etape skal have mindst to.`);
+      fail(t("Etape {n} har kun ét punkt. En etape skal have mindst to.", { n: fewPoints + 1 }));
       return;
     }
 
@@ -1458,7 +1479,7 @@
     let saved = 0;
     try {
       for (let j = 0; j < parts.length; j++) {
-        setStatus(`Gemmer etape ${j + 1} af ${parts.length} …`);
+        setStatus(t("Gemmer etape {a} af {b} …", { a: j + 1, b: parts.length }));
         const result = await GpxFile.saveAs(partGpx(parts[j], titles[j], wpts[j], true), titles[j]);
         if (!result) break; // fortrudt: stop her
         saved++;
@@ -1466,16 +1487,16 @@
         if (result.how === "download") await new Promise((r) => setTimeout(r, 400));
       }
     } catch (e) {
-      fail(`Etape ${saved + 1} kunne ikke gemmes: ${e.message || e}`);
+      fail(t("Etape {n} kunne ikke gemmes: {fejl}", { n: saved + 1, fejl: e.message || e }));
       btn.disabled = false;
-      setStatus(saved ? `${saved} af ${parts.length} etaper er gemt` : "Etaperne blev ikke gemt");
+      setStatus(saved ? t("{a} af {b} etaper er gemt", { a: saved, b: parts.length }) : t("Etaperne blev ikke gemt"));
       return;
     }
     btn.disabled = false;
     if (saved === parts.length) el("split-dialog").close();
     setStatus(saved === parts.length
-      ? `De ${parts.length} etaper er gemt som hver sin fil`
-      : `${saved} af ${parts.length} etaper er gemt`);
+      ? t("De {n} etaper er gemt som hver sin fil", { n: parts.length })
+      : t("{a} af {b} etaper er gemt", { a: saved, b: parts.length }));
   }
 
   // ---------- Popup-indhold ----------
@@ -1497,8 +1518,8 @@
     return `
       <div class="gpx-popup">
         <div class="popup-buttons">
-          <button class="primary" data-action="insert-wpt" data-id="${id}">➕ Indsæt waypoint</button>
-          <button class="danger" data-action="delete-pt" data-id="${id}">🗑 Slet punkt</button>
+          <button class="primary" data-action="insert-wpt" data-id="${id}">➕ ${escapeHtml(t("Indsæt waypoint"))}</button>
+          <button class="danger" data-action="delete-pt" data-id="${id}">🗑 ${escapeHtml(t("Slet punkt"))}</button>
         </div>
       </div>`;
   }
@@ -1552,7 +1573,7 @@
   // eller åbner popup'en selv — det er op til den, der kalder.
   function createWaypointAt(lat, lon) {
     pushHistory();
-    const newWpt = { id: nextId(), lat: lat, lon: lon, name: "Nyt waypoint", desc: "", links: [] };
+    const newWpt = { id: nextId(), lat: lat, lon: lon, name: t("Nyt waypoint"), desc: "", links: [] };
 
     newWpt.node = state.xml.createElementNS(state.ns, "wpt");
     newWpt.node.setAttribute("lat", newWpt.lat);
@@ -1586,7 +1607,7 @@
     markDirty();
     map.closePopup();
     render();
-    setStatus("Trackpoint slettet");
+    setStatus(t("Trackpoint slettet"));
   }
 
   function midpointOf(p1, p2) {
@@ -1634,7 +1655,7 @@
       markDirty();
       map.closePopup();
       render();
-      setStatus("Trackpoint indsat");
+      setStatus(t("Trackpoint indsat"));
       return;
     }
   }
@@ -1651,7 +1672,7 @@
     markDirty();
     map.closePopup();
     render();
-    setStatus("Waypoint opdateret");
+    setStatus(t("Waypoint opdateret"));
   }
 
   function closestPointOnSegment(p, a, b) {
@@ -1711,7 +1732,7 @@
 
     markDirty();
     render();
-    setStatus("Nyt trackpoint indsat på ruten");
+    setStatus(t("Nyt trackpoint indsat på ruten"));
   }
 
   function deleteWaypoint(id) {
@@ -1724,7 +1745,7 @@
     markDirty();
     map.closePopup();
     render();
-    setStatus("Waypoint slettet");
+    setStatus(t("Waypoint slettet"));
   }
 
   // ---------- Waypoint-tekst-dialog (navn/beskrivelse) ----------
@@ -1742,8 +1763,8 @@
       lon: position ? position.lon : null
     };
     el("btn-links-insert-waypoint").hidden = true;
-    el("insert-waypoint-dialog-title").textContent = "Indsæt waypoint";
-    el("insert-waypoint-name").value = "Nyt waypoint";
+    el("insert-waypoint-dialog-title").textContent = t("Indsæt waypoint");
+    el("insert-waypoint-name").value = t("Nyt waypoint");
     el("insert-waypoint-desc").value = "";
     const errEl = el("insert-waypoint-errors");
     if (errEl) errEl.hidden = true;
@@ -1759,7 +1780,7 @@
     if (!w) return;
     insertWaypointContext = { mode: "edit", waypointId };
     el("btn-links-insert-waypoint").hidden = false;
-    el("insert-waypoint-dialog-title").textContent = "Rediger waypoint";
+    el("insert-waypoint-dialog-title").textContent = t("Rediger waypoint");
     el("insert-waypoint-name").value = w.name || "";
     el("insert-waypoint-desc").value = w.desc || "";
     const errEl = el("insert-waypoint-errors");
@@ -1778,7 +1799,7 @@
 
     if (!name) {
       if (errEl) {
-        errEl.textContent = "Waypointet skal have et navn.";
+        errEl.textContent = t("Waypointet skal have et navn.");
         errEl.hidden = false;
       }
       return;
@@ -1806,7 +1827,7 @@
     map.closePopup(); // luk evt. stadig-åben trackpoint-popup — waypointet er nu sat op i selve dialogen
     render();
     el("insert-waypoint-dialog").close();
-    setStatus("Waypoint indsat");
+    setStatus(t("Waypoint indsat"));
     insertWaypointContext = null;
   }
 
@@ -1834,19 +1855,19 @@
     } catch (e) {
       /* relativ sti */
     }
-    return h.split(/[\\/]/).pop().slice(0, 30) || "Link";
+    return h.split(/[\\/]/).pop().slice(0, 30) || t("Link");
   }
 
   function renderEditImagesRows() {
     const list = el("edit-images-list");
     list.innerHTML = editImagesRows.map((row) => `
       <li class="image-row" data-key="${row.key}">
-        <span class="image-row-handle" title="Træk for at ændre rækkefølge">⠿</span>
+        <span class="image-row-handle" title="${escapeHtml(t("Træk for at ændre rækkefølge"))}">⠿</span>
         ${isImageHref(row.href, row.type)
           ? `<img class="image-row-thumb" src="${escapeHtml(row.href)}" alt="" title="${escapeHtml(row.href)}" referrerpolicy="no-referrer">`
           : `<span class="image-row-thumb image-row-foreign" title="${escapeHtml(row.href)}">${escapeHtml(linkLabel(row.href))}</span>`}
-        <textarea class="image-row-comment" data-key="${row.key}" placeholder="Kommentar til billedet">${escapeHtml(row.text)}</textarea>
-        <button type="button" class="image-row-remove" data-key="${row.key}" title="Fjern billede">✕</button>
+        <textarea class="image-row-comment" data-key="${row.key}" placeholder="${escapeHtml(t("Tekst til linket"))}">${escapeHtml(row.text)}</textarea>
+        <button type="button" class="image-row-remove" data-key="${row.key}" title="${escapeHtml(t("Fjern link"))}">✕</button>
       </li>
     `).join("");
 
@@ -1899,7 +1920,7 @@
       text: lnk.text || "",
       type: lnk.type || ""
     }));
-    el("edit-images-dialog-title").textContent = "Links og billeder";
+    el("edit-images-dialog-title").textContent = t("Links og billeder");
     el("edit-images-waypoint-name").value = w.name || "";
     el("edit-images-waypoint-desc").value = w.desc || "";
     const errEl = el("edit-images-errors");
@@ -1921,11 +1942,11 @@
   // Nyt link: adressen skrives ind. Er det et billede på nettet, vises det
   // som miniature.
   function addLinkToDialog() {
-    const href = (window.prompt("Adresse (URL) på linket, fx et billede på nettet:", "https://") || "").trim();
+    const href = (window.prompt(t("Adresse (URL) på linket, fx et billede på nettet:"), "https://") || "").trim();
     if (!href || href === "https://") return;
     if (!/^(https?:\/\/|mailto:)/i.test(href)) {
       const errEl = el("edit-images-errors");
-      errEl.textContent = "Linket skal begynde med https:// eller http://.";
+      errEl.textContent = t("Linket skal begynde med https:// eller http://.");
       errEl.hidden = false;
       return;
     }
@@ -1941,7 +1962,7 @@
       .map((key) => editImagesRows.find((r) => r.key === key))
       .filter(Boolean);
 
-    const name = el("edit-images-waypoint-name").value.trim() || "Nyt waypoint";
+    const name = el("edit-images-waypoint-name").value.trim() || t("Nyt waypoint");
     const desc = el("edit-images-waypoint-desc").value.trim();
     let targetWpt = null;
 
@@ -1969,7 +1990,7 @@
     map.closePopup(); // luk evt. stadig-åben trackpoint-/waypoint-popup — alt redigeres nu i selve dialogen
     render();
     el("edit-images-dialog").close();
-    setStatus("Waypointet er opdateret");
+    setStatus(t("Waypointet er opdateret"));
 
     editImagesContext = null;
     editImagesRows = [];
@@ -2050,7 +2071,7 @@
     if (trk && title) setChildText(trk, "name", title);
     markDirty();
     updateTitleLabel();
-    setStatus("Metadata er ændret. Tryk Gem for at gemme filen");
+    setStatus(t("Metadata er ændret. Tryk Gem for at gemme filen"));
   }
 
   // Øverst vises filnavnet og, hvis den er en anden, filens titel.
@@ -2084,7 +2105,7 @@
     loadState(newState, null);
     render._hasFitBounds = true;
     updateTitleLabel();
-    setStatus("Klik på kortet for at placere første punkt, eller åbn en GPX-fil fra enheden.");
+    setStatus(t("Klik på kortet for at placere første punkt, eller åbn en GPX-fil fra enheden."));
   }
 
   function loadState(newState, filename) {
@@ -2115,9 +2136,9 @@
     let parsed;
     try {
       parsed = parseGPX(file.text);
-      if (!/^gpx$/i.test(parsed.xml.documentElement.localName)) throw new Error("Filen er ikke en GPX-fil.");
+      if (!/^gpx$/i.test(parsed.xml.documentElement.localName)) throw new Error(t("Filen er ikke en GPX-fil."));
     } catch (e) {
-      setStatus(`Kunne ikke åbne ${file.name}: ${e.message}`);
+      setStatus(t("Kunne ikke åbne {name}: {fejl}", { name: file.name, fejl: t(e.message) }));
       return;
     }
     fileHandle = file.handle || null;
@@ -2130,18 +2151,18 @@
       historyStack = [{ xmlStr: file.text, filename: file.name }];
       updateUndoRedoButtons();
       markDirty();
-      setStatus(`Udtyndet (${thinned.label}): ${thinned.removed} af ${thinned.before} punkter fjernet. Tryk Gem for at beholde det`);
+      setStatus(t("Udtyndet ({grad}): {a} af {b} punkter fjernet. Tryk Gem for at beholde det", { grad: thinned.label, a: fmtNum(thinned.removed, 0), b: fmtNum(thinned.before, 0) }));
     } else {
       loadState(parsed, file.name);
       const n = countPoints();
-      setStatus(`${file.name} er åbnet: ${n.toLocaleString("da-DK")} punkter og ${state.waypoints.length.toLocaleString("da-DK")} waypoints`);
+      setStatus(t("{name} er åbnet: {n} punkter og {w} waypoints", { name: file.name, n: fmtNum(n, 0), w: fmtNum(state.waypoints.length, 0) }));
     }
     updateTitleLabel();
   }
 
   // Spørger først, hvis der er ugemte ændringer.
   function confirmDiscard() {
-    return !isAnyDirty() || window.confirm("Du har ugemte ændringer. De går tabt, hvis du fortsætter. Vil du fortsætte?");
+    return !isAnyDirty() || window.confirm(t("Du har ugemte ændringer. De går tabt, hvis du fortsætter. Vil du fortsætte?"));
   }
 
   async function openFromDevice() {
@@ -2150,7 +2171,7 @@
       const file = await GpxFile.open();
       if (file) await loadFile(file);
     } catch (e) {
-      setStatus("Filen kunne ikke åbnes: " + (e.message || e));
+      setStatus(t("Filen kunne ikke åbnes: {fejl}", { fejl: e.message || e }));
     }
   }
 
@@ -2186,13 +2207,13 @@
       b.setAttribute("data-label", label);
       plans[tolerance] = G.thinPlan(gpx, tolerance);
       const left = before - plans[tolerance].total;
-      b.textContent = `${label}: ${left.toLocaleString("da-DK")} punkter tilbage`;
+      b.textContent = t("{grad}: {n} punkter tilbage", { grad: label, n: fmtNum(left, 0) });
       b.disabled = plans[tolerance].total === 0;
     });
-    el("thin-dialog-heading").textContent = "Mange punkter";
+    el("thin-dialog-heading").textContent = t("Mange punkter");
     el("thin-dialog-skip").hidden = false;
     el("thin-dialog-text").textContent =
-      `Filen har ${before.toLocaleString("da-DK")} punkter. Det kan gøre editoren langsom, især på mobiltelefoner. Vil du udtynde den først?`;
+      t("Filen har {n} punkter. Det kan gøre editoren langsom, især på mobiltelefoner. Vil du udtynde den først?", { n: fmtNum(before, 0) });
 
     return new Promise((resolve) => {
       function done(result) {
@@ -2247,7 +2268,7 @@
   }
 
   function fieldLabel(field) {
-    return window.gpxFieldLabel ? window.gpxFieldLabel(field) : field;
+    return window.gpxFieldLabel ? t(window.gpxFieldLabel(field)) : field;
   }
 
   // ---- Slet datafelter ----
@@ -2259,7 +2280,7 @@
     if (detected.length === 0) {
       const li = document.createElement("li");
       li.className = "thin-hint";
-      li.textContent = "Filen indeholder ingen datafelter ud over positionerne.";
+      li.textContent = t("Filen indeholder ingen datafelter ud over positionerne.");
       list.appendChild(li);
     }
     detected.forEach((field) => {
@@ -2271,8 +2292,8 @@
       const del = document.createElement("button");
       del.type = "button";
       del.className = "btn-small btn-danger";
-      del.textContent = "Slet";
-      del.setAttribute("aria-label", "Slet " + fieldLabel(field));
+      del.textContent = t("Slet");
+      del.setAttribute("aria-label", t("Slet {felt}", { felt: fieldLabel(field) }));
       del.addEventListener("click", () => stripField(field));
       li.appendChild(name);
       li.appendChild(del);
@@ -2285,11 +2306,11 @@
     const label = fieldLabel(field);
     const gpx = toolGpx();
 
-    const msg = `Fjern alle "${label}"-værdier fra filen?\n\nDu kan fortryde, og ændringen gemmes først, når du trykker Gem.`;
+    const msg = t("Fjern alle \"{felt}\"-værdier fra filen?", { felt: label }) + "\n\n" + t("Du kan fortryde, og ændringen gemmes først, når du trykker Gem.");
     if (!window.confirm(msg)) return;
 
     const removed = G.stripField(gpx, field);
-    applyToolGpx(gpx, `Fjernede ${removed} "${label}"-værdi(er). Tryk Gem for at beholde det`);
+    applyToolGpx(gpx, t("Fjernede {n} \"{felt}\"-værdi(er). Tryk Gem for at beholde det", { n: fmtNum(removed, 0), felt: label }));
     renderStripList();
   }
 
@@ -2303,7 +2324,7 @@
   let eleBusy = false;
 
   function meters(v) {
-    return Math.round(v).toLocaleString("da-DK") + " m";
+    return fmtNum(Math.round(v), 0) + " m";
   }
 
   // Samme beregning som serveren (gpx_compute_stats): summen af alle
@@ -2340,12 +2361,12 @@
   function renderEleDialog() {
     const gpx = toolGpx();
     const s = eleStats(gpx);
-    const rows = [["Punkter med højde", s.withEle.toLocaleString("da-DK") + " af " + s.total.toLocaleString("da-DK")]];
+    const rows = [[t("Punkter med højde"), t("{a} af {b}", { a: fmtNum(s.withEle, 0), b: fmtNum(s.total, 0) })]];
     if (s.withEle > 0) {
-      rows.push(["Laveste punkt", meters(s.min)]);
-      rows.push(["Højeste punkt", meters(s.max)]);
-      rows.push(["Stigning i alt", meters(s.gain)]);
-      rows.push(["Fald i alt", meters(s.loss)]);
+      rows.push([t("Laveste punkt"), meters(s.min)]);
+      rows.push([t("Højeste punkt"), meters(s.max)]);
+      rows.push([t("Stigning i alt"), meters(s.gain)]);
+      rows.push([t("Fald i alt"), meters(s.loss)]);
     }
     const stats = el("ele-stats");
     stats.innerHTML = "";
@@ -2358,7 +2379,7 @@
       stats.appendChild(dd);
     });
     el("ele-fetch").disabled = eleBusy || !elevationUrl();
-    el("ele-fetch").title = elevationUrl() ? "" : "Højdeopslag er ikke sat op (elevationUrl i config.js)";
+    el("ele-fetch").title = elevationUrl() ? "" : t("Højdeopslag er ikke sat op (elevationUrl i config.js)");
     el("ele-delete").hidden = s.withEle === 0;
     el("ele-delete").disabled = eleBusy;
   }
@@ -2381,14 +2402,14 @@
     const gpx = toolGpx();
     const points = G.pointCount(gpx);
     if (points === 0) {
-      setEleStatus("Ruten har ingen punkter at hente højdedata til.");
+      setEleStatus(t("Ruten har ingen punkter at hente højdedata til."));
       return;
     }
     const hasEle = eleStats(gpx).withEle > 0;
     const ok = window.confirm(
-      `Hent højdedata fra internettet til alle ${points} punkter?` +
-      (hasEle ? " Det overskriver den højdedata, ruten har nu." : "") +
-      " Du kan fortryde, og ændringen gemmes først, når du trykker Gem."
+      t("Hent højdedata fra internettet til alle {n} punkter?", { n: fmtNum(points, 0) }) +
+      (hasEle ? " " + t("Det overskriver den højdedata, ruten har nu.") : "") +
+      " " + t("Du kan fortryde, og ændringen gemmes først, når du trykker Gem.")
     );
     if (!ok) return;
 
@@ -2399,29 +2420,32 @@
     renderEleDialog();
     G.fetchElevation(gpx, {
       proxyUrl: elevationUrl(),
-      onProgress: (done, total) => setEleStatus(`Henter højdedata… (${done}/${total})`)
+      fetch: (window.GPXED_CONFIG || {}).elevationFetch,
+      onProgress: (done, total) => setEleStatus(t("Henter højdedata … ({a}/{b})", { a: done, b: total }))
     })
       .then((result) => {
         eleBusy = false;
-        applyToolGpx(gpx, `Højdedata hentet for ${result.updated} af ${result.total} punkter. Tryk Gem for at beholde det`);
-        setEleStatus(`Højdedata hentet for ${result.updated} af ${result.total} punkter. Tryk Gem for at beholde det.`);
+        const msg = t("Højdedata hentet for {a} af {b} punkter. Tryk Gem for at beholde det", { a: fmtNum(result.updated, 0), b: fmtNum(result.total, 0) });
+        applyToolGpx(gpx, msg);
+        setEleStatus(msg);
         renderEleDialog();
       })
       .catch((e) => {
         eleBusy = false;
         setEleStatus("");
-        el("ele-errors").textContent = "Fejl ved hentning af højdedata: " + e.message;
+        el("ele-errors").textContent = t("Fejl ved hentning af højdedata: {fejl}", { fejl: t(e.message) });
         el("ele-errors").hidden = false;
         renderEleDialog();
       });
   }
 
   function deleteEle() {
-    if (!window.confirm("Fjern al højdedata fra ruten? Du kan fortryde, og ændringen gemmes først, når du trykker Gem.")) return;
+    if (!window.confirm(t("Fjern al højdedata fra ruten?") + " " + t("Du kan fortryde, og ændringen gemmes først, når du trykker Gem."))) return;
     const gpx = toolGpx();
     const removed = window.GpxTools.stripField(gpx, "ele");
-    applyToolGpx(gpx, `Fjernede ${removed} højdeværdi(er). Tryk Gem for at beholde det`);
-    setEleStatus(`Fjernede ${removed} højdeværdi(er). Tryk Gem for at beholde det.`);
+    const msg = t("Fjernede {n} højdeværdi(er). Tryk Gem for at beholde det", { n: fmtNum(removed, 0) });
+    applyToolGpx(gpx, msg);
+    setEleStatus(msg);
     renderEleDialog();
   }
 
@@ -2442,18 +2466,18 @@
       b.setAttribute("data-label", label);
       plans[tolerance] = G.thinPlan(gpx, tolerance);
       const left = before - plans[tolerance].total;
-      b.textContent = `${label}: ${left.toLocaleString("da-DK")} punkter tilbage`;
+      b.textContent = t("{grad}: {n} punkter tilbage", { grad: label, n: fmtNum(left, 0) });
       b.disabled = plans[tolerance].total === 0;
       b.onclick = () => {
         G.applyThin(gpx, plans[tolerance]);
         dialog.close();
-        applyToolGpx(gpx, `Udtyndet (${label}): ${plans[tolerance].total} af ${before} punkter fjernet. Tryk Gem for at beholde det`);
+        applyToolGpx(gpx, t("Udtyndet ({grad}): {a} af {b} punkter fjernet. Tryk Gem for at beholde det", { grad: label, a: fmtNum(plans[tolerance].total, 0), b: fmtNum(before, 0) }));
       };
     });
-    el("thin-dialog-heading").textContent = "Udtynd punkter";
+    el("thin-dialog-heading").textContent = t("Udtynd punkter");
     el("thin-dialog-text").textContent = buttons.every((b) => b.disabled)
-      ? `Ruten har ${before.toLocaleString("da-DK")} punkter. Der er ingen punkter, der kan fjernes.`
-      : `Ruten har ${before.toLocaleString("da-DK")} punkter. Hvor kraftigt skal den udtyndes?`;
+      ? t("Ruten har {n} punkter. Der er ingen punkter, der kan fjernes.", { n: fmtNum(before, 0) })
+      : t("Ruten har {n} punkter. Hvor kraftigt skal den udtyndes?", { n: fmtNum(before, 0) });
     el("thin-dialog-skip").hidden = true;
     el("thin-dialog-close").onclick = () => dialog.close();
     dialog.onclose = () => {
@@ -2469,11 +2493,11 @@
   async function saveToDevice(asNew) {
     if (!state) return false;
     if (countPoints() === 0 && state.waypoints.length === 0) {
-      setStatus("Der er intet at gemme endnu. Klik på kortet for at tegne en rute.");
+      setStatus(t("Der er intet at gemme endnu. Klik på kortet for at tegne en rute."));
       return false;
     }
     const content = serializeGPX(state);
-    const name = currentFilename || GpxFile.safeName(docTitle() || "rute");
+    const name = currentFilename || GpxFile.safeName(docTitle() || t("rute"));
     try {
       const result = asNew ? await GpxFile.saveAs(content, name) : await GpxFile.save(content, name, fileHandle);
       if (!result) return false; // fortrudt
@@ -2482,26 +2506,26 @@
       everSaved = true;
       markAllSaved();
       updateTitleLabel();
-      setStatus({
-        overwrite: `Gemt i ${result.name}`,
-        saved: `Gemt som ${result.name}`,
-        download: `${result.name} er hentet til enheden (se Overførsler)`
+      setStatus(result.message || {
+        overwrite: t("Gemt i {name}", { name: result.name }),
+        saved: t("Gemt som {name}", { name: result.name }),
+        download: t("{name} er hentet til enheden (se Overførsler)", { name: result.name })
       }[result.how]);
       return true;
     } catch (e) {
       console.error("Fejl ved gem:", e);
-      setStatus("Filen kunne ikke gemmes: " + (e.message || e));
+      setStatus(t("Filen kunne ikke gemmes: {fejl}", { fejl: e.message || e }));
       return false;
     }
   }
 
   async function shareFile() {
     if (!state) return;
-    const name = currentFilename || GpxFile.safeName(docTitle() || "rute");
+    const name = currentFilename || GpxFile.safeName(docTitle() || t("rute"));
     try {
-      if (await GpxFile.share(serializeGPX(state), name)) setStatus("Filen er delt");
+      if (await GpxFile.share(serializeGPX(state), name)) setStatus(t("Filen er delt"));
     } catch (e) {
-      setStatus("Filen kunne ikke deles: " + (e.message || e));
+      setStatus(t("Filen kunne ikke deles: {fejl}", { fejl: e.message || e }));
     }
   }
 
@@ -2517,13 +2541,37 @@
     }
     function updateEditModeButton() {
       const m = EDIT_MODES.find((x) => x.key === editMode);
-      btnEditMode.innerHTML = `${m.icon} <span class="btn-text">${m.label}</span>`;
+      btnEditMode.innerHTML = `${m.icon} <span class="btn-text">${escapeHtml(t(m.label))}</span>`;
       btnEditMode.classList.toggle("mode-active", editMode !== "route");
       editModeList.querySelectorAll("[data-edit-mode]").forEach((item) => {
         item.setAttribute("aria-checked", item.getAttribute("data-edit-mode") === editMode ? "true" : "false");
       });
     }
     updateEditModeButton();
+
+    // Skift af sprog (i18n.js): det, app.js selv har skrevet, skrives igen.
+    window.addEventListener("gpxed:sprog", () => {
+      editModeList.querySelectorAll("[data-edit-mode]").forEach((item) => {
+        item.innerHTML = editModeItemHtml(EDIT_MODES.find((m) => m.key === item.getAttribute("data-edit-mode")));
+      });
+      btnEditMode.title = t("Vælg, hvad et klik på kortet gør");
+      updateEditModeButton();
+      if (!(window.GPXED_CONFIG || {}).tileAttribution && tileLayer) {
+        map.attributionControl.removeAttribution(tileLayer.options.attribution);
+        tileLayer.options.attribution = osmAttribution();
+        map.attributionControl.addAttribution(tileLayer.options.attribution);
+      }
+      document.querySelectorAll("[data-thin-tolerance]").forEach((b) => b.removeAttribute("data-label"));
+      map.closePopup();
+      updateTitleLabel();
+      updateSaveButtonState();
+      if (state) {
+        render._hasFitBounds = true;
+        render();
+      }
+      setStatus("");
+    });
+
     btnEditMode.addEventListener("click", () => {
       suppressNextMapClick = true;
       setEditModeListOpen(editModeList.hidden);
@@ -2548,8 +2596,8 @@
         render._hasFitBounds = true;
         render();
         setStatus({
-          route: "Rute-tilstand: klik på kortet tegner ruten.",
-          waypoint: "Waypoint-tilstand: klik et vilkårligt sted på kortet for at sætte et waypoint (behøver ikke ligge på ruten).",
+          route: t("Rute-tilstand: klik på kortet tegner ruten."),
+          waypoint: t("Waypoint-tilstand: klik et vilkårligt sted på kortet for at sætte et waypoint (behøver ikke ligge på ruten)."),
           select: selectionHint(),
           split: splitHint()
         }[editMode]);
@@ -2760,6 +2808,13 @@
       }
     });
 
+    // Telefoner kan lukke en side i baggrunden uden varsel (og i appen
+    // kommer der ingen beforeunload), så kladden gemmes med det samme, når
+    // siden skjules.
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") saveDraft();
+    });
+
     window.addEventListener("beforeunload", (e) => {
       if (isAnyDirty()) {
         e.preventDefault();
@@ -2824,18 +2879,20 @@
     // En kladde fra sidst (siden blev lukket med ugemte ændringer).
     const draft = readDraft();
     if (draft) {
-      const when = new Date(draft.time).toLocaleString("da-DK", { dateStyle: "short", timeStyle: "short" });
-      const what = draft.name ? `"${draft.name}"` : "en ny rute";
-      if (window.confirm(`Du har ugemte ændringer i ${what} fra ${when}. Vil du gendanne dem?\n\nVælger du Annuller, slettes kladden.`)) {
+      const when = new Date(draft.time).toLocaleString(loc(), { dateStyle: "short", timeStyle: "short" });
+      const msg = draft.name
+        ? t("Du har ugemte ændringer i \"{name}\" fra {tid}. Vil du gendanne dem?", { name: draft.name, tid: when })
+        : t("Du har ugemte ændringer i en ny rute fra {tid}. Vil du gendanne dem?", { tid: when });
+      if (window.confirm(msg + "\n\n" + t("Vælger du Annuller, slettes kladden."))) {
         try {
           loadState(parseGPX(draft.xml), draft.name || null);
           everSaved = false;
           markDirty();
           updateTitleLabel();
-          setStatus("Kladden er gendannet. Tryk Gem for at gemme den som fil");
+          setStatus(t("Kladden er gendannet. Tryk Gem for at gemme den som fil"));
         } catch (e) {
           clearDraft();
-          setStatus("Kladden kunne ikke læses og er slettet.");
+          setStatus(t("Kladden kunne ikke læses og er slettet."));
         }
       } else {
         clearDraft();

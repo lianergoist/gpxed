@@ -23,7 +23,7 @@ window.GpxFile = (function () {
   "use strict";
 
   const MIME = "application/gpx+xml";
-  const PICKER_TYPES = [{ description: "GPX-fil", accept: { [MIME]: [".gpx"] } }];
+  const PICKER_TYPES = [{ description: "GPX", accept: { [MIME]: [".gpx"] } }];
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const hasOpenPicker = typeof window.showOpenFilePicker === "function" && window.isSecureContext;
@@ -89,7 +89,7 @@ window.GpxFile = (function () {
     if (handle.queryPermission) {
       let perm = await handle.queryPermission({ mode: "readwrite" });
       if (perm !== "granted") perm = await handle.requestPermission({ mode: "readwrite" });
-      if (perm !== "granted") throw new Error("Editoren fik ikke lov til at skrive i filen.");
+      if (perm !== "granted") throw new Error(window.I18N ? I18N.t("Editoren fik ikke lov til at skrive i filen.") : "Editoren fik ikke lov til at skrive i filen.");
     }
     const writable = await handle.createWritable();
     await writable.write(new Blob([text], { type: MIME }));

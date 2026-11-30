@@ -51,3 +51,43 @@
     padding-left: 4px;
   }
 }
+
+/* Sprogvælger: knap med globus og sprogkode. Den usynlige <select>
+   ligger ovenpå og åbner enhedens egen liste med sprogene. */
+.lang-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  box-sizing: border-box;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+.lang-picker:hover { background: var(--surface-hover); }
+.lang-picker:focus-within { outline: 2px solid var(--primary); outline-offset: 1px; }
+.lang-picker .tb-icon { width: 18px; height: 18px; color: var(--link); }
+#toolbar .lang-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px; /* undgår zoom på iOS */
+}
+@media (max-width: 560px) {
+  .lang-picker { padding: 0 7px; }
+  .lang-picker .tb-icon { display: none; }
+}
