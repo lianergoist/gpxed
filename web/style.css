@@ -1,0 +1,1325 @@
+/* Farver til lyst og mørkt tema. Samme navne som i assets/style.css (som
+   editoren ikke indlæser). Mørkt tema slås til af assets/tema.js. */
+:root {
+  --bg-deep: #edf1f6;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  --surface-2: #f1f5f9;
+  --toolbar-bg: #f1f5f9;
+  --card-bg: #fcfcfc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #1e293b;
+  --text-2: #334155;
+  --text-3: #475569;
+  --text-muted: #64748b;
+  --primary: #2563eb;
+  --link: #2563eb;
+  --danger: #dc2626;
+  --danger-bg: #fee2e2;
+  --danger-border: #fca5a5;
+  --danger-border-soft: #fecaca;
+  --danger-text: #991b1b;
+  --warn-bg: #fff7ed;
+  --warn-border: #fed7aa;
+  --warn-text: #7c2d12;
+  --info-bg: #eff6ff;
+  --info-hover-border: #93c5fd;
+  --info-text: #1e3a8a;
+  --dialog-header-bg: #e2e8f0;
+  --scroll-thumb: #94a3b8;
+  --tint-1: rgba(30, 41, 59, 0.07);
+  --tint-2: rgba(30, 41, 59, 0.13);
+  --tint-3: rgba(30, 41, 59, 0.18);
+  color-scheme: light;
+}
+html[data-tema="moerk"] {
+  --bg-deep: #0f172a;
+  --surface: #1e293b;
+  --surface-hover: #273449;
+  --surface-2: #334155;
+  --toolbar-bg: #0f172a;
+  --card-bg: #172033;
+  --border: #334155;
+  --border-strong: #475569;
+  --text: #e2e8f0;
+  --text-2: #cbd5e1;
+  --text-3: #cbd5e1;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --link: #60a5fa;
+  --danger: #f87171;
+  --danger-bg: #450a0a;
+  --danger-border: #7f1d1d;
+  --danger-border-soft: #7f1d1d;
+  --danger-text: #fecaca;
+  --warn-bg: #431407;
+  --warn-border: #7c2d12;
+  --warn-text: #fed7aa;
+  --info-bg: #172554;
+  --info-hover-border: #3b82f6;
+  --info-text: #bfdbfe;
+  --dialog-header-bg: #0f172a;
+  --scroll-thumb: #64748b;
+  --tint-1: rgba(226, 232, 240, 0.08);
+  --tint-2: rgba(226, 232, 240, 0.14);
+  --tint-3: rgba(226, 232, 240, 0.2);
+  color-scheme: dark;
+}
+html[data-tema="moerk"] body {
+  background: var(--bg-deep);
+  color: var(--text);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  display: flex;
+  flex-direction: column; /* Gør hele siden til en fleksibel kolonne */
+}
+
+html {
+  /* Se samme kommentar i assets/style.css — forhindrer mobile browsere i
+     at "font-booste" enkelte elementer forskelligt. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Toolbaren følger topbaren i kontrolpanelet og på rutens side: pil til
+   venstre, redigeringsknapperne som separate knapper lige efter pilen, og
+   en almindelig "Hjælp"-tekstknap til højre. Samme farve og højde som
+   topbaren på forsiden og i kontrolpanelet: --toolbar-bg (90 % dækning)
+   over sidens lysegrå baggrund (--bg-deep i assets/style.css) giver #f1f5f9. */
+#toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px; /* 59px høj i alt (40px knapper), som kontrolpanelets topbar */
+  background: var(--toolbar-bg);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  flex-shrink: 0; /* Sørger for, at toolbaren altid beholder sin fulde højde */
+}
+
+#toolbar a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Samme pil som i kontrolpanelet og på rutens side (assets/style.css).
+   Lidt luft til højre, så den ikke klæber til redigeringsknapperne. */
+#toolbar a.back-arrow {
+  margin-right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--tint-1);
+  font-size: 0;
+  line-height: 0;
+  text-decoration: none;
+  transition: background-color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+#toolbar a.back-arrow::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5'/%3E%3Cpath d='M11 18l-6-6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5'/%3E%3Cpath d='M11 18l-6-6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#toolbar a.back-arrow:hover { background: var(--tint-2); }
+#toolbar a.back-arrow:active { background: var(--tint-3); }
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Gem / Fortryd / Gendan / Vis side står til venstre ved siden af pilen;
+   kun menuen skubbes helt ud til højre. */
+.toolbar-group-help {
+  margin-left: auto;
+}
+
+#toolbar select,
+#toolbar input[type="text"] {
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+
+#toolbar input[type="text"] {
+  width: 160px;
+}
+
+#toolbar select {
+  font-size: 14px;
+  width: 220px;
+  max-width: 45vw;
+}
+
+#toolbar button {
+  padding: 9px 14px;
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+#toolbar button:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+/* Monokrome linjeikoner (Gem, Vis side): arver knappens tekstfarve, så de
+   følger både almindelig, deaktiveret og rød/grøn Gem-tilstand — også i
+   dialogernes blå Gem-knapper. */
+/* Ikonerne i toolbaren har sidens blå farve; teksten i knapperne er mørk.
+   Gem-knappen er hvid på rød/grøn baggrund, så dér følger ikonet teksten. */
+#toolbar button .tb-icon {
+  color: var(--link);
+}
+#toolbar #btn-save-server.save-dirty .tb-icon,
+#toolbar #btn-save-server.save-clean .tb-icon {
+  color: #ffffff;
+}
+
+.tb-icon {
+  display: inline-block;
+  vertical-align: -3px; /* i dialogknapper (ikke flex): ligger på tekstens linje */
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hjælp-ikonet: lille cirkel med "?", som på rutens side (assets/style.css). */
+.help-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--link);
+}
+
+#toolbar button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Redigeringsknapperne (Gem, Fortryd, Gendan, Vis side) er separate,
+   hvide knapper som i topbaren på rutens side (route-view.php) og står
+   venstrestillet lige efter pilen. */
+#toolbar .tool-group .tb-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Visuelt hint om at et klik på kortet nu sætter et waypoint, i
+   stedet for at tegne på ruten. */
+#map.waypoint-mode-cursor,
+.leaflet-container.waypoint-mode-cursor {
+  cursor: crosshair;
+}
+
+/* Waypoint-tilstand-knappen — ligger som en Leaflet-kontrol på selve
+   kortet (øverst til venstre, ved siden af zoom-knapperne), i stedet
+   for i værktøjslinjen, så den er tydeligt synlig lige der hvor man
+   klikker. Leaflet stakker som udgangspunkt kontroller i samme hjørne
+   LODRET — denne regel gør det øverste venstre hjørne til en vandret
+   række i stedet, så knappen flugter med zoom-knapperne. */
+.leaflet-top.leaflet-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-left: 10px; /* samme afstand fra kortets kant, som Leaflet normalt selv giver den første kontrol */
+}
+.leaflet-top.leaflet-left .leaflet-control {
+  margin-left: 0; /* gap ovenfor styrer nu den vandrette afstand */
+}
+.waypoint-mode-map-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  white-space: nowrap;
+}
+.waypoint-mode-map-btn:hover {
+  background: var(--surface-hover);
+}
+.waypoint-mode-map-btn.mode-active {
+  background: var(--info-bg);
+  border-color: var(--primary);
+  color: var(--link);
+}
+
+/* Listen med tilstande under tilstandsvælgeren. */
+.edit-mode-control {
+  position: relative;
+}
+.edit-mode-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1000;
+  min-width: 240px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+.edit-mode-list[hidden] {
+  display: none;
+}
+.edit-mode-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.edit-mode-list button:hover,
+.edit-mode-list button:focus-visible {
+  background: var(--surface-2);
+}
+.edit-mode-list button[aria-checked="true"] {
+  background: var(--info-bg);
+}
+.edit-mode-list strong {
+  display: block;
+  font-weight: 600;
+}
+.edit-mode-list small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Markerings-tilstand: bjælken nederst over kortet. */
+.selection-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  padding: 8px 10px 8px 14px;
+  background: var(--surface);
+  border: 2px solid #16a34a;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+  color: var(--text);
+  font-size: 14px;
+}
+.selection-bar[hidden] {
+  display: none;
+}
+.selection-summary {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.selection-buttons {
+  display: flex;
+  gap: 6px;
+}
+.selection-buttons button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.selection-buttons button:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+.selection-buttons button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.selection-buttons .selection-delete {
+  color: var(--danger);
+  border-color: var(--danger-border-soft);
+}
+.selection-buttons .selection-clear {
+  min-width: 40px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-muted);
+}
+.plain-fieldset {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+.save-selection-links {
+  display: flex;
+  gap: 18px;
+}
+.save-selection-links a {
+  color: var(--link);
+  font-weight: 600;
+}
+
+#toolbar #btn-save-server.save-dirty {
+  background: #b91c1c;
+  border-color: #991b1b;
+  color: #ffffff;
+}
+
+#toolbar #btn-save-server.save-dirty:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+#toolbar #btn-save-server.save-clean {
+  background: #15803d;
+  border-color: #166534;
+  color: #ffffff;
+}
+
+#toolbar #btn-save-server.save-clean:hover:not(:disabled) {
+  background: #16a34a;
+}
+
+#map {
+  flex-grow: 1; /* Får kortet til automatisk at udfylde al restpladsen */
+  position: relative;
+  width: 100%;
+}
+
+/* Seneste besked, under rutens titel (i #route-title-bar). Lange beskeder
+   må bryde om, så de kan læses på en telefon. */
+#status {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+#status:empty {
+  display: none;
+}
+
+.gpx-popup input[type="text"] {
+  width: 180px;
+  margin-bottom: 6px;
+  padding: 3px 5px;
+}
+
+.gpx-popup textarea {
+  width: 180px;
+  height: 50px;
+  margin-bottom: 6px;
+  padding: 3px 5px;
+  font-family: inherit;
+}
+
+.gpx-popup .popup-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gpx-popup button {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--dialog-header-bg);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.gpx-popup button.danger {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+.gpx-popup button.primary {
+  background: var(--info-bg);
+  border-color: var(--info-hover-border);
+  color: var(--info-text);
+}
+
+.gpx-popup .wpt-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 6px;
+  max-width: 260px;
+}
+
+.gpx-popup .wpt-link-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 3px 5px;
+}
+
+.gpx-popup .wpt-link-item a {
+  flex-shrink: 0;
+  color: var(--info-text);
+  text-decoration: none;
+}
+.gpx-popup .wpt-link-comment {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  padding: 3px 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+}
+
+.gpx-popup button.small {
+  padding: 1px 6px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* Overskriv Leaflets hånd-markør med en pegefinger på kortet */
+.leaflet-grab {
+  cursor: pointer !important;
+}
+
+/* Sørg for at den stadig er en pegefinger, når man holder museknappen nede og panorerer */
+.leaflet-grab:active {
+  cursor: pointer !important;
+}
+
+#help-dialog,
+#meta-help-dialog,
+#about-dialog {
+  max-width: 600px;
+  width: 90%;
+  max-height: 85vh; /* Sørger for, at boksen ikke bliver højere end skærmen */
+  overflow-y: auto; /* Tilføjer scrollbar hvis indholdet er for langt */
+  background: var(--surface-hover);
+  border: none;
+  border-radius: 8px;
+  padding: 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  color: var(--text-2);
+}
+
+/* Mørk baggrund bag dialogboksen */
+#help-dialog::backdrop,
+#meta-help-dialog::backdrop,
+#about-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* ------------------------------ */
+/* Titellinje: viser hvilken rute der redigeres */
+/* ------------------------------ */
+#route-title-bar {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  background: var(--surface-hover);
+  border-bottom: 1px solid var(--border-strong);
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.route-title-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+#route-stats {
+  flex: none;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+#route-title-bar strong {
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+#route-title-bar .truncate {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ------------------------------ */
+/* Redigér metadata-dialog — matcher udseendet på kontrolpanelets */
+/* tilsvarende dialog (assets/style.css' .modal-dialog) */
+/* ------------------------------ */
+.modal-dialog {
+  max-width: 380px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: none;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  color: var(--text);
+  position: relative;
+}
+.modal-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+.modal-dialog h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+/* Nogle dialoger (billeddialogen) skal kunne blive bredere end de
+   380px, der passer fint til metadata/waypoint-dialogerne. */
+.modal-dialog.images-dialog {
+  max-width: 480px;
+}
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface-hover);
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+}
+.modal-close:hover {
+  color: var(--text);
+}
+.modal-close.meta-help-btn {
+  right: 44px;
+  font-weight: 600;
+}
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--link);
+  cursor: pointer;
+  text-decoration: none;
+}
+.link-btn:hover {
+  text-decoration: underline;
+}
+.link-btn.danger {
+  color: var(--danger);
+}
+.modal-dialog .link-btn.danger {
+  display: block;
+  margin: 10px auto 0;
+}
+/* display:block ovenfor må ikke slå hidden-attributten ihjel — ellers vises
+   "Slet waypoint" også i dialogen for et NYT waypoint, som slet ikke findes endnu. */
+.modal-dialog .link-btn.danger[hidden] {
+  display: none;
+}
+.modal-errors {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.modal-dialog .btn-primary {
+  margin-top: 14px;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 1px solid #1d4ed8;
+  background: #2563eb;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+.modal-dialog .btn-primary:hover {
+  background: #1d4ed8;
+}
+.modal-dialog .btn-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Menuen (☰) i værktøjslinjen: en liste under knappen, højrestillet. */
+.menu-wrap {
+  position: relative;
+}
+.editor-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1100; /* over Leaflets kontroller */
+  min-width: 220px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+.editor-menu[hidden] {
+  display: none;
+}
+#toolbar .editor-menu button,
+#toolbar .editor-menu a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  color: var(--text);
+  font-weight: normal;
+  text-decoration: none;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+  font-size: 15px;
+  white-space: nowrap;
+}
+#toolbar .editor-menu button:hover:not(:disabled),
+#toolbar .editor-menu button:focus-visible,
+#toolbar .editor-menu a:hover,
+#toolbar .editor-menu a:focus-visible {
+  background: var(--surface-2);
+}
+.editor-menu-sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--dialog-header-bg);
+}
+
+/* Slet datafelter og Rediger højdedata */
+.data-fields-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+.data-field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.data-field-row:last-child {
+  border-bottom: none;
+}
+.data-field-note {
+  flex: 1;
+  min-width: 0;
+}
+.btn-small {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-small.btn-danger {
+  border-color: #dc2626;
+  background: #dc2626;
+  color: #ffffff;
+}
+.modal-dialog .btn-primary.btn-danger {
+  border-color: #b91c1c;
+  background: #dc2626;
+}
+.modal-dialog .btn-primary.btn-danger:hover {
+  background: #b91c1c;
+}
+.modal-dialog .btn-primary[hidden] {
+  display: none;
+}
+.ele-stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0 16px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ele-stats dt {
+  margin: 0;
+  color: var(--text-muted);
+}
+.ele-stats dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Spørgsmål om udtynding ved mange punkter */
+.thin-hint {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.thin-buttons .btn-primary {
+  margin-top: 8px;
+}
+.modal-dialog .thin-skip {
+  display: block;
+  margin: 14px auto 0;
+}
+.modal-dialog .thin-skip[hidden] {
+  display: none;
+}
+
+/* ------------------------------ */
+/* Metadata-panel (rutens titel, aktivitet, synlighed) */
+/* ------------------------------ */
+#meta-panel,
+.modal-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+}
+
+#meta-panel label,
+.modal-dialog-body label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+#meta-panel [hidden] {
+  display: none;
+}
+
+#meta-panel input[type="text"],
+#meta-panel textarea,
+#meta-panel select,
+.modal-dialog-body input[type="text"],
+.modal-dialog-body textarea,
+.modal-dialog-body select {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+}
+
+#meta-panel textarea,
+.modal-dialog-body textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+#meta-panel fieldset {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+#meta-panel legend,
+.plain-fieldset legend {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 0 4px;
+}
+
+#meta-panel .checkbox-field,
+.modal-dialog-body .checkbox-field {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  font-weight: normal;
+  color: var(--text);
+  font-size: 14px;
+}
+
+#meta-panel .notice-field {
+  font-size: 12px;
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 0;
+}
+
+/* ------------------------------ */
+/* Billed-dialog (sortérbar liste med thumbnails + kommentarer) */
+/* ------------------------------ */
+.images-dialog-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.images-dialog-add-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.image-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  align-content: start;
+  flex-shrink: 0;
+  gap: 8px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+/* Rullebjælken skal altid kunne ses: telefoner, appen og macOS skjuler den
+   ellers, indtil man ruller, så man ikke kan se, at der er flere billeder.
+   En stylet ::-webkit-scrollbar vises altid i Chrome, Safari og WebView. */
+.image-picker-grid::-webkit-scrollbar {
+  width: 10px;
+}
+.image-picker-grid::-webkit-scrollbar-track {
+  background: var(--surface-2);
+  border-radius: 5px;
+}
+.image-picker-grid::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 5px;
+  border: 2px solid var(--surface-2);
+}
+/* Firefox kender ikke ::-webkit-scrollbar. */
+@supports not selector(::-webkit-scrollbar) {
+  .image-picker-grid {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) var(--surface-2);
+  }
+}
+
+/* Feltet er kvadratisk og mindst 80 px højt, og billedet fylder det ud.
+   Størrelsen må ikke afhænge af billedets egen størrelse: så kan Firefox
+   klemme rækkerne sammen til tynde striber, så alt passer uden at rulle. */
+.image-picker-item {
+  position: relative;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  overflow: hidden;
+  line-height: 0;
+  background: var(--surface-2);
+  aspect-ratio: 1 / 1;
+  min-height: 80px;
+}
+.image-picker-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.image-picker-item.picked {
+  border-color: #2563eb;
+}
+.image-picker-item.picked::after {
+  content: "✓";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+}
+.image-picker-manage {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.image-picker-empty {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.images-sortable-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.image-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card-bg);
+}
+
+.image-row-handle {
+  flex-shrink: 0;
+  cursor: grab;
+  font-size: 18px;
+  color: var(--scroll-thumb);
+  padding: 4px;
+  touch-action: none; /* Nødvendigt for at SortableJS kan overtage touch-drag korrekt */
+}
+.image-row-handle:active {
+  cursor: grabbing;
+}
+
+.image-row-thumb {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+/* Link, der ikke er et af brugerens egne billeder (fx fra en kopieret GPX-fil). */
+.image-row-foreign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--text-muted);
+}
+
+.image-row-comment {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  resize: vertical;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text);
+}
+
+.image-row-remove {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  cursor: pointer;
+  font-size: 13px;
+}
+.image-row-remove:hover {
+  background: var(--danger-border-soft);
+}
+
+/* SortableJS' egne klasser under trækning */
+.image-row.sortable-ghost {
+  opacity: 0.4;
+}
+.image-row.sortable-chosen {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: var(--dialog-header-bg);
+  border-bottom: 1px solid var(--border-strong);
+  position: sticky; /* Får headeren til at blive i toppen, mens man scroller */
+  top: 0;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.close-btn {
+  background: none !important;
+  border: none !important;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text-muted) !important;
+  padding: 0 !important;
+}
+
+.close-btn:hover {
+  color: var(--text) !important;
+}
+
+.dialog-content {
+  padding: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.dialog-content h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.dialog-content ul {
+  padding-left: 20px;
+  margin-bottom: 24px;
+}
+
+.dialog-content li {
+  margin-bottom: 6px;
+}
+
+/* Forhindr browseren i at overtage touch-bevægelser på markører —
+   KUN på touch-enheder. Denne regel må ikke ramme mus, da Leaflets
+   markør-trækning (og vores "klik = 0px-trækning"-logik) er bygget
+   oven på det samme drag-system, som touch-action ellers forstyrrer. */
+@media (pointer: coarse) {
+  .leaflet-marker-icon,
+  .leaflet-interactive {
+    touch-action: none !important;
+  }
+}
+
+/* Den usynlige, store berøringsflade (hitbox) */
+.touch-marker {
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Den synlige blå trackpoint-prik */
+.touch-marker .dot-track {
+  width: 14px;
+  height: 14px;
+  background-color: #3b82f6;
+  border: 2px solid #1e3a8a;
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+/* Den synlige orange waypoint-prik */
+.touch-marker .dot-wpt {
+  width: 16px;
+  height: 16px;
+  background-color: #f97316;
+  border: 2px solid #9a3412;
+  border-radius: 50%;
+  opacity: 0.95;
+}
+
+/* Markeret trackpoint (markerings-tilstand) */
+.touch-marker .dot-track.dot-selected {
+  background-color: #22c55e;
+  border-color: #14532d;
+}
+
+/* Delepunkt i opdel-tilstand */
+.touch-marker .dot-track.dot-split {
+  width: 18px;
+  height: 18px;
+  background-color: #ffffff;
+  border: 4px solid #0f172a;
+  opacity: 1;
+}
+
+/* Lilla waypoint-prik: bruges når waypointet har mindst ét billedlink */
+.touch-marker .dot-wpt-img {
+  width: 16px;
+  height: 16px;
+  background-color: #a855f7;
+  border: 2px solid #6b21a8;
+  border-radius: 50%;
+  opacity: 0.95;
+}
+
+
+
+/* Responsivt design (til mobilskærme under 800px bredde) */
+@media (max-width: 800px) {
+  /* Kortets copyright-linje lidt mindre end Leaflets 12px. */
+  .leaflet-control-attribution {
+    font-size: 10px;
+  }
+
+  /* Knapperne viser kun ikonet på mobil, med samme luft om ikonet som på
+     rutens side. */
+  #toolbar .tool-group button,
+  #toolbar #btn-menu {
+    padding: 0 10px;
+    justify-content: center; /* Centrerer ikonet */
+  }
+
+  /* Lidt mindre sidemargin, så pil, fire knapper og Hjælp kan stå på én
+     linje på en smal telefon. */
+  #toolbar {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  
+  /* Skjul teksten, så kun ikonet er tilbage */
+  .btn-text {
+    display: none;
+  }
+  #toolbar .tool-group .tb-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  #route-title-bar {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+}
+
+/* Opdel-tilstand: etaperne i gem-dialogen */
+#split-group-fields[hidden] {
+  display: none;
+}
+.split-stage-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 45vh;
+  overflow-y: auto;
+}
+.split-stage-list label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.split-stage-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+.split-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  flex: 0 0 auto;
+}
+
+/* Mørkt tema: Leaflets egne kontroller og popups (vendor-CSS'en rettes ikke).
+   Selve kortfliserne er uændrede. Svarer til reglerne i assets/style.css. */
+html[data-tema="moerk"] .leaflet-bar a,
+html[data-tema="moerk"] .leaflet-control-layers,
+html[data-tema="moerk"] .leaflet-popup-content-wrapper,
+html[data-tema="moerk"] .leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--text);
+}
+html[data-tema="moerk"] .leaflet-bar a { border-bottom-color: var(--border); }
+html[data-tema="moerk"] .leaflet-bar a:hover,
+html[data-tema="moerk"] .leaflet-bar a:focus { background: var(--surface-2); }
+html[data-tema="moerk"] .leaflet-bar a.leaflet-disabled { background: var(--bg-deep); color: var(--text-muted); }
+html[data-tema="moerk"] .leaflet-container .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--text-muted);
+}
+html[data-tema="moerk"] .leaflet-container .leaflet-control-attribution a { color: var(--link); }
+html[data-tema="moerk"] .leaflet-container a.leaflet-popup-close-button { color: var(--text-muted); }
+html[data-tema="moerk"] .leaflet-container { background: var(--bg-deep); }
+html[data-tema="moerk"] dialog { background: var(--surface); color: var(--text); }

@@ -1,0 +1,53 @@
+/* Tilføjelser til den lokale udgave. style.css er kopieret fra MitSpor
+   og holdes så tæt på originalen som muligt. */
+
+/* Lidt luft mellem fil-knapperne og redigeringsknapperne. */
+#toolbar .tool-group + .tool-group {
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border-strong);
+}
+
+/* Notch/afrundede hjørner på telefoner (og i appen). */
+#toolbar {
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+  padding-top: max(9px, env(safe-area-inset-top));
+}
+
+#drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(37, 99, 235, 0.18);
+  border: 4px dashed var(--primary);
+  pointer-events: none;
+}
+#drop-overlay[hidden] { display: none; }
+#drop-overlay > div {
+  padding: 16px 24px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Link uden miniature i links-dialogen: værtsnavn/filnavn. */
+.image-row-foreign {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-all;
+  font-size: 11px;
+}
+
+@media (max-width: 560px) {
+  #toolbar .tool-group + .tool-group {
+    margin-left: 4px;
+    padding-left: 4px;
+  }
+}
