@@ -39,8 +39,8 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Kun Android 8-10: gem GPX-filer i den fælles mappe Dokumenter/GPX-editor.
-         Fra Android 11 må appen lave egne filer dér uden tilladelse. -->
+    <!-- Android 8-10 only: save GPX files in the shared folder Documents/GPX-editor.
+         From Android 11 the app may create its own files there without permission. -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
 </manifest>

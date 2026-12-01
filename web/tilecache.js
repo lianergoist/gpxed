@@ -1,32 +1,32 @@
 /* ------------------------------------------------------------------
-   CachedTileLayer — Leaflet-fliselag med lokal cache i IndexedDB.
+   CachedTileLayer — Leaflet tile layer with a local cache in IndexedDB.
 
-   Følger OSMs regler for fliser (operations.osmfoundation.org/policies/tiles/):
-   - Kun fliser, brugeren faktisk ser, hentes og gemmes. Ingen
-     forudhentning og ingen "hent område til offline".
-   - Serverens Cache-Control følges: en flise bruges uden at spørge
-     serveren, så længe den er frisk (max-age, hos OSM ca. 1 døgn).
-   - Derefter hentes den igen. Selve genvalideringen (If-None-Match/ETag)
-     klarer browserens HTTP-cache, fordi OSM ikke tillader den header fra
-     JavaScript (CORS). Inden for stale-while-revalidate vises den gamle
-     flise med det samme, mens den nye hentes.
-   - Uden net vises en gammel flise inden for stale-if-error (hos OSM 7 dage).
-   - Fliser slettes, når de er ældre end max-age + 7 dage, og cachen holdes
-     under MAX_BYTES ved at slette de mindst brugte først.
+   Follows OSM's tile usage policy (operations.osmfoundation.org/policies/tiles/):
+   - Only tiles the user actually sees are fetched and stored. No
+     prefetching and no "download area for offline use".
+   - The server's Cache-Control is followed: a tile is used without asking
+     the server as long as it is fresh (max-age, about 1 day at OSM).
+   - After that it is fetched again. The revalidation itself (If-None-Match/ETag)
+     is handled by the browser's HTTP cache, because OSM does not allow that header
+     from JavaScript (CORS). Within stale-while-revalidate the old tile is
+     shown right away while the new one is fetched.
+   - Offline, an old tile is shown within stale-if-error (7 days at OSM).
+   - Tiles are deleted when they are older than max-age + 7 days, and the cache
+     is kept below MAX_BYTES by deleting the least recently used first.
 
-   Virker også uden IndexedDB (privat vindue o.l.): så hentes fliserne
-   bare som et almindeligt fliselag.
+   Also works without IndexedDB (private window etc.): then the tiles are
+   simply fetched like an ordinary tile layer.
 ------------------------------------------------------------------- */
 (function () {
   "use strict";
 
-  const DB_NAME = "gpxed-fliser";
+  const DB_NAME = "gpxed-tiles";
   const STORE = "fliser";
   const MAX_BYTES = 100 * 1024 * 1024; // 100 MB
-  const DEFAULT_MAX_AGE = 7 * 24 * 3600; // uden Cache-Control: mindst 7 dage (OSMs regel)
-  const KEEP_AFTER_EXPIRY = 7 * 24 * 3600; // så længe en udløbet flise må vises uden net
-  const TOUCH_INTERVAL = 3600 * 1000; // "senest brugt" opdateres højst én gang i timen
-  const CLEANUP_EVERY = 200; // oprydning efter så mange nye fliser
+  const DEFAULT_MAX_AGE = 7 * 24 * 3600; // without Cache-Control: at least 7 days (OSM's rule)
+  const KEEP_AFTER_EXPIRY = 7 * 24 * 3600; // how long an expired tile may be shown offline
+  const TOUCH_INTERVAL = 3600 * 1000; // "last used" is updated at most once an hour
+  const CLEANUP_EVERY = 200; // clean up after this many new tiles
 
   let dbPromise = null;
   let writesSinceCleanup = 0;
@@ -37,6 +37,8 @@
       let req;
       try {
         req = indexedDB.open(DB_NAME, 1);
+        // The cache used to be called "gpxed-fliser" (before 2026-12).
+        indexedDB.deleteDatabase("gpxed-fliser");
       } catch (e) {
         resolve(null);
         return;
@@ -70,7 +72,7 @@
   const getEntry = (db, url) => tx(db, "readonly", (s) => s.get(url));
   const putEntry = (db, entry) => tx(db, "readwrite", (s) => s.put(entry));
 
-  // Cache-Control fra svaret (en "safelisted" header, som JavaScript må læse).
+  // Cache-Control from the response (a "safelisted" header JavaScript may read).
   function cachePolicy(res) {
     const cc = (res.headers.get("Cache-Control") || "").toLowerCase();
     const num = (name) => {
@@ -89,8 +91,8 @@
     };
   }
 
-  // Sletter udløbne fliser og derefter de mindst brugte, til cachen er
-  // under MAX_BYTES.
+  // Deletes expired tiles and then the least recently used, until the cache is
+  // below MAX_BYTES.
   async function cleanup() {
     const db = await openDb();
     if (!db) return;
@@ -101,7 +103,7 @@
       store.index("used").openCursor().onsuccess = (e) => {
         const cur = e.target.result;
         if (!cur) {
-          // Ældst brugte står først: slet forfra, til resten kan være der.
+          // Least recently used come first: delete from the start until the rest fits.
           for (let i = 0; i < keep.length && total > MAX_BYTES; i++) {
             store.delete(keep[i].url);
             total -= keep[i].size;
@@ -137,8 +139,8 @@
     }
   }
 
-  // Svarer med en blob til flisen: fra cachen, hvis reglerne tillader
-  // det, ellers fra nettet.
+  // Resolves with a blob for the tile: from the cache if the rules allow
+  // it, otherwise from the network.
   async function loadTile(url, referrerPolicy) {
     const db = await openDb();
     const entry = db ? await getEntry(db, url) : null;
@@ -154,7 +156,7 @@
         return entry.blob;
       }
       if (age < entry.maxAge + entry.swr) {
-        // Gammel, men må vises, mens en ny hentes i baggrunden.
+        // Old, but may be shown while a new one is fetched in the background.
         fetchTile(url, referrerPolicy).then(store, () => {});
         return entry.blob;
       }
@@ -172,8 +174,8 @@
 
   L.TileLayer.Cached = L.TileLayer.extend({
     options: {
-      // I appen sendes ingen Referer (OSM: "Native apps usually do not have
-      // a referer, this is ok"). På nettet sendes den som normalt.
+      // In the app no Referer is sent (OSM: "Native apps usually do not have
+      // a referer, this is ok"). On the web it is sent as normal.
       referrerPolicy: "strict-origin-when-cross-origin"
     },
 
@@ -190,7 +192,7 @@
         };
         tile.onerror = () => {
           URL.revokeObjectURL(objectUrl);
-          done(new Error("Flisen kunne ikke vises"), tile);
+          done(new Error("The tile could not be shown"), tile);
         };
         tile.src = objectUrl;
       }, (err) => done(err, tile));
@@ -200,6 +202,6 @@
 
   L.tileLayer.cached = (url, options) => new L.TileLayer.Cached(url, options);
 
-  // Oprydning lidt efter start, så den ikke forsinker de første fliser.
+  // Cleanup a little after start, so it does not delay the first tiles.
   setTimeout(cleanup, 5000);
 })();

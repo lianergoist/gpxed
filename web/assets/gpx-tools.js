@@ -1,39 +1,20 @@
 /* ------------------------------------------------------------------
-   GpxTools — rene GPX-handlinger på et indlæst XML-dokument.
+   GpxTools — pure GPX operations on a loaded XML document.
 
-   Flyttet ud af GPX-editoren (værktøjskassen), så de kan bruges direkte
-   fra kontrolpanelet. Intet her rører siden eller serveren: alle
-   funktioner arbejder på det objekt, parse() returnerer, og kalderen
-   står selv for at hente og gemme filen.
+   Shared with MitSpor. Nothing here touches the page or a server: all
+   functions work on the object parse() returns, and the caller
+   takes care of reading and saving the file.
 
      var gpx = GpxTools.parse(text);
      GpxTools.detectFields(gpx);              // ['ele', 'time', 'hr', ...]
-     GpxTools.thinPlan(gpx, 5);               // tolerance i meter → { plans, total }
+     GpxTools.thinPlan(gpx, 5);               // tolerance in metres → { plans, total }
      GpxTools.applyThin(gpx, plan);
-     GpxTools.stripField(gpx, 'time');        // antal fjernede værdier
+     GpxTools.stripField(gpx, 'time');        // number of values removed
      await GpxTools.fetchElevation(gpx, { proxyUrl, onProgress });
-     GpxTools.serialize(gpx);                 // streng til upload
+     GpxTools.serialize(gpx);                 // string
 ------------------------------------------------------------------- */
 window.GpxTools = (function () {
     "use strict";
-
-    // De indbyggede visnings-funktioner, der findes — hver kræver at ét
-    // eller flere bestemte felter findes i filen. Skal matche
-    // GRAPH_METRICS i route-view.php.
-    var FUNCTIONS = [
-        { key: "elevation_profile", label: "Højdeprofil (graf)", requires: ["ele"] },
-        { key: "elevation_gain", label: "Højdemeter (op/ned)", requires: ["ele"] },
-        { key: "time_total", label: "Tid", requires: ["time"] },
-        { key: "speed_current", label: "Hastighed (aktuel)", requires: ["time"] },
-        { key: "speed_avg", label: "Gennemsnit", requires: ["time"] },
-        { key: "time_moving", label: "Tid i bevægelse", requires: ["time"] },
-        { key: "speed_avg_moving", label: "Gennemsnit i bevægelse", requires: ["time"] },
-        { key: "speed_min", label: "Laveste hastighed", requires: ["time"] },
-        { key: "speed_max", label: "Højeste hastighed", requires: ["time"] },
-        { key: "hr_graph", label: "Puls (graf)", requires: ["hr"] },
-        { key: "cadence_graph", label: "Kadence (graf)", requires: ["cad"] },
-        { key: "power_graph", label: "Watt (graf)", requires: ["power"] }
-    ];
 
     function tagAll(root, tag) {
         return Array.prototype.slice.call(root.getElementsByTagNameNS("*", tag));
@@ -54,13 +35,13 @@ window.GpxTools = (function () {
         };
     }
 
-    // Indlæser en GPX-fil. Punkter samles pr. <trkseg>; findes der slet
-    // ingen <trkpt> (ren rute-fil), bruges <rtept> pr. <rte> i stedet —
-    // samme regel som serveren ("foretræk spor").
+    // Loads a GPX file. Points are grouped per <trkseg>; if there are no
+    // <trkpt> at all (a pure route file), <rtept> per <rte> are used instead —
+    // the same rule as MitSpor's server ("prefer tracks").
     function parse(text) {
         var xml = new DOMParser().parseFromString(text, "application/xml");
         if (xml.querySelector("parsererror")) {
-            throw new Error("Kunne ikke fortolke GPX-filen.");
+            throw new Error("Could not parse the GPX file.");
         }
         var ns = xml.documentElement.namespaceURI || "http://www.topografix.com/GPX/1/1";
 
@@ -101,19 +82,19 @@ window.GpxTools = (function () {
         return allPoints(gpx).some(function (p) { return !!p.time; });
     }
 
-    // ---------- Udtynd punkter ----------
-    // Udtynder efter formen på sporet (Douglas-Peucker), ikke efter tid:
-    // et punkt fjernes kun, hvis linjen uden det afviger mindre end
-    // tolerancen (meter) fra det oprindelige spor. Lige strækninger mister
-    // mange punkter, mens sving og slingrende stier bevares. Højden regnes
-    // med, når alle segmentets punkter har en, så bakketoppe og dale
-    // bevares. Bagefter fyldes huller, så der højst er THIN_MAX_METERS og
-    // (når der er tidsstempler) THIN_MAX_SECONDS mellem bevarede punkter,
-    // så højdeprofil og fart stadig har opløsning. Punkterne flyttes aldrig.
+    // ---------- Thin out points ----------
+    // Thins by the shape of the track (Douglas-Peucker), not by time:
+    // a point is only removed if the line without it deviates less than the
+    // tolerance (metres) from the original track. Straight stretches lose
+    // many points, while bends and winding paths are kept. Elevation is taken
+    // into account when all the segment's points have one, so hilltops and
+    // valleys are kept. Afterwards gaps are filled, so there are at most THIN_MAX_METERS and
+    // (when there are timestamps) THIN_MAX_SECONDS between kept points,
+    // so the elevation profile and speed still have resolution. Points are never moved.
     var THIN_MAX_METERS = 50;
     var THIN_MAX_SECONDS = 60;
 
-    // Punkterne i lokale meter omkring segmentets første punkt.
+    // The points in local metres around the segment's first point.
     function toMeters(seg) {
         var lat0 = seg[0].lat;
         var lon0 = seg[0].lon;
@@ -135,7 +116,7 @@ window.GpxTools = (function () {
         return Math.sqrt(dx * dx + dy * dy + dz * dz);
     }
 
-    // Afstand i anden fra punkt p til linjestykket a-b.
+    // Squared distance from point p to the line segment a-b.
     function segmentDist2(p, a, b) {
         var dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
         var ex = p.x - a.x, ey = p.y - a.y, ez = p.z - a.z;
@@ -149,7 +130,7 @@ window.GpxTools = (function () {
         return ex * ex + ey * ey + ez * ez;
     }
 
-    // Uden rekursion, så meget lange spor ikke sprænger kaldstakken.
+    // Without recursion, so very long tracks do not blow the call stack.
     function douglasPeucker(m, keep, tolerance) {
         var t2 = tolerance * tolerance;
         var stack = [[0, m.length - 1]];
@@ -171,8 +152,8 @@ window.GpxTools = (function () {
         }
     }
 
-    // Bevarer ekstra punkter, hvor der ellers ville blive for langt
-    // (afstand eller tid) mellem to bevarede punkter.
+    // Keeps extra points where there would otherwise be too far
+    // (distance or time) between two kept points.
     function fillGaps(m, keep) {
         var last = 0;
         for (var i = 1; i < m.length; i++) {
@@ -192,7 +173,7 @@ window.GpxTools = (function () {
 
     function removalForSegment(seg, tolerance) {
         if (seg.length < 3) return [];
-        // Punkter uden gyldige koordinater kan ikke vurderes og bevares.
+        // Points without valid coordinates cannot be assessed and are kept.
         var valid = seg.filter(function (p) { return isFinite(p.lat) && isFinite(p.lon); });
         if (valid.length < 3) return [];
 
@@ -224,11 +205,11 @@ window.GpxTools = (function () {
         });
     }
 
-    // ---------- Datafelter ----------
-    // Gennemløber alle punkter og finder de felter, filen rent faktisk
-    // indeholder — både faste elementer (ele/time) og alt i <extensions>
-    // (fx <gpxtpx:hr>), uanset navnerum-prefix. lat/lon er bevidst IKKE
-    // med: det er koordinater, ikke en datatype man kan slå fra.
+    // ---------- Data fields ----------
+    // Goes through all points and finds the fields the file actually
+    // contains — both fixed elements (ele/time) and everything in <extensions>
+    // (e.g. <gpxtpx:hr>), regardless of namespace prefix. lat/lon are deliberately NOT
+    // included: they are coordinates, not a data type that can be removed.
     function detectFields(gpx) {
         var fields = new Set();
 
@@ -256,13 +237,7 @@ window.GpxTools = (function () {
         return Array.from(fields);
     }
 
-    function availableFunctions(fields) {
-        return FUNCTIONS.filter(function (fn) {
-            return fn.requires.every(function (f) { return fields.indexOf(f) !== -1; });
-        });
-    }
-
-    // Fjerner alle forekomster af et felt fra filen. Returnerer antallet.
+    // Removes all occurrences of a field from the file. Returns the count.
     function stripField(gpx, fieldName) {
         var nodes = tagAll(gpx.xml, fieldName);
         var POINT_TAGS = ["trkpt", "rtept", "wpt", "trkseg", "rte", "trk", "gpx"];
@@ -271,9 +246,9 @@ window.GpxTools = (function () {
             var parent = node.parentNode;
             parent.removeChild(node);
 
-            // Fjern også tomme beholdere, som feltet lå i (fx <extensions> og
-            // <gpxtpx:TrackPointExtension>), så de ikke bliver stående som
-            // "tomme felter" i listen. Punktet selv røres aldrig.
+            // Also remove empty containers the field was in (e.g. <extensions> and
+            // <gpxtpx:TrackPointExtension>), so they do not linger as
+            // "empty fields" in the list. The point itself is never touched.
             while (parent && parent.nodeType === 1 &&
                    POINT_TAGS.indexOf(parent.localName) === -1 &&
                    parent.children.length === 0 && parent.textContent.trim() === "") {
@@ -289,16 +264,16 @@ window.GpxTools = (function () {
         return nodes.length;
     }
 
-    // ---------- Højdedata fra internettet ----------
-    // Open Topo Data (SRTM 30m, gratis offentlig instans) via vores egen
-    // proxy. Max 100 lokationer pr. kald og ca. 1 kald/sekund — derfor
-    // portioner med en lille pause imellem.
+    // ---------- Elevation data from the internet ----------
+    // Open Topo Data (SRTM 30m, free public instance) via our own
+    // proxy. Max 100 locations per call and about 1 call/second — hence
+    // batches with a short pause in between.
     function fetchElevation(gpx, options) {
         options = options || {};
         var proxyUrl = options.proxyUrl || "elevation-proxy.php";
         var onProgress = options.onProgress || function () {};
-        // Appen kalder Open Topo Data direkte via native HTTP (ingen CORS)
-        // og sender sin egen fetch-funktion med. Afviger fra MitSpor.
+        // The app calls Open Topo Data directly via native HTTP (no CORS)
+        // and passes its own fetch function. Differs from MitSpor.
         var doFetch = options.fetch || function (url) { return fetch(url); };
         var points = allPoints(gpx);
         var CHUNK_SIZE = 100;
@@ -313,11 +288,11 @@ window.GpxTools = (function () {
 
             return doFetch(proxyUrl + "?locations=" + locations)
                 .then(function (res) {
-                    if (!res.ok) throw new Error("API'et svarede med fejl " + res.status);
+                    if (!res.ok) throw new Error("The API responded with error " + res.status);
                     return res.json();
                 })
                 .then(function (data) {
-                    if (!data.results) throw new Error("Uventet svar fra højdedata-API'et");
+                    if (!data.results) throw new Error("Unexpected response from the elevation API");
                     data.results.forEach(function (r) { elevations.push(r.elevation); });
                     onProgress(Math.min(i + CHUNK_SIZE, points.length), points.length);
                     return i + CHUNK_SIZE < points.length ? wait(1100) : null;
@@ -331,14 +306,14 @@ window.GpxTools = (function () {
             var updated = 0;
             points.forEach(function (p, i) {
                 var ele = elevations[i];
-                if (ele === null || ele === undefined) return; // uden for datasættets dækning
+                if (ele === null || ele === undefined) return; // outside the dataset's coverage
 
                 p.ele = String(Math.round(ele * 10) / 10);
 
                 var eleEl = p.node.getElementsByTagNameNS(gpx.ns, "ele")[0];
                 if (!eleEl) {
                     eleEl = gpx.xml.createElementNS(gpx.ns, "ele");
-                    // <ele> skal ifølge GPX-skemaet stå FØRST i et punkt (før <time> m.fl.)
+                    // According to the GPX schema, <ele> must come FIRST in a point (before <time> etc.)
                     p.node.insertBefore(eleEl, p.node.firstChild);
                 }
                 eleEl.textContent = p.ele;
@@ -349,7 +324,6 @@ window.GpxTools = (function () {
     }
 
     return {
-        FUNCTIONS: FUNCTIONS,
         parse: parse,
         serialize: serialize,
         allPoints: allPoints,
@@ -358,7 +332,6 @@ window.GpxTools = (function () {
         thinPlan: thinPlan,
         applyThin: applyThin,
         detectFields: detectFields,
-        availableFunctions: availableFunctions,
         stripField: stripField,
         fetchElevation: fetchElevation
     };

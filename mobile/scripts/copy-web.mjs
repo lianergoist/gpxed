@@ -1,34 +1,34 @@
-// Bygger appens www/ af editoren i ../web og appens egne filer i www-app/.
-// Køres af "npm run web" (og "npm run sync"). www/ er ikke i git.
+// Builds the app's www/ from the editor in ../web and the app's own files in www-app/.
+// Run by "npm run web" (and "npm run sync"). www/ is not in git.
 //
-//  - ../web kopieres (uden PHP: appen har ingen server).
-//  - www-app/* lægges i www/app/, og Capacitor-bibliotekerne fra
-//    node_modules i www/app/vendor/.
-//  - index.html får appens scripts sat ind: Capacitor + config-app.js
-//    efter config.js, fil-app.js efter fil.js og app-native.js til sidst.
+//  - ../web is copied (without PHP: the app has no server).
+//  - www-app/* goes into www/app/, and the Capacitor libraries from
+//    node_modules into www/app/vendor/.
+//  - index.html gets the app's scripts inserted: Capacitor + config-app.js
+//    after config.js, file-app.js after file.js and app-native.js last.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const rod = join(dirname(fileURLToPath(import.meta.url)), '..');
-const web = join(rod, '..', 'web');
-const www = join(rod, 'www');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const web = join(root, '..', 'web');
+const www = join(root, 'www');
 
 rmSync(www, { recursive: true, force: true });
 cpSync(web, www, { recursive: true, filter: (src) => !src.endsWith('.php') });
 mkdirSync(join(www, 'app', 'vendor'), { recursive: true });
-for (const f of readdirSync(join(rod, 'www-app'))) {
-    cpSync(join(rod, 'www-app', f), join(www, 'app', f));
+for (const f of readdirSync(join(root, 'www-app'))) {
+    cpSync(join(root, 'www-app', f), join(www, 'app', f));
 }
 
-// Filnavn i www/app/vendor/ -> kilde(r) i node_modules (lagt efter hinanden).
+// File name in www/app/vendor/ -> source(s) in node_modules (concatenated).
 const vendor = {
     'capacitor.js': ['@capacitor/core/dist/capacitor.js'],
     'app.js': ['@capacitor/app/dist/plugin.js'],
     'share.js': ['@capacitor/share/dist/plugin.js'],
     'file-picker.js': ['@capawesome/capacitor-file-picker/dist/plugin.js'],
-    // Filesystem bruger hjælpebiblioteket synapse via den globale variabel
-    // "synapse", men synapse.js lægger sig i "outsystemsSynapse".
+    // Filesystem uses the helper library synapse through the global variable
+    // "synapse", but synapse.js registers itself as "outsystemsSynapse".
     'filesystem.js': [
         '@capacitor/synapse/dist/synapse.js',
         { code: 'var synapse = window.outsystemsSynapse;' },
@@ -36,17 +36,17 @@ const vendor = {
     ],
 };
 for (const [target, sources] of Object.entries(vendor)) {
-    const parts = sources.map((s) => (typeof s === 'string' ? readFileSync(join(rod, 'node_modules', s), 'utf8') : s.code));
+    const parts = sources.map((s) => (typeof s === 'string' ? readFileSync(join(root, 'node_modules', s), 'utf8') : s.code));
     writeFileSync(join(www, 'app', 'vendor', target), parts.join('\n;\n'));
 }
 
-// Scripts ind i index.html. Stopper med en fejl, hvis et ankerpunkt mangler.
+// Scripts into index.html. Stops with an error if an anchor is missing.
 const tag = (src) => `<script src="${src}"></script>`;
 let html = readFileSync(join(www, 'index.html'), 'utf8');
 function after(pattern, insert) {
     const m = html.match(pattern);
     if (!m) {
-        console.error(`kopier-web: fandt ikke ${pattern} i index.html`);
+        console.error(`copy-web: did not find ${pattern} in index.html`);
         process.exit(1);
     }
     html = html.replace(m[0], m[0] + '\n' + insert);
@@ -55,8 +55,8 @@ after(/<script src="config\.js[^"]*"><\/script>/, [
     ...Object.keys(vendor).map((f) => tag(`app/vendor/${f}`)),
     tag('app/config-app.js'),
 ].join('\n'));
-after(/<script src="fil\.js[^"]*"><\/script>/, tag('app/fil-app.js'));
+after(/<script src="file\.js[^"]*"><\/script>/, tag('app/file-app.js'));
 after(/<script src="app\.js[^"]*"><\/script>/, tag('app/app-native.js'));
 writeFileSync(join(www, 'index.html'), html);
 
-console.log('kopier-web: www/ er bygget af ../web og www-app/');
+console.log('copy-web: www/ is built from ../web and www-app/');

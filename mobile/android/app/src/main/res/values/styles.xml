@@ -16,8 +16,8 @@
     </style>
 
 
-    <!-- Splash-skærm: Android 12 og nyere viser ikonets grafik på den blå
-         baggrund (windowSplashScreen*); ældre versioner viser @drawable/splash. -->
+    <!-- Splash screen: Android 12 and later show the icon's graphic on the blue
+         background (windowSplashScreen*); older versions show @drawable/splash. -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>

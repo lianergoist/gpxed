@@ -1,73 +1,72 @@
-# Bygning af GPX-editor-appen i Codemagic (https://codemagic.io).
-# Appen ligger i mappen mobile/ og bygges af web/. Hvert script starter i repoets rod.
-# Bygninger startes manuelt i Codemagic (ingen automatiske triggers).
-# Opsætningen følger MitSpors codemagic.yaml.
+# Building the GPX editor app in Codemagic (https://codemagic.io).
+# The app lives in mobile/ and is built from web/. Every script starts in the repo root.
+# Builds are started manually in Codemagic (no automatic triggers).
 
 workflows:
   android-test:
-    name: Android-testversion (APK)
+    name: Android test build (APK)
     instance_type: mac_mini_m2
     max_build_duration: 30
     environment:
       node: 22
       java: 21
     scripts:
-      - name: Installér npm-pakker
+      - name: Install npm packages
         script: |
           cd mobile
           npm ci
-      - name: Byg www/ og kopiér ind i Android-projektet
+      - name: Build www/ and copy it into the Android project
         script: |
           cd mobile
           npm run web
           npx cap sync android
-      - name: Byg debug-APK
+      - name: Build debug APK
         script: |
           cd mobile/android
           ./gradlew assembleDebug
     artifacts:
-      # Debug-APK'en er signeret med en midlertidig testnøgle og kan
-      # installeres direkte på en Android-telefon (ikke til Google Play).
+      # The debug APK is signed with a temporary test key and can be
+      # installed directly on an Android phone (not for Google Play).
       - mobile/android/app/build/outputs/apk/debug/*.apk
 
   ios-adhoc:
-    name: iOS-testversion (ad hoc, til Diawi)
-    # Kræver, at app-id'et dk.rpix.gpxed er oprettet hos Apple (Identifiers),
-    # og at test-iPhonerne er registreret. Kun registrerede enheder kan
-    # installere bygningen.
+    name: iOS test build (ad hoc, for Diawi)
+    # Requires the app id dk.rpix.gpxed to be registered with Apple (Identifiers),
+    # and the test iPhones to be registered. Only registered devices can
+    # install the build.
     instance_type: mac_mini_m2
     max_build_duration: 30
     integrations:
-      # Samme API-nøgle som MitSpor (Personal Account → Integrations → Developer Portal)
+      # App Store Connect API key (Personal Account → Integrations → Developer Portal)
       app_store_connect: mitspor
     environment:
       node: 22
       xcode: 26.6
       groups:
-        # CERTIFICATE_PRIVATE_KEY: den private nøgle til Apple Distribution-certifikatet
+        # CERTIFICATE_PRIVATE_KEY: the private key for the Apple Distribution certificate
         - mitspor_ios
     scripts:
-      - name: Installér npm-pakker
+      - name: Install npm packages
         script: |
           cd mobile
           npm ci
-      - name: Byg www/ og kopiér ind i iOS-projektet
+      - name: Build www/ and copy it into the iOS project
         script: |
           cd mobile
           npm run web
           npx cap sync ios
-      - name: Hent certifikat og profil fra Apple
+      - name: Fetch certificate and profile from Apple
         script: |
           keychain initialize
           app-store-connect fetch-signing-files dk.rpix.gpxed --type IOS_APP_ADHOC --strict-match-identifier --create
           keychain add-certificates
-      - name: Brug signeringsprofilen i Xcode-projektet
+      - name: Use the signing profile in the Xcode project
         script: xcode-project use-profiles
-      - name: Sæt build-nummer
+      - name: Set build number
         script: |
           cd mobile/ios/App
           agvtool new-version -all "$((1000 + BUILD_NUMBER))"
-      - name: Byg IPA
+      - name: Build IPA
         script: |
           xcode-project build-ipa --project mobile/ios/App/App.xcodeproj --scheme App
     artifacts:

@@ -1,22 +1,22 @@
 /* ------------------------------------------------------------------
-   I18N — sprog i GPX-editoren (dansk, engelsk, tysk, fransk, spansk).
+   I18N — languages in the GPX editor (English, Danish, German, French, Spanish).
 
-   Den danske tekst er selv nøglen ("gettext"-stil): t("Trackpoint flyttet")
-   slår op i ordbogen for det valgte sprog (i18n/<kode>.js) og falder
-   tilbage til den danske tekst, hvis oversættelsen mangler. Pladsholdere
-   skrives {navn}: t("{n} punkter", { n: 12 }).
+   The English text is itself the key ("gettext" style): t("Track point moved")
+   looks it up in the dictionary for the chosen language (i18n/<code>.js) and
+   falls back to the English text if the translation is missing. Placeholders
+   are written {name}: t("{n} points", { n: 12 }).
 
-   HTML oversættes med attributter (den danske tekst står i HTML'en):
-     data-i18n              elementets tekst
-     data-i18n-attr="title,aria-label,placeholder"   de nævnte attributter
-     data-i18n-html="@nøgle"   hele elementets HTML (hjælp, om) fra ordbogen
+   HTML is translated with attributes (the English text is in the HTML):
+     data-i18n              the element's text
+     data-i18n-attr="title,aria-label,placeholder"   the listed attributes
+     data-i18n-html="@key"   the element's whole HTML (help, about) from the dictionary
 
-   Sproget vælges sådan (første, der findes):
-     1. ?lang=xx i adressen (gemmes som valg)
-     2. brugerens tidligere valg (localStorage "gpxed-sprog")
-     3. browserens/telefonens foretrukne sprog (navigator.languages)
-     4. engelsk
-   Ved skift sendes hændelsen "gpxed:sprog" på window.
+   The language is chosen like this (first match):
+     1. ?lang=xx in the address (stored as the choice)
+     2. the user's previous choice (localStorage "gpxed-lang")
+     3. the browser's/phone's preferred languages (navigator.languages)
+     4. English
+   On a change, the event "gpxed:lang" is dispatched on window.
 ------------------------------------------------------------------- */
 window.I18N = (function () {
   "use strict";
@@ -29,12 +29,13 @@ window.I18N = (function () {
     es: { name: "Español", locale: "es-ES" }
   };
   const FALLBACK = "en";
-  const STORE_KEY = "gpxed-sprog";
-  const dicts = { da: {} };
+  const STORE_KEY = "gpxed-lang";
+  const OLD_STORE_KEY = "gpxed-sprog"; // before 2026-12; still read
+  const dicts = { en: {} };
 
   function stored() {
     try {
-      return localStorage.getItem(STORE_KEY);
+      return localStorage.getItem(STORE_KEY) || localStorage.getItem(OLD_STORE_KEY);
     } catch (e) {
       return null;
     }
@@ -44,7 +45,7 @@ window.I18N = (function () {
     try {
       localStorage.setItem(STORE_KEY, code);
     } catch (e) {
-      /* ikke kritisk */
+      /* not critical */
     }
   }
 
@@ -59,7 +60,7 @@ window.I18N = (function () {
     const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
     for (const p of prefs) {
       const code = String(p).toLowerCase().split("-")[0];
-      // Norsk og svensk læser oftest dansk bedre end engelsk.
+      // Norwegian and Swedish speakers usually read Danish better than English.
       if (code === "nb" || code === "nn" || code === "no" || code === "sv") return "da";
       if (LANGS[code]) return code;
     }
@@ -80,8 +81,8 @@ window.I18N = (function () {
     return format(s, params);
   }
 
-  // Elementer med data-i18n*: de danske originaler gemmes første gang, så
-  // siden kan oversættes igen ved skift af sprog.
+  // Elements with data-i18n*: the English originals are stored the first time, so
+  // the page can be translated again when the language changes.
   function apply(root) {
     root = root || document;
     root.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -99,9 +100,9 @@ window.I18N = (function () {
       const key = el.dataset.i18nHtml;
       if (!("i18nOrig" in el.dataset)) el.dataset.i18nOrig = el.innerHTML;
       const d = dicts[lang];
-      el.innerHTML = (lang !== "da" && d && d[key]) || el.dataset.i18nOrig;
+      el.innerHTML = (lang !== "en" && d && d[key]) || el.dataset.i18nOrig;
     });
-    document.title = t("GPX-editor");
+    document.title = t("GPX Editor");
     const desc = document.querySelector('meta[name="description"]');
     if (desc) {
       if (!desc.dataset.i18nOrig) desc.dataset.i18nOrig = desc.content;
@@ -116,11 +117,11 @@ window.I18N = (function () {
     document.documentElement.lang = code;
     apply();
     syncSelect();
-    window.dispatchEvent(new CustomEvent("gpxed:sprog", { detail: { lang: code } }));
+    window.dispatchEvent(new CustomEvent("gpxed:lang", { detail: { lang: code } }));
   }
 
-  // Sprogvælgeren i værktøjslinjen: en knap med sprogkoden, med en
-  // usynlig <select> ovenpå, så telefonens egen liste bruges.
+  // The language picker in the toolbar: a button with the language code, with an
+  // invisible <select> on top, so the phone's own list is used.
   function syncSelect() {
     const sel = document.getElementById("lang-select");
     if (!sel) return;
@@ -144,7 +145,7 @@ window.I18N = (function () {
     syncSelect();
   }
 
-  // Oversættes før app.js' DOMContentLoaded-håndtering (i18n.js indlæses først).
+  // Translated before app.js' DOMContentLoaded handler (i18n.js is loaded first).
   document.addEventListener("DOMContentLoaded", () => {
     apply();
     bindSelect();

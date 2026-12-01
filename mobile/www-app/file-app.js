@@ -1,16 +1,16 @@
 /* ------------------------------------------------------------------
-   GpxFile i appen. Erstatter web/fil.js' funktioner med native udgaver,
-   men har samme API, så app.js er uændret.
+   GpxFile in the app. Replaces web/file.js' functions with native versions,
+   but has the same API, so app.js is unchanged.
 
-   - Åbn: systemets filvælger (@capawesome/capacitor-file-picker).
-   - Gem: filen skrives i appens mappe under Dokumenter:
-       Android: Dokumenter/GPX-editor/<navn>.gpx (telefonens fælles mappe)
-       iOS:     Filer › På min iPhone › GPX-editor › <navn>.gpx
-     Den valgte fil kan ikke gemmes oven i sig selv (filvælgeren giver kun
-     en kopi), så første Gem af en åbnet fil laver en fil med samme navn
-     i appens mappe. Derefter gemmes der oven i den.
-   - Del: filen lægges i appens cache og sendes til delemenuen
-     (@capacitor/share), fx til Drev, mail eller en anden GPX-app.
+   - Open: the system file picker (@capawesome/capacitor-file-picker).
+   - Save: the file is written to the app's folder under Documents:
+       Android: Documents/GPX-editor/<name>.gpx (the phone's shared folder)
+       iOS:     Files › On My iPhone › GPX-editor › <name>.gpx
+     The chosen file cannot be saved over itself (the file picker only gives
+     a copy), so the first Save of an opened file creates a file with the same name
+     in the app's folder. After that it is saved over that one.
+   - Share: the file is put in the app's cache and sent to the share sheet
+     (@capacitor/share), e.g. to Drive, mail or another GPX app.
 ------------------------------------------------------------------- */
 (function () {
   "use strict";
@@ -24,7 +24,7 @@
   const DIR = "DOCUMENTS";
   const FOLDER = isIOS ? "" : "GPX-editor/";
   const t = (text, params) => window.I18N.t(text, params);
-  const where = () => (isIOS ? t("Filer › På min iPhone › GPX-editor") : t("Dokumenter/GPX-editor"));
+  const where = () => (isIOS ? t("Files › On My iPhone › GPX-editor") : t("Documents/GPX-editor"));
 
   function isCancel(e) {
     return /cancel/i.test(String((e && (e.message || e.code)) || e));
@@ -50,13 +50,13 @@
     return { name: f.name || "rute.gpx", text: decodeBase64(f.data), handle: null };
   }
 
-  // Android 8-10 kræver tilladelse til den fælles Dokumenter-mappe.
+  // Android 8-10 require permission for the shared Documents folder.
   async function ensurePermission() {
     if (isIOS) return;
     try {
       let p = await Filesystem.checkPermissions();
       if (p.publicStorage !== "granted") p = await Filesystem.requestPermissions();
-      if (p.publicStorage !== "granted") throw new Error(t("Appen fik ikke lov til at gemme i Dokumenter."));
+      if (p.publicStorage !== "granted") throw new Error(t("The app was not allowed to save to Documents."));
     } catch (e) {
       if (/not implemented/i.test(e.message || "")) return;
       throw e;
@@ -78,19 +78,19 @@
     try {
       await Filesystem.writeFile({ path, data: text, directory: DIR, encoding: "utf8", recursive: true });
     } catch (e) {
-      // Fx en fil, en tidligere installation af appen lavede (Android).
-      throw new Error(t("Kunne ikke skrive {name}. Prøv \"Gem som …\" med et andet navn.", { name }) + ` (${e.message || e})`);
+      // E.g. a file a previous installation of the app created (Android).
+      throw new Error(t("Could not write {name}. Try \"Save as …\" with a different name.", { name }) + ` (${e.message || e})`);
     }
-    return { name, handle: { native: true, path }, how: "saved", message: t("Gemt i {sted}", { sted: `${where()}/${name}` }) };
+    return { name, handle: { native: true, path }, how: "saved", message: t("Saved to {place}", { place: `${where()}/${name}` }) };
   }
 
   async function saveAs(text, name) {
     let n = web.safeName(name);
     for (;;) {
-      const answer = window.prompt(t("Gem i {sted} som:", { sted: where() }), n);
+      const answer = window.prompt(t("Save to {place} as:", { place: where() }), n);
       if (answer === null) return null;
       n = web.safeName(answer);
-      if (!(await exists(FOLDER + n)) || window.confirm(t("{name} findes allerede. Vil du erstatte den?", { name: n }))) break;
+      if (!(await exists(FOLDER + n)) || window.confirm(t("{name} already exists. Do you want to replace it?", { name: n }))) break;
     }
     return write(text, n);
   }
@@ -103,8 +103,8 @@
     }
     const n = web.safeName(name);
     if (await exists(FOLDER + n)) {
-      // En åbnet fil med samme navn som en, der allerede ligger i mappen.
-      return window.confirm(t("{name} findes allerede i {sted}. Vil du erstatte den?", { name: n, sted: where() }) + "\n\n" + t("Vælg Annuller for at gemme under et andet navn."))
+      // An opened file with the same name as one already in the folder.
+      return window.confirm(t("{name} already exists in {place}. Do you want to replace it?", { name: n, place: where() }) + "\n\n" + t("Choose Cancel to save under a different name."))
         ? write(text, n)
         : saveAs(text, n);
     }
@@ -112,11 +112,11 @@
   }
 
   async function share(text, name) {
-    if (!Share) throw new Error(t("Deling er ikke tilgængelig."));
+    if (!Share) throw new Error(t("Sharing is not available."));
     const n = web.safeName(name);
     const { uri } = await Filesystem.writeFile({ path: "del/" + n, data: text, directory: "CACHE", encoding: "utf8", recursive: true });
     try {
-      await Share.share({ title: n, files: [uri], dialogTitle: t("Del GPX-fil") });
+      await Share.share({ title: n, files: [uri], dialogTitle: t("Share GPX file") });
       return true;
     } catch (e) {
       if (isCancel(e)) return false;

@@ -6,14 +6,14 @@
 	<string>$(CAPACITOR_DEBUG)</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
-	<!-- Appens Dokumenter-mappe vises i Filer (På min iPhone › GPX-editor),
-	     så gemte GPX-filer kan findes og bruges af andre apps. -->
+	<!-- The app's Documents folder is shown in Files (On My iPhone › GPX-editor),
+	     so saved GPX files can be found and used by other apps. -->
 	<key>UIFileSharingEnabled</key>
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
-	<!-- Sprogene, appen findes på. Uden dem melder WKWebView kun engelsk
-	     i navigator.languages, og editoren kan ikke vælge telefonens sprog. -->
+	<!-- The languages the app is available in. Without them WKWebView only reports
+	     English in navigator.languages, and the editor cannot pick the phone's language. -->
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>da</string>

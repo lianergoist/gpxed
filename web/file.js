@@ -1,22 +1,22 @@
 /* ------------------------------------------------------------------
-   GpxFile — åbn og gem GPX-filer på brugerens egen enhed.
+   GpxFile — open and save GPX files on the user's own device.
 
-   Al adgang til filer går gennem dette modul, så app.js ikke skal vide,
-   om den kører i en browser eller i appen (Capacitor). Appen kan senere
-   få sin egen udgave af open()/save()/saveAs() med native plugins.
+   All file access goes through this module, so app.js does not need to
+   know whether it runs in a browser or in the app (Capacitor). The app has
+   its own version of open()/save()/saveAs() with native plugins (file-app.js).
 
-   Browseren:
-   - Chrome/Edge på computer har File System Access API: filen kan åbnes
-     og gemmes direkte oven i sig selv (handle).
-   - Andre browsere (Firefox, Safari, mobil): filen åbnes med en almindelig
-     filvælger og gemmes som en download. Hvor det er muligt, kan filen
-     også deles (navigator.share), fx til "Arkiver i Filer" på iOS.
+   In the browser:
+   - Chrome/Edge on desktop have the File System Access API: the file can be
+     opened and saved directly over itself (handle).
+   - Other browsers (Firefox, Safari, mobile): the file is opened with an
+     ordinary file picker and saved as a download. Where possible the file
+     can also be shared (navigator.share), e.g. to "Save to Files" on iOS.
 
-   open()                   -> { name, text, handle } eller null (fortrudt)
+   open()                   -> { name, text, handle } or null (cancelled)
    readFile(file)           -> { name, text, handle: null }
    save(text, name, handle) -> { name, handle, how } how: "overwrite" | "saved" | "download"
-   saveAs(text, name)       -> som save(), men spørger altid om placering
-   canShare()               -> true, hvis filen kan deles
+   saveAs(text, name)       -> like save(), but always asks for a location
+   canShare()               -> true if the file can be shared
    share(text, name)        -> Promise
 ------------------------------------------------------------------- */
 window.GpxFile = (function () {
@@ -33,10 +33,10 @@ window.GpxFile = (function () {
     return e && (e.name === "AbortError" || e.name === "NotAllowedError");
   }
 
-  // Filnavnet, der foreslås ved gem: altid med .gpx og uden tegn, som
-  // filsystemer ikke vil have.
+  // The file name suggested on save: always with .gpx and without characters
+  // that file systems do not accept.
   function safeName(name) {
-    let n = String(name || "rute").replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").trim() || "rute";
+    let n = String(name || "route").replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").trim() || "route";
     if (!/\.gpx$/i.test(n)) n += ".gpx";
     return n;
   }
@@ -49,8 +49,8 @@ window.GpxFile = (function () {
     return new Promise((resolve) => {
       const input = document.createElement("input");
       input.type = "file";
-      // iOS gråner .gpx-filer ud, hvis accept er sat, fordi systemet ikke
-      // kender filtypen. Dér vises alle filer.
+      // iOS greys out .gpx files if accept is set, because the system does not
+      // know the file type. There all files are shown.
       if (!isIOS) input.accept = ".gpx," + MIME;
       input.style.display = "none";
       document.body.appendChild(input);
@@ -89,7 +89,7 @@ window.GpxFile = (function () {
     if (handle.queryPermission) {
       let perm = await handle.queryPermission({ mode: "readwrite" });
       if (perm !== "granted") perm = await handle.requestPermission({ mode: "readwrite" });
-      if (perm !== "granted") throw new Error(window.I18N ? I18N.t("Editoren fik ikke lov til at skrive i filen.") : "Editoren fik ikke lov til at skrive i filen.");
+      if (perm !== "granted") throw new Error(window.I18N ? I18N.t("The editor was not allowed to write to the file.") : "The editor was not allowed to write to the file.");
     }
     const writable = await handle.createWritable();
     await writable.write(new Blob([text], { type: MIME }));
@@ -111,7 +111,7 @@ window.GpxFile = (function () {
     }, 1000);
   }
 
-  // Returnerer null, hvis brugeren fortrød.
+  // Returns null if the user cancelled.
   async function saveAs(text, name) {
     const suggested = safeName(name);
     if (hasSavePicker) {

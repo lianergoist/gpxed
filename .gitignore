@@ -1,4 +1,4 @@
-# Signeringsnøgler og certifikater til appen — må aldrig i git
+# Signing keys and certificates for the app — must never go into git
 *.keystore
 *.jks
 *.p8

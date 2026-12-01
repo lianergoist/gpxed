@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<link rel="icon" type="image/svg+xml" href="grafik/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="grafik/favicon-32.png">
-<link rel="apple-touch-icon" href="grafik/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <title>GPX-editor</title>
 <link rel="alternate" hreflang="da" href="https://rpix.dk/gpxed/web/?lang=da">
 <link rel="alternate" hreflang="en" href="https://rpix.dk/gpxed/web/?lang=en">
@@ -13,29 +13,29 @@
 <link rel="alternate" hreflang="fr" href="https://rpix.dk/gpxed/web/?lang=fr">
 <link rel="alternate" hreflang="es" href="https://rpix.dk/gpxed/web/?lang=es">
 <link rel="alternate" hreflang="x-default" href="https://rpix.dk/gpxed/web/">
-<meta name="description" content="Åbn en GPX-fil fra din enhed, redigér den på kortet, og gem den igen. Filen forlader ikke din enhed.">
+<meta name="description" content="Open a GPX file from your device, edit it on the map and save it again. The file never leaves your device.">
 
-<script src="assets/tema.js?v=1"></script>
+<script src="assets/theme.js?v=2"></script>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-<link rel="stylesheet" href="style.css?v=1" />
-<link rel="stylesheet" href="lokal.css?v=3" />
+<link rel="stylesheet" href="style.css?v=2" />
+<link rel="stylesheet" href="local.css?v=4" />
 </head>
 <body>
 
 <div id="toolbar">
-  <div class="toolbar-group tool-group" role="group" aria-label="Fil" data-i18n-attr="aria-label">
-    <button id="btn-open" title="Åbn en GPX-fil fra enheden (Ctrl+O)" aria-label="Åbn" data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="btn-text" data-i18n>Åbn</span></button>
-    <button id="btn-new" title="Tegn en ny rute" aria-label="Ny" data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6"/><path d="M9 15h6"/></svg><span class="btn-text" data-i18n>Ny</span></button>
+  <div class="toolbar-group tool-group" role="group" aria-label="File" data-i18n-attr="aria-label">
+    <button id="btn-open" title="Open a GPX file from your device (Ctrl+O)" aria-label="Open" data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="btn-text" data-i18n>Open</span></button>
+    <button id="btn-new" title="Draw a new route" aria-label="New" data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6"/><path d="M9 15h6"/></svg><span class="btn-text" data-i18n>New</span></button>
   </div>
 
-  <div class="toolbar-group tool-group" role="group" aria-label="Redigering" data-i18n-attr="aria-label">
-    <button id="btn-save-server" title="Gem filen på enheden (Ctrl+S)" aria-label="Gem" disabled data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg><span class="btn-text" data-i18n>Gem</span></button>
-    <button id="btn-undo" title="Fortryd (Ctrl+Z)" aria-label="Fortryd" disabled data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span class="btn-text" data-i18n>Fortryd</span></button>
-    <button id="btn-redo" title="Gendan (Ctrl+Y)" aria-label="Gendan" disabled data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span class="btn-text" data-i18n>Gendan</span></button>
+  <div class="toolbar-group tool-group" role="group" aria-label="Editing" data-i18n-attr="aria-label">
+    <button id="btn-save-server" title="Save the file to your device (Ctrl+S)" aria-label="Save" disabled data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg><span class="btn-text" data-i18n>Save</span></button>
+    <button id="btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span class="btn-text" data-i18n>Undo</span></button>
+    <button id="btn-redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span class="btn-text" data-i18n>Redo</span></button>
   </div>
 
   <div class="toolbar-group toolbar-group-help">
-    <!-- Sprog: knappen viser koden; den usynlige select ovenpå åbner listen. -->
+    <!-- Language: the button shows the code; the invisible select on top opens the list. -->
     <label class="lang-picker" title="Language · Sprog · Sprache · Langue · Idioma">
       <svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
       <span id="lang-code" aria-hidden="true">DA</span>
@@ -44,274 +44,274 @@
     <div class="menu-wrap">
       <button id="btn-menu" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="editor-menu" data-i18n-attr="title,aria-label"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><span class="btn-text" data-i18n>Menu</span></button>
       <div id="editor-menu" class="editor-menu" role="menu" hidden>
-        <button type="button" role="menuitem" data-menu="saveas" data-i18n>Gem som …</button>
-        <button type="button" role="menuitem" data-menu="share" hidden data-i18n>Del filen …</button>
+        <button type="button" role="menuitem" data-menu="saveas" data-i18n>Save as …</button>
+        <button type="button" role="menuitem" data-menu="share" hidden data-i18n>Share file …</button>
         <div class="editor-menu-sep" role="separator"></div>
-        <button type="button" role="menuitem" data-menu="meta" data-i18n>Rediger metadata</button>
-        <button type="button" role="menuitem" data-menu="strip" data-i18n>Slet datafelter</button>
-        <button type="button" role="menuitem" data-menu="ele" data-i18n>Rediger højdedata</button>
-        <button type="button" role="menuitem" data-menu="thin" data-i18n>Udtynd punkter</button>
-        <button type="button" role="menuitem" data-menu="mergeall" hidden data-i18n>Saml alle etaper</button>
+        <button type="button" role="menuitem" data-menu="meta" data-i18n>Edit metadata</button>
+        <button type="button" role="menuitem" data-menu="strip" data-i18n>Delete data fields</button>
+        <button type="button" role="menuitem" data-menu="ele" data-i18n>Edit elevation data</button>
+        <button type="button" role="menuitem" data-menu="thin" data-i18n>Thin out points</button>
+        <button type="button" role="menuitem" data-menu="mergeall" hidden data-i18n>Merge all stages</button>
         <div class="editor-menu-sep" role="separator"></div>
-        <button type="button" role="menuitem" data-menu="help" data-i18n>Hjælp</button>
-        <button type="button" role="menuitem" data-menu="about" data-i18n>Om editoren</button>
+        <button type="button" role="menuitem" data-menu="help" data-i18n>Help</button>
+        <button type="button" role="menuitem" data-menu="about" data-i18n>About the editor</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Filens titel, antal punkter og længde, og under dem den seneste besked. -->
+<!-- The file's title, number of points and length, and below them the latest message. -->
 <div id="route-title-bar">
   <div class="route-title-line">
-    <strong id="route-title-kind" data-i18n>Fil:</strong> <span id="route-title-label" class="truncate">—</span>
+    <strong id="route-title-kind" data-i18n>File:</strong> <span id="route-title-label" class="truncate">—</span>
     <span id="route-stats"></span>
   </div>
   <div id="status" role="status"></div>
 </div>
 
 <dialog id="edit-meta-dialog" class="modal-dialog">
-  <button type="button" id="edit-meta-dialog-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
-  <h2 id="edit-meta-heading" data-i18n>Rediger metadata</h2>
+  <button type="button" id="edit-meta-dialog-close" class="modal-close" aria-label="Close" data-i18n-attr="aria-label">&times;</button>
+  <h2 id="edit-meta-heading" data-i18n>Edit metadata</h2>
   <div id="edit-meta-errors" class="modal-errors" hidden></div>
   <div id="meta-panel">
     <label>
-      <span data-i18n>Titel</span>
-      <input type="text" id="meta-title" maxlength="200" placeholder="Rutens titel" data-i18n-attr="placeholder">
+      <span data-i18n>Title</span>
+      <input type="text" id="meta-title" maxlength="200" placeholder="Route title" data-i18n-attr="placeholder">
     </label>
     <label>
-      <span data-i18n>Beskrivelse</span>
-      <textarea id="meta-description" placeholder="Valgfri beskrivelse" data-i18n-attr="placeholder"></textarea>
+      <span data-i18n>Description</span>
+      <textarea id="meta-description" placeholder="Optional description" data-i18n-attr="placeholder"></textarea>
     </label>
-    <p class="thin-hint" data-i18n>Titlen skrives i filens &lt;metadata&gt; og som navn på det første spor eller den første rute. Beskrivelsen skrives i &lt;metadata&gt;. Du kan fortryde, og intet gemmes, før du trykker Gem.</p>
+    <p class="thin-hint" data-i18n>The title is written to the file's &lt;metadata&gt; and as the name of the first track or route. The description is written to &lt;metadata&gt;. You can undo, and nothing is saved until you press Save.</p>
   </div>
-  <button type="button" id="btn-save-meta-dialog" class="btn btn-primary" data-i18n>Anvend</button>
+  <button type="button" id="btn-save-meta-dialog" class="btn btn-primary" data-i18n>Apply</button>
 </dialog>
 
 <div id="map"></div>
 
-<!-- Vises, når en fil trækkes ind over siden. -->
-<div id="drop-overlay" hidden><div data-i18n>Slip GPX-filen for at åbne den</div></div>
+<!-- Shown when a file is dragged over the page. -->
+<div id="drop-overlay" hidden><div data-i18n>Drop the GPX file to open it</div></div>
 
-<!-- Markerings-tilstand: vises, når en strækning er markeret. -->
+<!-- Select mode: shown when a stretch is selected. -->
 <div id="selection-bar" class="selection-bar" hidden>
   <span id="selection-summary" class="selection-summary"></span>
   <div class="selection-buttons">
-    <button type="button" id="btn-selection-stats" data-i18n>Statistik</button>
-    <button type="button" id="btn-selection-save" data-i18n>Gem som ny fil</button>
-    <button type="button" id="btn-selection-delete" class="selection-delete" data-i18n>Slet</button>
-    <button type="button" id="btn-selection-clear" class="selection-clear" aria-label="Ryd markeringen" title="Ryd markeringen" data-i18n-attr="title,aria-label">&times;</button>
+    <button type="button" id="btn-selection-stats" data-i18n>Statistics</button>
+    <button type="button" id="btn-selection-save" data-i18n>Save as new file</button>
+    <button type="button" id="btn-selection-delete" class="selection-delete" data-i18n>Delete</button>
+    <button type="button" id="btn-selection-clear" class="selection-clear" aria-label="Clear the selection" title="Clear the selection" data-i18n-attr="title,aria-label">&times;</button>
   </div>
 </div>
 
 <dialog id="selection-stats-dialog" class="modal-dialog">
-  <button type="button" id="selection-stats-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
-  <h2 data-i18n>Statistik for markeringen</h2>
+  <button type="button" id="selection-stats-close" class="modal-close" aria-label="Close" data-i18n-attr="aria-label">&times;</button>
+  <h2 data-i18n>Statistics for the selection</h2>
   <dl id="selection-stats" class="ele-stats"></dl>
-  <p class="thin-hint" data-i18n>Tid og hastighed kræver tidsstempler i filen. Afstanden regnes ikke mellem to segmenter.</p>
+  <p class="thin-hint" data-i18n>Time and speed require timestamps in the file. Distance is not counted between two segments.</p>
 </dialog>
 
 <dialog id="point-info-dialog" class="modal-dialog">
-  <button type="button" id="point-info-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
-  <h2 data-i18n>Info om punktet</h2>
+  <button type="button" id="point-info-close" class="modal-close" aria-label="Close" data-i18n-attr="aria-label">&times;</button>
+  <h2 data-i18n>Point information</h2>
   <dl id="point-info" class="ele-stats"></dl>
-  <p class="thin-hint" data-i18n>Afstanden måles langs ruten og regnes ikke mellem to segmenter. Tid og hastighed kræver tidsstempler i filen.</p>
+  <p class="thin-hint" data-i18n>Distance is measured along the route and is not counted between two segments. Time and speed require timestamps in the file.</p>
 </dialog>
 
 <dialog id="save-selection-dialog" class="modal-dialog">
-  <button type="button" id="save-selection-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
-  <h2 data-i18n>Gem som ny fil</h2>
+  <button type="button" id="save-selection-close" class="modal-close" aria-label="Close" data-i18n-attr="aria-label">&times;</button>
+  <h2 data-i18n>Save as new file</h2>
   <div id="save-selection-errors" class="modal-errors" hidden></div>
   <div id="save-selection-form" class="modal-dialog-body">
     <p id="save-selection-text" class="thin-hint"></p>
     <label>
-      <span data-i18n>Titel</span>
+      <span data-i18n>Title</span>
       <input type="text" id="save-selection-title" maxlength="200">
     </label>
   </div>
-  <button type="button" id="btn-save-selection" class="btn btn-primary"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> <span data-i18n>Gem som ny fil</span></button>
+  <button type="button" id="btn-save-selection" class="btn btn-primary"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> <span data-i18n>Save as new file</span></button>
 </dialog>
 
-<!-- Opdel-tilstand: vises, mens tilstanden er valgt. -->
+<!-- Split mode: shown while the mode is chosen. -->
 <div id="split-bar" class="selection-bar" hidden>
   <span id="split-summary" class="selection-summary"></span>
   <div class="selection-buttons">
-    <button type="button" id="btn-split-segments" data-i18n>Opdel ved filens spor</button>
-    <button type="button" id="btn-split-save" data-i18n>Gem etaperne</button>
-    <button type="button" id="btn-split-clear" class="selection-clear" aria-label="Fjern alle delepunkter" title="Fjern alle delepunkter" data-i18n-attr="title,aria-label">&times;</button>
+    <button type="button" id="btn-split-segments" data-i18n>Split by the file's tracks</button>
+    <button type="button" id="btn-split-save" data-i18n>Save the stages</button>
+    <button type="button" id="btn-split-clear" class="selection-clear" aria-label="Remove all split points" title="Remove all split points" data-i18n-attr="title,aria-label">&times;</button>
   </div>
 </div>
 
 <dialog id="split-dialog" class="modal-dialog">
-  <button type="button" id="split-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
-  <h2 data-i18n>Gem etaperne som filer</h2>
+  <button type="button" id="split-close" class="modal-close" aria-label="Close" data-i18n-attr="aria-label">&times;</button>
+  <h2 data-i18n>Save the stages as files</h2>
   <div id="split-errors" class="modal-errors" hidden></div>
   <div id="split-form" class="modal-dialog-body">
-    <p class="thin-hint" data-i18n>Hver etape gemmes som sin egen GPX-fil. Waypoints kommer med i den etape, de ligger nærmest. Den fil, du redigerer, ændres ikke.</p>
+    <p class="thin-hint" data-i18n>Each stage is saved as its own GPX file. Waypoints go with the stage they are closest to. The file you are editing is not changed.</p>
     <ol id="split-stage-list" class="split-stage-list"></ol>
   </div>
-  <button type="button" id="btn-split-confirm" class="btn btn-primary"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> <span data-i18n>Gem etaperne</span></button>
+  <button type="button" id="btn-split-confirm" class="btn btn-primary"><svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> <span data-i18n>Save the stages</span></button>
 </dialog>
 
 <dialog id="insert-waypoint-dialog" class="modal-dialog">
-  <button type="button" id="insert-waypoint-dialog-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
-  <h2 id="insert-waypoint-dialog-title" data-i18n>Indsæt waypoint</h2>
+  <button type="button" id="insert-waypoint-dialog-close" class="modal-close" aria-label="Close" data-i18n-attr="aria-label">&times;</button>
+  <h2 id="insert-waypoint-dialog-title" data-i18n>Insert waypoint</h2>
   <div id="insert-waypoint-errors" class="modal-errors" hidden></div>
   <div class="modal-dialog-body">
     <label>
-      <span data-i18n>Navn</span>
-      <input type="text" id="insert-waypoint-name" maxlength="200" placeholder="Navn på waypointet" data-i18n-attr="placeholder">
+      <span data-i18n>Name</span>
+      <input type="text" id="insert-waypoint-name" maxlength="200" placeholder="Waypoint name" data-i18n-attr="placeholder">
     </label>
     <label>
-      <span data-i18n>Beskrivelse</span>
-      <textarea id="insert-waypoint-desc" placeholder="Valgfri beskrivelse" data-i18n-attr="placeholder"></textarea>
+      <span data-i18n>Description</span>
+      <textarea id="insert-waypoint-desc" placeholder="Optional description" data-i18n-attr="placeholder"></textarea>
     </label>
   </div>
-  <button type="button" id="btn-save-insert-waypoint" class="btn btn-primary" data-i18n>Anvend</button>
-  <button type="button" id="btn-links-insert-waypoint" class="link-btn" hidden data-i18n>🔗 Links og billeder</button>
-  <button type="button" id="btn-delete-insert-waypoint" class="link-btn danger" hidden data-i18n>🗑 Slet waypoint</button>
+  <button type="button" id="btn-save-insert-waypoint" class="btn btn-primary" data-i18n>Apply</button>
+  <button type="button" id="btn-links-insert-waypoint" class="link-btn" hidden data-i18n>🔗 Links and images</button>
+  <button type="button" id="btn-delete-insert-waypoint" class="link-btn danger" hidden data-i18n>🗑 Delete waypoint</button>
 </dialog>
 
 <dialog id="thin-dialog" class="modal-dialog">
-  <button type="button" id="thin-dialog-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
-  <h2 id="thin-dialog-heading" data-i18n>Mange punkter</h2>
+  <button type="button" id="thin-dialog-close" class="modal-close" aria-label="Close" data-i18n-attr="aria-label">&times;</button>
+  <h2 id="thin-dialog-heading" data-i18n>Many points</h2>
   <p id="thin-dialog-text"></p>
-  <p class="thin-hint" data-i18n>Udtynding fjerner punkter på lige strækninger og bevarer sving, slingrende stier og bakker. Let, Middel og Kraftig tillader 2, 5 og 10 meters afvigelse. Der bliver højst 50 m og 60 sekunder mellem de punkter, der er tilbage. Du kan fortryde, og intet gemmes, før du trykker Gem.</p>
+  <p class="thin-hint" data-i18n>Thinning removes points on straight sections and keeps bends, winding paths and hills. Light, Medium and Strong allow 2, 5 and 10 metres of deviation. At most 50 m and 60 seconds remain between the remaining points. You can undo, and nothing is saved until you press Save.</p>
   <div class="thin-buttons">
-    <button type="button" class="btn-primary" data-thin-tolerance="2" data-i18n>Let</button>
-    <button type="button" class="btn-primary" data-thin-tolerance="5" data-i18n>Middel</button>
-    <button type="button" class="btn-primary" data-thin-tolerance="10" data-i18n>Kraftig</button>
+    <button type="button" class="btn-primary" data-thin-tolerance="2" data-i18n>Light</button>
+    <button type="button" class="btn-primary" data-thin-tolerance="5" data-i18n>Medium</button>
+    <button type="button" class="btn-primary" data-thin-tolerance="10" data-i18n>Strong</button>
   </div>
-  <button type="button" id="thin-dialog-skip" class="link-btn thin-skip" data-i18n>Fortsæt uden at udtynde</button>
+  <button type="button" id="thin-dialog-skip" class="link-btn thin-skip" data-i18n>Continue without thinning</button>
 </dialog>
 
 <dialog id="strip-dialog" class="modal-dialog">
-  <button type="button" id="strip-dialog-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
-  <h2 data-i18n>Slet datafelter</h2>
-  <p class="thin-hint" data-i18n>De datafelter, filen indeholder. Slet fjerner feltets data fra selve filen. Du kan fortryde, og intet gemmes, før du trykker Gem.</p>
+  <button type="button" id="strip-dialog-close" class="modal-close" aria-label="Close" data-i18n-attr="aria-label">&times;</button>
+  <h2 data-i18n>Delete data fields</h2>
+  <p class="thin-hint" data-i18n>The data fields the file contains. Delete removes the field's data from the file itself. You can undo, and nothing is saved until you press Save.</p>
   <ul id="strip-list" class="data-fields-list"></ul>
 </dialog>
 
 <dialog id="ele-dialog" class="modal-dialog">
-  <button type="button" id="ele-dialog-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
-  <h2 data-i18n>Rediger højdedata</h2>
+  <button type="button" id="ele-dialog-close" class="modal-close" aria-label="Close" data-i18n-attr="aria-label">&times;</button>
+  <h2 data-i18n>Edit elevation data</h2>
   <div id="ele-errors" class="modal-errors" hidden></div>
   <dl id="ele-stats" class="ele-stats"></dl>
-  <p class="thin-hint" data-i18n>"Hent fra internettet" slår højden op for hvert punkt i en højdemodel (SRTM, 30 m opløsning, via Open Topo Data) og overskriver de højder, filen har. Punkternes koordinater sendes til Open Topo Data. Det tager cirka et sekund pr. 100 punkter. Du kan fortryde, og intet gemmes, før du trykker Gem.</p>
+  <p class="thin-hint" data-i18n>"Fetch from the internet" looks up the elevation of each point in an elevation model (SRTM, 30 m resolution, via Open Topo Data) and overwrites the elevations in the file. The coordinates of the points are sent to Open Topo Data. It takes about one second per 100 points. You can undo, and nothing is saved until you press Save.</p>
   <div class="thin-buttons">
-    <button type="button" class="btn-primary" id="ele-fetch" data-i18n>Hent fra internettet</button>
-    <button type="button" class="btn-primary btn-danger" id="ele-delete" hidden data-i18n>Slet højdedata</button>
+    <button type="button" class="btn-primary" id="ele-fetch" data-i18n>Fetch from the internet</button>
+    <button type="button" class="btn-primary btn-danger" id="ele-delete" hidden data-i18n>Delete elevation data</button>
   </div>
   <p id="ele-status" class="thin-hint" hidden></p>
 </dialog>
 
 <dialog id="edit-images-dialog" class="modal-dialog images-dialog">
-  <button type="button" id="edit-images-dialog-close" class="modal-close" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
-  <h2 id="edit-images-dialog-title" data-i18n>Links og billeder</h2>
+  <button type="button" id="edit-images-dialog-close" class="modal-close" aria-label="Close" data-i18n-attr="aria-label">&times;</button>
+  <h2 id="edit-images-dialog-title" data-i18n>Links and images</h2>
   <div id="edit-images-errors" class="modal-errors" hidden></div>
   <div class="modal-dialog-body">
     <label>
-      <span data-i18n>Titel</span>
-      <input type="text" id="edit-images-waypoint-name" maxlength="200" placeholder="Navn på waypointet" data-i18n-attr="placeholder">
+      <span data-i18n>Title</span>
+      <input type="text" id="edit-images-waypoint-name" maxlength="200" placeholder="Waypoint name" data-i18n-attr="placeholder">
     </label>
     <label>
-      <span data-i18n>Beskrivelse</span>
-      <textarea id="edit-images-waypoint-desc" rows="3" placeholder="Valgfri beskrivelse" data-i18n-attr="placeholder"></textarea>
+      <span data-i18n>Description</span>
+      <textarea id="edit-images-waypoint-desc" rows="3" placeholder="Optional description" data-i18n-attr="placeholder"></textarea>
     </label>
-    <p class="images-dialog-hint" data-i18n>Waypointets &lt;link&gt;-felter. Links til billeder på nettet vises som miniaturer. Træk i ⠿ for at ændre rækkefølgen.</p>
+    <p class="images-dialog-hint" data-i18n>The waypoint's &lt;link&gt; fields. Links to images on the web are shown as thumbnails. Drag ⠿ to change the order.</p>
     <ul id="edit-images-list" class="images-sortable-list"></ul>
   </div>
-  <button type="button" id="btn-save-edit-images" class="btn btn-primary" data-i18n>Anvend</button>
-  <button type="button" id="btn-delete-edit-images-waypoint" class="link-btn danger" hidden data-i18n>🗑 Slet waypoint</button>
+  <button type="button" id="btn-save-edit-images" class="btn btn-primary" data-i18n>Apply</button>
+  <button type="button" id="btn-delete-edit-images-waypoint" class="link-btn danger" hidden data-i18n>🗑 Delete waypoint</button>
 </dialog>
 
 <dialog id="about-dialog">
   <div class="dialog-header">
-    <h2 data-i18n>Om editoren</h2>
-    <button type="button" id="about-dialog-close" class="close-btn" aria-label="Luk" data-i18n-attr="aria-label">&times;</button>
+    <h2 data-i18n>About the editor</h2>
+    <button type="button" id="about-dialog-close" class="close-btn" aria-label="Close" data-i18n-attr="aria-label">&times;</button>
   </div>
   <div class="dialog-content" data-i18n-html="@about">
-    <p>En GPX-editor, der arbejder direkte på filer på din egen enhed. Du åbner en GPX-fil, redigerer den på kortet og gemmer den igen. Filen bliver på din enhed og sendes ikke til nogen server.</p>
-    <p>Kortet hentes fra OpenStreetMap. Bruger du "Hent fra internettet" under højdedata, sendes punkternes koordinater til Open Topo Data for at slå højderne op.</p>
-    <p>Editoren er en udgave af GPX-editoren fra <a href="https://mitspor.dk" target="_blank" rel="noopener">MitSpor</a>, hvor du også kan gemme, vise og dele dine ruter.</p>
+    <p>A GPX editor that works directly on files on your own device. You open a GPX file, edit it on the map and save it again. The file stays on your device and is not sent to any server.</p>
+    <p>The map is loaded from OpenStreetMap. If you use "Fetch from the internet" for elevation data, the coordinates of the points are sent to Open Topo Data to look up the elevations.</p>
+    <p>The editor is a version of the GPX editor from <a href="https://mitspor.dk" target="_blank" rel="noopener">MitSpor</a>, where you can also store, display and share your routes.</p>
   </div>
 </dialog>
 
 <dialog id="help-dialog">
   <div class="dialog-header">
-    <h2 data-i18n>Hjælp</h2>
-    <button id="btn-close-help" class="close-btn" title="Luk" data-i18n-attr="title">✖</button>
+    <h2 data-i18n>Help</h2>
+    <button id="btn-close-help" class="close-btn" title="Close" data-i18n-attr="title">✖</button>
   </div>
   <div class="dialog-content" data-i18n-html="@help">
-    <h3>Åbn og gem</h3>
+    <h3>Open and save</h3>
     <ul>
-      <li data-help="open"><strong>Åbn:</strong> vælg en GPX-fil på enheden. På en computer kan du også trække filen ind på kortet.</li>
-      <li><strong>Ny:</strong> start en tom rute. Klik på kortet for at placere punkter ét efter ét.</li>
-      <li data-help="save"><strong>Gem:</strong> gemmer filen på enheden. I Chrome og Edge på en computer gemmes den direkte oven i den fil, du åbnede. I andre browsere og på telefoner hentes den som en ny fil (en download).</li>
-      <li><strong>Gem som …</strong> og <strong>Del filen …</strong> i menuen (☰) gemmer under et nyt navn eller sender filen til en anden app, fx Filer på iPhone.</li>
-      <li>Knappen Gem er rød, når der er ugemte ændringer. Editoren husker også dine ugemte ændringer i browseren, så du kan få dem tilbage, hvis siden lukkes ved et uheld.</li>
-      <li>Alle øvrige data i filen (puls, kadence osv.) bevares uændret, når du gemmer.</li>
+      <li data-help="open"><strong>Open:</strong> choose a GPX file on your device. On a computer you can also drag the file onto the map.</li>
+      <li><strong>New:</strong> start an empty route. Click the map to place points one by one.</li>
+      <li data-help="save"><strong>Save:</strong> saves the file to your device. In Chrome and Edge on a computer it is saved directly over the file you opened. In other browsers and on phones it is downloaded as a new file.</li>
+      <li><strong>Save as …</strong> and <strong>Share file …</strong> in the menu (☰) save under a new name or send the file to another app, e.g. Files on iPhone.</li>
+      <li>The Save button is red when there are unsaved changes. The editor also keeps your unsaved changes in the browser, so you can get them back if the page is closed by accident.</li>
+      <li>All other data in the file (heart rate, cadence etc.) is kept unchanged when you save.</li>
     </ul>
 
-    <h3>Trackpoints (blå prikker)</h3>
+    <h3>Track points (blue dots)</h3>
     <ul>
-      <li><strong>Flyt:</strong> træk i en blå prik.</li>
-      <li><strong>Indsæt på ruten:</strong> klik på selve ruten (den blå streg) mellem to prikker.</li>
-      <li><strong>Menu:</strong> klik på en blå prik for at indsætte et waypoint dér eller slette punktet.</li>
-      <li><strong>Info:</strong> dobbeltklik (eller dobbelttryk) på et punkt for at se nummer, afstand, højde, tid, hastighed og puls, kadence og watt, hvis filen har dem.</li>
-      <li><strong>Etaper:</strong> har filen flere spor eller ruter (fx etaper fra MitSpor), tegnes hver i sin farve.</li>
-      <li><strong>Fjern opdeling:</strong> klik på det første eller sidste punkt i en etape og vælg "🔗 Saml med forrige etape" eller "🔗 Saml med næste etape". <strong>Saml alle etaper</strong> i menuen (☰) gør filen til ét spor.</li>
+      <li><strong>Move:</strong> drag a blue dot.</li>
+      <li><strong>Insert on the route:</strong> click the route itself (the blue line) between two dots.</li>
+      <li><strong>Menu:</strong> click a blue dot to insert a waypoint there or delete the point.</li>
+      <li><strong>Info:</strong> double-click (or double-tap) a point to see its number, distance, elevation, time, speed, and heart rate, cadence and power if the file has them.</li>
+      <li><strong>Stages:</strong> if the file has several tracks or routes (e.g. stages from MitSpor), each is drawn in its own colour.</li>
+      <li><strong>Remove a split:</strong> click the first or last point of a stage and choose "🔗 Merge with previous stage" or "🔗 Merge with next stage". <strong>Merge all stages</strong> in the menu (☰) turns the file into a single track.</li>
     </ul>
 
-    <h3>Waypoints (orange og lilla prikker)</h3>
+    <h3>Waypoints (orange and purple dots)</h3>
     <ul>
-      <li><strong>Opret:</strong> klik på et trackpoint og vælg "➕ Indsæt waypoint". Skal waypointet ligge et andet sted end på ruten, vælger du <strong>📍 Waypoint-tilstand</strong> i tilstandsvælgeren øverst til venstre på kortet og klikker, hvor det skal være.</li>
-      <li><strong>Rediger:</strong> klik på et waypoint. Træk i det for at flytte det.</li>
-      <li><strong>Farve:</strong> orange har kun tekst, lilla har et eller flere links (fx billeder på nettet).</li>
+      <li><strong>Create:</strong> click a track point and choose "➕ Insert waypoint". If the waypoint should be somewhere other than on the route, choose <strong>📍 Waypoint mode</strong> in the mode selector at the top left of the map and click where it should be.</li>
+      <li><strong>Edit:</strong> click a waypoint. Drag it to move it.</li>
+      <li><strong>Colour:</strong> orange has text only, purple has one or more links (e.g. images on the web).</li>
     </ul>
 
-    <h3>Markering (🟢 Markerings-tilstand)</h3>
+    <h3>Selection (🟢 Selection mode)</h3>
     <ul>
-      <li>Tryk på det første og det sidste punkt af en strækning. Punkterne imellem bliver grønne.</li>
-      <li><strong>Statistik</strong> viser afstand, tid, hastighed, højde og puls for strækningen.</li>
-      <li><strong>Gem som ny fil</strong> gemmer strækningen som en ny GPX-fil. Den fil, du redigerer, ændres ikke.</li>
-      <li><strong>Slet</strong> fjerner de markerede punkter, fx en biltur til sidst. Waypoints bliver.</li>
+      <li>Tap the first and the last point of a section. The points in between turn green.</li>
+      <li><strong>Statistics</strong> shows distance, time, speed, elevation and heart rate for the section.</li>
+      <li><strong>Save as new file</strong> saves the section as a new GPX file. The file you are editing is not changed.</li>
+      <li><strong>Delete</strong> removes the selected points, e.g. a car ride at the end. Waypoints stay.</li>
     </ul>
 
-    <h3>Opdeling i etaper (✂️ Opdel-tilstand)</h3>
+    <h3>Splitting into stages (✂️ Split mode)</h3>
     <ul>
-      <li>Tryk på de punkter, hvor en ny etape skal begynde. Delepunktet er både sidste punkt i den ene etape og første i den næste. Tryk igen for at fjerne det.</li>
-      <li><strong>Opdel ved filens spor</strong> (når filen har flere spor eller segmenter) laver en etape af hvert.</li>
-      <li><strong>Gem etaperne</strong> gemmer hver etape som sin egen GPX-fil.</li>
+      <li>Tap the points where a new stage should begin. The split point is both the last point of one stage and the first of the next. Tap again to remove it.</li>
+      <li><strong>Split by the file's tracks</strong> (when the file has several tracks or segments) makes a stage of each.</li>
+      <li><strong>Save the stages</strong> saves each stage as its own GPX file.</li>
     </ul>
 
-    <h3>Menuen (☰)</h3>
+    <h3>The menu (☰)</h3>
     <ul>
-      <li><strong>Rediger metadata:</strong> filens titel og beskrivelse.</li>
-      <li><strong>Slet datafelter:</strong> fjerner et felts data helt fra filen, fx tidsstempler, puls eller højdedata.</li>
-      <li><strong>Rediger højdedata:</strong> viser rutens højder og kan hente nye fra internettet eller slette dem.</li>
-      <li><strong>Udtynd punkter:</strong> gør filen mindre og editoren hurtigere ved at beholde færre punkter.</li>
+      <li><strong>Edit metadata:</strong> the file's title and description.</li>
+      <li><strong>Delete data fields:</strong> removes a field's data completely from the file, e.g. timestamps, heart rate or elevation data.</li>
+      <li><strong>Edit elevation data:</strong> shows the route's elevations and can fetch new ones from the internet or delete them.</li>
+      <li><strong>Thin out points:</strong> makes the file smaller and the editor faster by keeping fewer points.</li>
     </ul>
 
-    <h3>Fortryd</h3>
+    <h3>Undo</h3>
     <ul>
-      <li>Brug Fortryd og Gendan i værktøjslinjen, eller Ctrl+Z og Ctrl+Y.</li>
+      <li>Use Undo and Redo in the toolbar, or Ctrl+Z and Ctrl+Y.</li>
     </ul>
   </div>
 </dialog>
 
-<script src="config.js?v=3"></script>
-<script src="i18n.js?v=1"></script>
-<script src="i18n/en.js?v=2"></script>
-<script src="i18n/de.js?v=2"></script>
-<script src="i18n/fr.js?v=2"></script>
-<script src="i18n/es.js?v=2"></script>
+<script src="config.js?v=4"></script>
+<script src="i18n.js?v=2"></script>
+<script src="i18n/da.js?v=3"></script>
+<script src="i18n/de.js?v=3"></script>
+<script src="i18n/fr.js?v=3"></script>
+<script src="i18n/es.js?v=3"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/leaflet-path-drag/index.js"></script>
-<script src="tilecache.js?v=1"></script>
+<script src="tilecache.js?v=2"></script>
 <script src="vendor/sortablejs/Sortable.min.js"></script>
-<script src="assets/gpx-field-labels.js?v=1"></script>
-<script src="assets/gpx-tools.js?v=2"></script>
-<script src="fil.js?v=1"></script>
-<script src="app.js?v=4"></script>
+<script src="assets/gpx-field-labels.js?v=2"></script>
+<script src="assets/gpx-tools.js?v=3"></script>
+<script src="file.js?v=2"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

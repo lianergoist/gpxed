@@ -2,11 +2,11 @@
   "name": "gpxed-app",
   "version": "0.1.0",
   "private": true,
-  "description": "GPX-editoren som app (Capacitor): web/ fra repoets rod med native åbn/gem",
+  "description": "The GPX editor as an app (Capacitor): web/ from the repo root with native open/save",
   "scripts": {
-    "web": "node scripts/kopier-web.mjs",
+    "web": "node scripts/copy-web.mjs",
     "sync": "npm run web && cap sync",
-    "postinstall": "node scripts/patch-dialoger.mjs"
+    "postinstall": "node scripts/patch-dialogs.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.5.2",

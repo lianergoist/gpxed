@@ -1,5 +1,5 @@
-/* Farver til lyst og mørkt tema. Samme navne som i assets/style.css (som
-   editoren ikke indlæser). Mørkt tema slås til af assets/tema.js. */
+/* Colours for light and dark theme. Same names as in MitSpor's assets/style.css
+   (which the editor does not load). Dark theme is switched on by assets/theme.js. */
 :root {
   --bg-deep: #edf1f6;
   --surface: #ffffff;
@@ -33,7 +33,7 @@
   --tint-3: rgba(30, 41, 59, 0.18);
   color-scheme: light;
 }
-html[data-tema="moerk"] {
+html[data-theme="dark"] {
   --bg-deep: #0f172a;
   --surface: #1e293b;
   --surface-hover: #273449;
@@ -66,7 +66,7 @@ html[data-tema="moerk"] {
   --tint-3: rgba(226, 232, 240, 0.2);
   color-scheme: dark;
 }
-html[data-tema="moerk"] body {
+html[data-theme="dark"] body {
   background: var(--bg-deep);
   color: var(--text);
 }
@@ -77,32 +77,32 @@ html, body {
   height: 100%;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   display: flex;
-  flex-direction: column; /* Gør hele siden til en fleksibel kolonne */
+  flex-direction: column; /* Makes the whole page a flexible column */
 }
 
 html {
-  /* Se samme kommentar i assets/style.css — forhindrer mobile browsere i
-     at "font-booste" enkelte elementer forskelligt. */
+  /* See the same comment in MitSpor's assets/style.css — stops mobile browsers from
+     "font boosting" individual elements differently. */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
-/* Toolbaren følger topbaren i kontrolpanelet og på rutens side: pil til
-   venstre, redigeringsknapperne som separate knapper lige efter pilen, og
-   en almindelig "Hjælp"-tekstknap til højre. Samme farve og højde som
-   topbaren på forsiden og i kontrolpanelet: --toolbar-bg (90 % dækning)
-   over sidens lysegrå baggrund (--bg-deep i assets/style.css) giver #f1f5f9. */
+/* The toolbar follows the top bar in MitSpor's dashboard and route page: arrow on
+   the left, the editing buttons as separate buttons right after the arrow, and
+   an ordinary "Help" text button on the right. Same colour and height as
+   the top bar on MitSpor's front page and dashboard: --toolbar-bg (90 % opacity)
+   over the page's light grey background (--bg-deep in assets/style.css) gives #f1f5f9. */
 #toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  padding: 9px 20px; /* 59px høj i alt (40px knapper), som kontrolpanelets topbar */
+  padding: 9px 20px; /* 59px tall in total (40px buttons), like the dashboard's top bar */
   background: var(--toolbar-bg);
   color: var(--text);
   border-bottom: 1px solid var(--border);
   font-size: 14px;
-  flex-shrink: 0; /* Sørger for, at toolbaren altid beholder sin fulde højde */
+  flex-shrink: 0; /* Makes sure the toolbar always keeps its full height */
 }
 
 #toolbar a {
@@ -110,8 +110,8 @@ html {
   font-weight: 600;
 }
 
-/* Samme pil som i kontrolpanelet og på rutens side (assets/style.css).
-   Lidt luft til højre, så den ikke klæber til redigeringsknapperne. */
+/* Same arrow as in MitSpor's dashboard and route page (assets/style.css).
+   A little space on the right, so it does not stick to the editing buttons. */
 #toolbar a.back-arrow {
   margin-right: 8px;
   display: inline-flex;
@@ -145,8 +145,8 @@ html {
   gap: 6px;
 }
 
-/* Gem / Fortryd / Gendan / Vis side står til venstre ved siden af pilen;
-   kun menuen skubbes helt ud til højre. */
+/* Save / Undo / Redo / View page sit on the left next to the arrow;
+   only the menu is pushed all the way to the right. */
 .toolbar-group-help {
   margin-left: auto;
 }
@@ -189,11 +189,11 @@ html {
   background: var(--surface-hover);
 }
 
-/* Monokrome linjeikoner (Gem, Vis side): arver knappens tekstfarve, så de
-   følger både almindelig, deaktiveret og rød/grøn Gem-tilstand — også i
-   dialogernes blå Gem-knapper. */
-/* Ikonerne i toolbaren har sidens blå farve; teksten i knapperne er mørk.
-   Gem-knappen er hvid på rød/grøn baggrund, så dér følger ikonet teksten. */
+/* Monochrome line icons (Save, View page): inherit the button's text colour, so they
+   follow the normal, disabled and red/green Save state — also in
+   the dialogs' blue Save buttons. */
+/* The toolbar icons have the page's blue colour; the button text is dark.
+   The Save button is white on red/green, so there the icon follows the text. */
 #toolbar button .tb-icon {
   color: var(--link);
 }
@@ -204,7 +204,7 @@ html {
 
 .tb-icon {
   display: inline-block;
-  vertical-align: -3px; /* i dialogknapper (ikke flex): ligger på tekstens linje */
+  vertical-align: -3px; /* in dialog buttons (not flex): sits on the text's line */
   width: 18px;
   height: 18px;
   flex: 0 0 auto;
@@ -215,7 +215,7 @@ html {
   stroke-linejoin: round;
 }
 
-/* Hjælp-ikonet: lille cirkel med "?", som på rutens side (assets/style.css). */
+/* The help icon: a small circle with "?", as on MitSpor's route page (assets/style.css). */
 .help-icon {
   display: inline-flex;
   align-items: center;
@@ -235,35 +235,35 @@ html {
   cursor: not-allowed;
 }
 
-/* Redigeringsknapperne (Gem, Fortryd, Gendan, Vis side) er separate,
-   hvide knapper som i topbaren på rutens side (route-view.php) og står
-   venstrestillet lige efter pilen. */
+/* The editing buttons (Save, Undo, Redo, View page) are separate,
+   white buttons as in the top bar of MitSpor's route page (route-view.php), and sit
+   left-aligned right after the arrow. */
 #toolbar .tool-group .tb-icon {
   width: 20px;
   height: 20px;
 }
 
-/* Visuelt hint om at et klik på kortet nu sætter et waypoint, i
-   stedet for at tegne på ruten. */
+/* Visual hint that a click on the map now places a waypoint instead
+   of drawing on the route. */
 #map.waypoint-mode-cursor,
 .leaflet-container.waypoint-mode-cursor {
   cursor: crosshair;
 }
 
-/* Waypoint-tilstand-knappen — ligger som en Leaflet-kontrol på selve
-   kortet (øverst til venstre, ved siden af zoom-knapperne), i stedet
-   for i værktøjslinjen, så den er tydeligt synlig lige der hvor man
-   klikker. Leaflet stakker som udgangspunkt kontroller i samme hjørne
-   LODRET — denne regel gør det øverste venstre hjørne til en vandret
-   række i stedet, så knappen flugter med zoom-knapperne. */
+/* The mode picker button — sits as a Leaflet control on the map itself
+   (top left, next to the zoom buttons) instead of in the toolbar, so it
+   is clearly visible right where you click. By default Leaflet stacks
+   controls in the same corner VERTICALLY — this rule turns the top left
+   corner into a horizontal row instead, so the button lines up with the
+   zoom buttons. */
 .leaflet-top.leaflet-left {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  margin-left: 10px; /* samme afstand fra kortets kant, som Leaflet normalt selv giver den første kontrol */
+  margin-left: 10px; /* same distance from the map edge as Leaflet normally gives the first control */
 }
 .leaflet-top.leaflet-left .leaflet-control {
-  margin-left: 0; /* gap ovenfor styrer nu den vandrette afstand */
+  margin-left: 0; /* the gap above now controls the horizontal spacing */
 }
 .waypoint-mode-map-btn {
   display: flex;
@@ -289,7 +289,7 @@ html {
   color: var(--link);
 }
 
-/* Listen med tilstande under tilstandsvælgeren. */
+/* The list of modes below the mode picker. */
 .edit-mode-control {
   position: relative;
 }
@@ -343,7 +343,7 @@ html {
   font-size: 13px;
 }
 
-/* Markerings-tilstand: bjælken nederst over kortet. */
+/* Select mode: the bar at the bottom above the map. */
 .selection-bar {
   position: fixed;
   left: 50%;
@@ -443,13 +443,13 @@ html {
 }
 
 #map {
-  flex-grow: 1; /* Får kortet til automatisk at udfylde al restpladsen */
+  flex-grow: 1; /* Makes the map fill all remaining space automatically */
   position: relative;
   width: 100%;
 }
 
-/* Seneste besked, under rutens titel (i #route-title-bar). Lange beskeder
-   må bryde om, så de kan læses på en telefon. */
+/* Latest message, below the route title (in #route-title-bar). Long messages
+   may wrap, so they can be read on a phone. */
 #status {
   margin-top: 2px;
   font-size: 12px;
@@ -539,12 +539,12 @@ html {
   line-height: 1.4;
 }
 
-/* Overskriv Leaflets hånd-markør med en pegefinger på kortet */
+/* Replace Leaflet's hand cursor with a pointer on the map */
 .leaflet-grab {
   cursor: pointer !important;
 }
 
-/* Sørg for at den stadig er en pegefinger, når man holder museknappen nede og panorerer */
+/* Make sure it is still a pointer while holding the mouse button down and panning */
 .leaflet-grab:active {
   cursor: pointer !important;
 }
@@ -554,8 +554,8 @@ html {
 #about-dialog {
   max-width: 600px;
   width: 90%;
-  max-height: 85vh; /* Sørger for, at boksen ikke bliver højere end skærmen */
-  overflow-y: auto; /* Tilføjer scrollbar hvis indholdet er for langt */
+  max-height: 85vh; /* Keeps the box from getting taller than the screen */
+  overflow-y: auto; /* Adds a scrollbar if the content is too long */
   background: var(--surface-hover);
   border: none;
   border-radius: 8px;
@@ -564,7 +564,7 @@ html {
   color: var(--text-2);
 }
 
-/* Mørk baggrund bag dialogboksen */
+/* Dark backdrop behind the dialog box */
 #help-dialog::backdrop,
 #meta-help-dialog::backdrop,
 #about-dialog::backdrop {
@@ -572,7 +572,7 @@ html {
 }
 
 /* ------------------------------ */
-/* Titellinje: viser hvilken rute der redigeres */
+/* Title line: shows which route is being edited */
 /* ------------------------------ */
 #route-title-bar {
   flex-shrink: 0;
@@ -609,8 +609,8 @@ html {
 }
 
 /* ------------------------------ */
-/* Redigér metadata-dialog — matcher udseendet på kontrolpanelets */
-/* tilsvarende dialog (assets/style.css' .modal-dialog) */
+/* Edit metadata dialog — matches the look of the corresponding dialog in */
+/* MitSpor's dashboard (assets/style.css' .modal-dialog) */
 /* ------------------------------ */
 .modal-dialog {
   max-width: 380px;
@@ -632,8 +632,8 @@ html {
   margin: 0 0 14px;
   font-size: 18px;
 }
-/* Nogle dialoger (billeddialogen) skal kunne blive bredere end de
-   380px, der passer fint til metadata/waypoint-dialogerne. */
+/* Some dialogs (the links dialog) need to be wider than the
+   380px that suit the metadata/waypoint dialogs. */
 .modal-dialog.images-dialog {
   max-width: 480px;
 }
@@ -677,8 +677,8 @@ html {
   display: block;
   margin: 10px auto 0;
 }
-/* display:block ovenfor må ikke slå hidden-attributten ihjel — ellers vises
-   "Slet waypoint" også i dialogen for et NYT waypoint, som slet ikke findes endnu. */
+/* display:block above must not override the hidden attribute — otherwise
+   "Delete waypoint" also shows in the dialog for a NEW waypoint, which does not exist yet. */
 .modal-dialog .link-btn.danger[hidden] {
   display: none;
 }
@@ -711,7 +711,7 @@ html {
   cursor: default;
 }
 
-/* Menuen (☰) i værktøjslinjen: en liste under knappen, højrestillet. */
+/* The menu (☰) in the toolbar: a list below the button, right-aligned. */
 .menu-wrap {
   position: relative;
 }
@@ -719,7 +719,7 @@ html {
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
-  z-index: 1100; /* over Leaflets kontroller */
+  z-index: 1100; /* above Leaflet's controls */
   min-width: 220px;
   padding: 6px;
   background: var(--surface);
@@ -763,7 +763,7 @@ html {
   background: var(--dialog-header-bg);
 }
 
-/* Slet datafelter og Rediger højdedata */
+/* Delete data fields and Edit elevation data */
 .data-fields-list {
   list-style: none;
   margin: 10px 0 0;
@@ -828,7 +828,7 @@ html {
   font-weight: 600;
 }
 
-/* Spørgsmål om udtynding ved mange punkter */
+/* Question about thinning when there are many points */
 .thin-hint {
   font-size: 13px;
   color: var(--text-muted);
@@ -845,7 +845,7 @@ html {
 }
 
 /* ------------------------------ */
-/* Metadata-panel (rutens titel, aktivitet, synlighed) */
+/* Metadata panel (the route's title, activity, visibility) */
 /* ------------------------------ */
 #meta-panel,
 .modal-dialog-body {
@@ -927,7 +927,7 @@ html {
 }
 
 /* ------------------------------ */
-/* Links-dialog (sortérbar liste med thumbnails + kommentarer) */
+/* Links dialog (sortable list with thumbnails + comments) */
 /* ------------------------------ */
 .images-dialog-hint {
   margin: 0;
@@ -962,7 +962,7 @@ html {
   font-size: 18px;
   color: var(--scroll-thumb);
   padding: 4px;
-  touch-action: none; /* Nødvendigt for at SortableJS kan overtage touch-drag korrekt */
+  touch-action: none; /* Needed for SortableJS to take over touch-drag correctly */
 }
 .image-row-handle:active {
   cursor: grabbing;
@@ -977,7 +977,7 @@ html {
   border: 1px solid var(--border);
   background: var(--surface-2);
 }
-/* Link, der ikke er et af brugerens egne billeder (fx fra en kopieret GPX-fil). */
+/* A link that is not one of the user's own images (e.g. from a copied GPX file). */
 .image-row-foreign {
   display: flex;
   align-items: center;
@@ -1016,7 +1016,7 @@ html {
   background: var(--danger-border-soft);
 }
 
-/* SortableJS' egne klasser under trækning */
+/* SortableJS' own classes while dragging */
 .image-row.sortable-ghost {
   opacity: 0.4;
 }
@@ -1032,7 +1032,7 @@ html {
   padding: 15px 20px;
   background: var(--dialog-header-bg);
   border-bottom: 1px solid var(--border-strong);
-  position: sticky; /* Får headeren til at blive i toppen, mens man scroller */
+  position: sticky; /* Keeps the header at the top while scrolling */
   top: 0;
 }
 
@@ -1076,10 +1076,10 @@ html {
   margin-bottom: 6px;
 }
 
-/* Forhindr browseren i at overtage touch-bevægelser på markører —
-   KUN på touch-enheder. Denne regel må ikke ramme mus, da Leaflets
-   markør-trækning (og vores "klik = 0px-trækning"-logik) er bygget
-   oven på det samme drag-system, som touch-action ellers forstyrrer. */
+/* Stop the browser from taking over touch gestures on markers —
+   ONLY on touch devices. This rule must not affect the mouse, since Leaflet's
+   marker dragging (and our "click = 0px drag" logic) is built
+   on the same drag system that touch-action would otherwise disturb. */
 @media (pointer: coarse) {
   .leaflet-marker-icon,
   .leaflet-interactive {
@@ -1087,7 +1087,7 @@ html {
   }
 }
 
-/* Den usynlige, store berøringsflade (hitbox) */
+/* The invisible, large touch area (hitbox) */
 .touch-marker {
   background: transparent;
   display: flex;
@@ -1095,7 +1095,7 @@ html {
   justify-content: center;
 }
 
-/* Den synlige blå trackpoint-prik */
+/* The visible blue track point dot */
 .touch-marker .dot-track {
   width: 14px;
   height: 14px;
@@ -1105,7 +1105,7 @@ html {
   opacity: 0.9;
 }
 
-/* Den synlige orange waypoint-prik */
+/* The visible orange waypoint dot */
 .touch-marker .dot-wpt {
   width: 16px;
   height: 16px;
@@ -1115,13 +1115,13 @@ html {
   opacity: 0.95;
 }
 
-/* Markeret trackpoint (markerings-tilstand) */
+/* Selected track point (select mode) */
 .touch-marker .dot-track.dot-selected {
   background-color: #22c55e;
   border-color: #14532d;
 }
 
-/* Delepunkt i opdel-tilstand */
+/* Split point in split mode */
 .touch-marker .dot-track.dot-split {
   width: 18px;
   height: 18px;
@@ -1130,7 +1130,7 @@ html {
   opacity: 1;
 }
 
-/* Lilla waypoint-prik: bruges når waypointet har mindst ét billedlink */
+/* Purple waypoint dot: used when the waypoint has at least one link */
 .touch-marker .dot-wpt-img {
   width: 16px;
   height: 16px;
@@ -1142,29 +1142,29 @@ html {
 
 
 
-/* Responsivt design (til mobilskærme under 800px bredde) */
+/* Responsive design (for mobile screens below 800px wide) */
 @media (max-width: 800px) {
-  /* Kortets copyright-linje lidt mindre end Leaflets 12px. */
+  /* The map's copyright line slightly smaller than Leaflet's 12px. */
   .leaflet-control-attribution {
     font-size: 10px;
   }
 
-  /* Knapperne viser kun ikonet på mobil, med samme luft om ikonet som på
-     rutens side. */
+  /* The buttons only show the icon on mobile, with the same space around the icon as on
+     MitSpor's route page. */
   #toolbar .tool-group button,
   #toolbar #btn-menu {
     padding: 0 10px;
-    justify-content: center; /* Centrerer ikonet */
+    justify-content: center; /* Centres the icon */
   }
 
-  /* Lidt mindre sidemargin, så pil, fire knapper og Hjælp kan stå på én
-     linje på en smal telefon. */
+  /* Slightly smaller side margin, so the arrow, four buttons and Help fit on one
+     line on a narrow phone. */
   #toolbar {
     padding-left: 14px;
     padding-right: 14px;
   }
   
-  /* Skjul teksten, så kun ikonet er tilbage */
+  /* Hide the text, so only the icon is left */
   .btn-text {
     display: none;
   }
@@ -1179,7 +1179,7 @@ html {
   }
 }
 
-/* Opdel-tilstand: etaperne i gem-dialogen */
+/* Split mode: the stages in the save dialog */
 #split-group-fields[hidden] {
   display: none;
 }
@@ -1212,24 +1212,24 @@ html {
   flex: 0 0 auto;
 }
 
-/* Mørkt tema: Leaflets egne kontroller og popups (vendor-CSS'en rettes ikke).
-   Selve kortfliserne er uændrede. Svarer til reglerne i assets/style.css. */
-html[data-tema="moerk"] .leaflet-bar a,
-html[data-tema="moerk"] .leaflet-control-layers,
-html[data-tema="moerk"] .leaflet-popup-content-wrapper,
-html[data-tema="moerk"] .leaflet-popup-tip {
+/* Dark theme: Leaflet's own controls and popups (the vendor CSS is not changed).
+   The map tiles themselves are unchanged. Matches the rules in MitSpor's assets/style.css. */
+html[data-theme="dark"] .leaflet-bar a,
+html[data-theme="dark"] .leaflet-control-layers,
+html[data-theme="dark"] .leaflet-popup-content-wrapper,
+html[data-theme="dark"] .leaflet-popup-tip {
   background: var(--surface);
   color: var(--text);
 }
-html[data-tema="moerk"] .leaflet-bar a { border-bottom-color: var(--border); }
-html[data-tema="moerk"] .leaflet-bar a:hover,
-html[data-tema="moerk"] .leaflet-bar a:focus { background: var(--surface-2); }
-html[data-tema="moerk"] .leaflet-bar a.leaflet-disabled { background: var(--bg-deep); color: var(--text-muted); }
-html[data-tema="moerk"] .leaflet-container .leaflet-control-attribution {
+html[data-theme="dark"] .leaflet-bar a { border-bottom-color: var(--border); }
+html[data-theme="dark"] .leaflet-bar a:hover,
+html[data-theme="dark"] .leaflet-bar a:focus { background: var(--surface-2); }
+html[data-theme="dark"] .leaflet-bar a.leaflet-disabled { background: var(--bg-deep); color: var(--text-muted); }
+html[data-theme="dark"] .leaflet-container .leaflet-control-attribution {
   background: rgba(15, 23, 42, 0.8);
   color: var(--text-muted);
 }
-html[data-tema="moerk"] .leaflet-container .leaflet-control-attribution a { color: var(--link); }
-html[data-tema="moerk"] .leaflet-container a.leaflet-popup-close-button { color: var(--text-muted); }
-html[data-tema="moerk"] .leaflet-container { background: var(--bg-deep); }
-html[data-tema="moerk"] dialog { background: var(--surface); color: var(--text); }
+html[data-theme="dark"] .leaflet-container .leaflet-control-attribution a { color: var(--link); }
+html[data-theme="dark"] .leaflet-container a.leaflet-popup-close-button { color: var(--text-muted); }
+html[data-theme="dark"] .leaflet-container { background: var(--bg-deep); }
+html[data-theme="dark"] dialog { background: var(--surface); color: var(--text); }

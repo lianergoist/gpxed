@@ -1,14 +1,14 @@
-/* Tilføjelser til den lokale udgave. style.css er kopieret fra MitSpor
-   og holdes så tæt på originalen som muligt. */
+/* Additions for the local edition. style.css is copied from MitSpor
+   and kept as close to the original as possible. */
 
-/* Lidt luft mellem fil-knapperne og redigeringsknapperne. */
+/* A little space between the file buttons and the editing buttons. */
 #toolbar .tool-group + .tool-group {
   margin-left: 10px;
   padding-left: 10px;
   border-left: 1px solid var(--border-strong);
 }
 
-/* Notch/afrundede hjørner på telefoner (og i appen). */
+/* Notch/rounded corners on phones (and in the app). */
 #toolbar {
   padding-left: max(20px, env(safe-area-inset-left));
   padding-right: max(20px, env(safe-area-inset-right));
@@ -37,7 +37,7 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
-/* Link uden miniature i links-dialogen: værtsnavn/filnavn. */
+/* Link without a thumbnail in the links dialog: host name/file name. */
 .image-row-foreign {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -52,8 +52,8 @@
   }
 }
 
-/* Sprogvælger: knap med globus og sprogkode. Den usynlige <select>
-   ligger ovenpå og åbner enhedens egen liste med sprogene. */
+/* Language picker: button with a globe and the language code. The invisible <select>
+   lies on top and opens the device's own list of languages. */
 .lang-picker {
   position: relative;
   display: inline-flex;
@@ -85,7 +85,7 @@
   padding: 0;
   opacity: 0;
   cursor: pointer;
-  font-size: 16px; /* undgår zoom på iOS */
+  font-size: 16px; /* avoids zoom on iOS */
 }
 @media (max-width: 560px) {
   .lang-picker { padding: 0 7px; }

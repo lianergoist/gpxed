@@ -2,16 +2,16 @@
 declare(strict_types=1);
 
 /*
- * Videresender højdeopslag til Open Topo Data (SRTM 30 m), som ikke sender
- * CORS-headere og derfor ikke kan kaldes direkte fra browseren.
+ * Forwards elevation lookups to Open Topo Data (SRTM 30 m), which sends no
+ * CORS headers and therefore cannot be called directly from the browser.
  *
- * Der er intet login i den lokale editor, så for ikke at blive et åbent,
- * gratis relæ:
- *   - kun kald fra editorens egen side (Origin/Referer på samme vært),
- *   - kun tal i lat,lon|lat,lon-formatet og højst 100 punkter pr. kald,
- *   - simpel begrænsning pr. IP (RATE_MAX kald pr. RATE_WINDOW sekunder).
- * Open Topo Datas offentlige instans tillader selv 1 kald/sekund og
- * 1000 kald/dag i alt.
+ * There is no login in the local editor, so to avoid becoming an open,
+ * free relay:
+ *   - only calls from the editor's own page (Origin/Referer on the same host),
+ *   - only numbers in the lat,lon|lat,lon format and at most 100 points per call,
+ *   - a simple limit per IP (RATE_MAX calls per RATE_WINDOW seconds).
+ * Open Topo Data's public instance itself allows 1 call/second and
+ * 1000 calls/day in total.
  */
 
 const MAX_LOCATIONS = 100;
@@ -28,7 +28,7 @@ function fail(int $code, string $message): never
     exit;
 }
 
-// Samme vært som siden selv.
+// Same host as the page itself.
 $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
 $from = (string) ($_SERVER['HTTP_ORIGIN'] ?? $_SERVER['HTTP_REFERER'] ?? '');
 $fromHost = strtolower((string) (parse_url($from, PHP_URL_HOST) ?? ''));
@@ -37,18 +37,18 @@ if ($port !== null && $port !== false) {
     $fromHost .= ':' . $port;
 }
 if ($host === '' || $fromHost !== $host) {
-    fail(403, 'Kun til brug fra GPX-editoren.');
+    fail(403, 'Only for use from the GPX editor.');
 }
 
 $locations = (string) ($_GET['locations'] ?? '');
 if ($locations === '' || !preg_match('/^-?[0-9.]+,-?[0-9.]+(\|-?[0-9.]+,-?[0-9.]+)*$/', $locations)) {
-    fail(400, 'Ugyldigt format på locations.');
+    fail(400, 'Invalid locations format.');
 }
 if (substr_count($locations, '|') + 1 > MAX_LOCATIONS) {
-    fail(400, 'Højst ' . MAX_LOCATIONS . ' punkter pr. kald.');
+    fail(400, 'At most ' . MAX_LOCATIONS . ' points per call.');
 }
 
-// Begrænsning pr. IP: en lille fil pr. IP-hash i systemets temp-mappe.
+// Limit per IP: a small file per IP hash in the system's temp directory.
 $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
 $dir = sys_get_temp_dir() . '/gpxed-elevation';
 if (!is_dir($dir)) {
@@ -64,7 +64,7 @@ if ($fh !== false) {
     if (count($hits) >= RATE_MAX) {
         flock($fh, LOCK_UN);
         fclose($fh);
-        fail(429, 'For mange opslag. Prøv igen om lidt.');
+        fail(429, 'Too many lookups. Try again in a moment.');
     }
     $hits[] = $now;
     ftruncate($fh, 0);
@@ -86,7 +86,7 @@ $context = stream_context_create([
 
 $response = @file_get_contents($url, false, $context);
 if ($response === false) {
-    fail(502, "Kunne ikke kontakte højdedata-API'et.");
+    fail(502, "Could not contact the elevation API.");
 }
 
 $httpCode = 200;
