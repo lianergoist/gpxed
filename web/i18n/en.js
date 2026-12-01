@@ -279,6 +279,7 @@ I18N.add("en", {
       <li><strong>Insert on the route:</strong> click the route itself (the blue line) between two dots.</li>
       <li><strong>Menu:</strong> click a blue dot to insert a waypoint there or delete the point.</li>
       <li><strong>Info:</strong> double-click (or double-tap) a point to see its number, distance, elevation, time, speed, and heart rate, cadence and power if the file has them.</li>
+      <li><strong>Stages:</strong> if the file has several tracks or routes (e.g. stages from MitSpor), each is drawn in its own colour.</li>
     </ul>
 
     <h3>Waypoints (orange and purple dots)</h3>

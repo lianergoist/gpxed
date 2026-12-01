@@ -279,6 +279,7 @@ I18N.add("es", {
       <li><strong>Insertar en la ruta:</strong> haz clic en la propia ruta (la línea azul) entre dos puntos.</li>
       <li><strong>Menú:</strong> haz clic en un punto azul para insertar ahí un waypoint o eliminar el punto.</li>
       <li><strong>Información:</strong> haz doble clic (o doble toque) en un punto para ver su número, distancia, altitud, hora, velocidad y, si el archivo los tiene, frecuencia cardiaca, cadencia y potencia.</li>
+      <li><strong>Etapas:</strong> si el archivo tiene varios tracks o rutas (p. ej. etapas de MitSpor), cada uno se dibuja en su propio color.</li>
     </ul>
 
     <h3>Waypoints (puntos naranjas y morados)</h3>

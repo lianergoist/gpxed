@@ -279,6 +279,7 @@ I18N.add("fr", {
       <li><strong>Insérer sur l'itinéraire :</strong> cliquez sur l'itinéraire lui-même (la ligne bleue) entre deux points.</li>
       <li><strong>Menu :</strong> cliquez sur un point bleu pour y insérer un waypoint ou supprimer le point.</li>
       <li><strong>Infos :</strong> double-cliquez (ou touchez deux fois) un point pour voir son numéro, la distance, l'altitude, l'heure, la vitesse ainsi que la fréquence cardiaque, la cadence et la puissance si le fichier les contient.</li>
+      <li><strong>Étapes :</strong> si le fichier contient plusieurs traces ou itinéraires (par ex. des étapes de MitSpor), chacun est dessiné dans sa propre couleur.</li>
     </ul>
 
     <h3>Waypoints (points orange et violets)</h3>

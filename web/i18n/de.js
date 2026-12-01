@@ -279,6 +279,7 @@ I18N.add("de", {
       <li><strong>Auf der Route einfügen:</strong> Klicke auf die Route selbst (die blaue Linie) zwischen zwei Punkten.</li>
       <li><strong>Menü:</strong> Klicke auf einen blauen Punkt, um dort einen Wegpunkt einzufügen oder den Punkt zu löschen.</li>
       <li><strong>Info:</strong> Doppelklicke (oder doppeltippe) auf einen Punkt, um Nummer, Entfernung, Höhe, Zeit, Geschwindigkeit sowie Puls, Kadenz und Leistung zu sehen, falls die Datei sie enthält.</li>
+      <li><strong>Etappen:</strong> Enthält die Datei mehrere Tracks oder Routen (z. B. Etappen aus MitSpor), wird jede in einer eigenen Farbe gezeichnet.</li>
     </ul>
 
     <h3>Wegpunkte (orange und lila Punkte)</h3>

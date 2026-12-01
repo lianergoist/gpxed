@@ -602,14 +602,28 @@
       iconAnchor: [20, 20]
     });
 
+    // Flere etaper (<trk>/<rte>) i filen: prikkerne får etapens farve
+    // (uden for opdel-tilstand), som i MitSpors gruppe-visning.
+    const stageOf = fileStageIndex();
+    const stageIcons = {};
+    const stageIcon = (stage) => stageIcons[stage] || (stageIcons[stage] = L.divIcon({
+      className: "touch-marker",
+      html: `<div class="dot-track" style="background-color:${stageColor(stage)}"></div>`,
+      iconSize: [40, 40],
+      iconAnchor: [20, 20]
+    }));
+
     state.segments.forEach((seg) => {
       const latlngs = seg.map((p) => [p.lat, p.lon]);
-      const pointIcon = trackIcon;
+      const segStage = stageOf ? stageOf(seg) : -1;
+      const pointIcon = segStage >= 0 && !splitting ? stageIcon(segStage) : trackIcon;
       allLatLngs.push(...latlngs);
       if (latlngs.length > 1) {
         // I opdel-tilstand tegnes etaperne i hver sin farve (længere nede).
+        // Flere etaper i filen: hver etape i sin farve.
         if (!splitting) {
-          L.polyline(latlngs, { color: "#2563eb", weight: 3, opacity: 0.8, pane: "trackPane" }).addTo(trackLayer);
+          const color = segStage >= 0 ? stageColor(segStage) : "#2563eb";
+          L.polyline(latlngs, { color, weight: 3, opacity: 0.8, pane: "trackPane" }).addTo(trackLayer);
         }
         // Den markerede strækning tegnes oven på, i grøn (orange er waypoints).
         selectedRuns(seg, selected).forEach((run) => {
@@ -1277,6 +1291,24 @@
 
   function stageColor(i) {
     return STAGE_COLORS[i % STAGE_COLORS.length];
+  }
+
+  // Filens etaper: hvert <trk> og hver <rte> med punkter er én etape.
+  // Har filen mindst to, returneres en funktion segment -> etapens nummer
+  // (0, 1, ...); ellers null (alt tegnes i den almindelige blå).
+  function fileStageIndex() {
+    const tops = [];
+    state.segments.forEach((seg) => {
+      if (!seg.length || !seg.node) return;
+      const top = seg.node.localName === "rte" ? seg.node : seg.node.parentNode;
+      if (top && !tops.includes(top)) tops.push(top);
+    });
+    if (tops.length < 2) return null;
+    return (seg) => {
+      if (!seg.node) return -1;
+      const top = seg.node.localName === "rte" ? seg.node : seg.node.parentNode;
+      return tops.indexOf(top);
+    };
   }
 
   function resetSplit() {
