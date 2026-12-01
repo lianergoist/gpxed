@@ -37,9 +37,10 @@ svg() {
 }
 svg rounded 180 "<rect width=\"180\" height=\"180\" rx=\"40\" fill=\"$BG\"/>" "$INNER"
 svg square 180 "<rect width=\"180\" height=\"180\" fill=\"$BG\"/>" "$INNER"
-# Round icon: the graphic is scaled in a little, so it stays inside the circle.
+# Round icon: the graphic is centred on its own middle (87.5, 94) and scaled
+# in, so the ends of the track stay inside the circle.
 svg circle 180 "<circle cx=\"90\" cy=\"90\" r=\"90\" fill=\"$BG\"/>" \
-  "<g transform=\"translate(90 90) scale(0.82) translate(-90 -90)\">$INNER</g>"
+  "<g transform=\"translate(90 90) scale(0.84) translate(-87.5 -94)\">$INNER</g>"
 # Splash: the graphic alone in the middle of the blue background.
 svg splash 2732 "<rect width=\"2732\" height=\"2732\" fill=\"$BG\"/>" \
   "<g transform=\"translate(1366 1366) scale(4.2) translate(-88 -94)\">$INNER</g>"

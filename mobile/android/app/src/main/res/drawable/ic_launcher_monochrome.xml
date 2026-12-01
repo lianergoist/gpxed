@@ -4,11 +4,14 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- The graphic (viewBox 0 0 180 180, as web/img/favicon.svg) is centred on
+         its own middle (87.5, 94) and scaled so the ends of the track stay
+         inside the 66 dp safe circle that launchers never crop. -->
     <group
-        android:translateX="17.3"
-        android:translateY="20.3"
-        android:scaleX="0.44"
-        android:scaleY="0.44">
+        android:translateX="24.25"
+        android:translateY="22.04"
+        android:scaleX="0.34"
+        android:scaleY="0.34">
         <path
             android:pathData="M25,150L70,100L120,82L150,38"
             android:strokeColor="#000000"
