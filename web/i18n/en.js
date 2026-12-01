@@ -24,6 +24,14 @@ I18N.add("en", {
   "Slet datafelter": "Delete data fields",
   "Rediger højdedata": "Edit elevation data",
   "Udtynd punkter": "Thin out points",
+  "Saml alle etaper": "Merge all stages",
+  "Saml med forrige etape": "Merge with previous stage",
+  "Saml med næste etape": "Merge with next stage",
+  "Et spor og en rute kan ikke samles til én etape.": "A track and a route cannot be merged into one stage.",
+  "Etape {a} og {b} er samlet": "Stages {a} and {b} merged",
+  "Filen har kun én etape.": "The file has only one stage.",
+  "Etaperne er samlet. Spor og ruter er holdt hver for sig ({n} etaper tilbage).": "The stages have been merged. Tracks and routes are kept apart ({n} stages left).",
+  "Alle etaper er samlet til én": "All stages merged into one",
   "Hjælp": "Help",
   "Om editoren": "About the editor",
   "Luk": "Close",
@@ -280,6 +288,7 @@ I18N.add("en", {
       <li><strong>Menu:</strong> click a blue dot to insert a waypoint there or delete the point.</li>
       <li><strong>Info:</strong> double-click (or double-tap) a point to see its number, distance, elevation, time, speed, and heart rate, cadence and power if the file has them.</li>
       <li><strong>Stages:</strong> if the file has several tracks or routes (e.g. stages from MitSpor), each is drawn in its own colour.</li>
+      <li><strong>Remove a split:</strong> click the first or last point of a stage and choose "🔗 Merge with previous stage" or "🔗 Merge with next stage". <strong>Merge all stages</strong> in the menu (☰) turns the file into a single track.</li>
     </ul>
 
     <h3>Waypoints (orange and purple dots)</h3>

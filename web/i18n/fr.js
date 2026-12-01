@@ -24,6 +24,14 @@ I18N.add("fr", {
   "Slet datafelter": "Supprimer des champs de données",
   "Rediger højdedata": "Modifier les altitudes",
   "Udtynd punkter": "Alléger les points",
+  "Saml alle etaper": "Fusionner toutes les étapes",
+  "Saml med forrige etape": "Fusionner avec l'étape précédente",
+  "Saml med næste etape": "Fusionner avec l'étape suivante",
+  "Et spor og en rute kan ikke samles til én etape.": "Une trace et un itinéraire ne peuvent pas être fusionnés en une seule étape.",
+  "Etape {a} og {b} er samlet": "Étapes {a} et {b} fusionnées",
+  "Filen har kun én etape.": "Le fichier ne contient qu'une seule étape.",
+  "Etaperne er samlet. Spor og ruter er holdt hver for sig ({n} etaper tilbage).": "Les étapes ont été fusionnées. Les traces et les itinéraires restent séparés ({n} étapes restantes).",
+  "Alle etaper er samlet til én": "Toutes les étapes fusionnées en une seule",
   "Hjælp": "Aide",
   "Om editoren": "À propos de l'éditeur",
   "Luk": "Fermer",
@@ -280,6 +288,7 @@ I18N.add("fr", {
       <li><strong>Menu :</strong> cliquez sur un point bleu pour y insérer un waypoint ou supprimer le point.</li>
       <li><strong>Infos :</strong> double-cliquez (ou touchez deux fois) un point pour voir son numéro, la distance, l'altitude, l'heure, la vitesse ainsi que la fréquence cardiaque, la cadence et la puissance si le fichier les contient.</li>
       <li><strong>Étapes :</strong> si le fichier contient plusieurs traces ou itinéraires (par ex. des étapes de MitSpor), chacun est dessiné dans sa propre couleur.</li>
+      <li><strong>Supprimer une coupure :</strong> cliquez sur le premier ou le dernier point d'une étape et choisissez « 🔗 Fusionner avec l'étape précédente » ou « 🔗 Fusionner avec l'étape suivante ». <strong>Fusionner toutes les étapes</strong> dans le menu (☰) fait du fichier une seule trace.</li>
     </ul>
 
     <h3>Waypoints (points orange et violets)</h3>

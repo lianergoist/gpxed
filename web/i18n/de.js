@@ -24,6 +24,14 @@ I18N.add("de", {
   "Slet datafelter": "Datenfelder löschen",
   "Rediger højdedata": "Höhendaten bearbeiten",
   "Udtynd punkter": "Punkte ausdünnen",
+  "Saml alle etaper": "Alle Etappen zusammenführen",
+  "Saml med forrige etape": "Mit vorheriger Etappe zusammenführen",
+  "Saml med næste etape": "Mit nächster Etappe zusammenführen",
+  "Et spor og en rute kan ikke samles til én etape.": "Ein Track und eine Route können nicht zu einer Etappe zusammengeführt werden.",
+  "Etape {a} og {b} er samlet": "Etappen {a} und {b} zusammengeführt",
+  "Filen har kun én etape.": "Die Datei hat nur eine Etappe.",
+  "Etaperne er samlet. Spor og ruter er holdt hver for sig ({n} etaper tilbage).": "Die Etappen wurden zusammengeführt. Tracks und Routen bleiben getrennt ({n} Etappen übrig).",
+  "Alle etaper er samlet til én": "Alle Etappen zu einer zusammengeführt",
   "Hjælp": "Hilfe",
   "Om editoren": "Über den Editor",
   "Luk": "Schließen",
@@ -280,6 +288,7 @@ I18N.add("de", {
       <li><strong>Menü:</strong> Klicke auf einen blauen Punkt, um dort einen Wegpunkt einzufügen oder den Punkt zu löschen.</li>
       <li><strong>Info:</strong> Doppelklicke (oder doppeltippe) auf einen Punkt, um Nummer, Entfernung, Höhe, Zeit, Geschwindigkeit sowie Puls, Kadenz und Leistung zu sehen, falls die Datei sie enthält.</li>
       <li><strong>Etappen:</strong> Enthält die Datei mehrere Tracks oder Routen (z. B. Etappen aus MitSpor), wird jede in einer eigenen Farbe gezeichnet.</li>
+      <li><strong>Teilung entfernen:</strong> Klicke auf den ersten oder letzten Punkt einer Etappe und wähle „🔗 Mit vorheriger Etappe zusammenführen“ oder „🔗 Mit nächster Etappe zusammenführen“. <strong>Alle Etappen zusammenführen</strong> im Menü (☰) macht die Datei zu einem einzigen Track.</li>
     </ul>
 
     <h3>Wegpunkte (orange und lila Punkte)</h3>

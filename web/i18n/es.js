@@ -24,6 +24,14 @@ I18N.add("es", {
   "Slet datafelter": "Eliminar campos de datos",
   "Rediger højdedata": "Editar altitudes",
   "Udtynd punkter": "Reducir puntos",
+  "Saml alle etaper": "Unir todas las etapas",
+  "Saml med forrige etape": "Unir con la etapa anterior",
+  "Saml med næste etape": "Unir con la etapa siguiente",
+  "Et spor og en rute kan ikke samles til én etape.": "Un track y una ruta no se pueden unir en una sola etapa.",
+  "Etape {a} og {b} er samlet": "Etapas {a} y {b} unidas",
+  "Filen har kun én etape.": "El archivo solo tiene una etapa.",
+  "Etaperne er samlet. Spor og ruter er holdt hver for sig ({n} etaper tilbage).": "Las etapas se han unido. Los tracks y las rutas se mantienen separados (quedan {n} etapas).",
+  "Alle etaper er samlet til én": "Todas las etapas unidas en una",
   "Hjælp": "Ayuda",
   "Om editoren": "Acerca del editor",
   "Luk": "Cerrar",
@@ -280,6 +288,7 @@ I18N.add("es", {
       <li><strong>Menú:</strong> haz clic en un punto azul para insertar ahí un waypoint o eliminar el punto.</li>
       <li><strong>Información:</strong> haz doble clic (o doble toque) en un punto para ver su número, distancia, altitud, hora, velocidad y, si el archivo los tiene, frecuencia cardiaca, cadencia y potencia.</li>
       <li><strong>Etapas:</strong> si el archivo tiene varios tracks o rutas (p. ej. etapas de MitSpor), cada uno se dibuja en su propio color.</li>
+      <li><strong>Quitar una división:</strong> haz clic en el primer o último punto de una etapa y elige "🔗 Unir con la etapa anterior" o "🔗 Unir con la etapa siguiente". <strong>Unir todas las etapas</strong> en el menú (☰) convierte el archivo en un solo track.</li>
     </ul>
 
     <h3>Waypoints (puntos naranjas y morados)</h3>

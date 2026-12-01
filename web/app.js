@@ -1297,18 +1297,138 @@
   // Har filen mindst to, returneres en funktion segment -> etapens nummer
   // (0, 1, ...); ellers null (alt tegnes i den almindelige blå).
   function fileStageIndex() {
+    const tops = fileStageTops();
+    if (tops.length < 2) return null;
+    return (seg) => tops.indexOf(segmentTop(seg));
+  }
+
+  // Segmentets etape-element: <rte> selv, eller det <trk>, et <trkseg> ligger i.
+  function segmentTop(seg) {
+    if (!seg || !seg.node) return null;
+    return seg.node.localName === "rte" ? seg.node : seg.node.parentNode;
+  }
+
+  // Filens etaper (<trk>/<rte> med punkter) i filens rækkefølge.
+  function fileStageTops() {
     const tops = [];
     state.segments.forEach((seg) => {
-      if (!seg.length || !seg.node) return;
-      const top = seg.node.localName === "rte" ? seg.node : seg.node.parentNode;
+      if (!seg.length) return;
+      const top = segmentTop(seg);
       if (top && !tops.includes(top)) tops.push(top);
     });
-    if (tops.length < 2) return null;
-    return (seg) => {
-      if (!seg.node) return -1;
-      const top = seg.node.localName === "rte" ? seg.node : seg.node.parentNode;
-      return tops.indexOf(top);
-    };
+    return tops;
+  }
+
+  // Ligger punktet først eller sidst i en etape, der kan samles med etapen
+  // før/efter? Giver { prev, next }: etapens nummer at samle med, eller -1.
+  function stageEdgesOfPoint(pointId) {
+    const out = { prev: -1, next: -1 };
+    const tops = fileStageTops();
+    if (tops.length < 2) return out;
+    const seg = state.segments.find((sg) => sg.some((p) => p.id === pointId));
+    const k = tops.indexOf(segmentTop(seg));
+    if (k < 0) return out;
+    const stageSegs = state.segments.filter((sg) => sg.length && segmentTop(sg) === tops[k]);
+    const first = stageSegs[0][0];
+    const lastSeg = stageSegs[stageSegs.length - 1];
+    const last = lastSeg[lastSeg.length - 1];
+    if (first.id === pointId && k > 0) out.prev = k - 1;
+    if (last.id === pointId && k < tops.length - 1) out.next = k;
+    return out;
+  }
+
+  // Samler etape nr. k+1 ind i etape nr. k i XML'en: punkterne lægges i
+  // forlængelse af etape k's sidste segment (én sammenhængende streg),
+  // eventuelle flere segmenter flyttes med, og det tomme element fjernes.
+  // Etape k beholder sit navn og sin beskrivelse. Et <trk> og en <rte>
+  // kan ikke samles. Returnerer true, hvis etaperne blev samlet.
+  function mergeStageNodes(prevTop, nextTop) {
+    if (prevTop.localName !== nextTop.localName) return false;
+    const isRte = prevTop.localName === "rte";
+    const pointTag = isRte ? "rtept" : "trkpt";
+    const kids = (n, tag) => Array.from(n.children).filter((c) => c.localName === tag);
+    const prevSegs = isRte ? [prevTop] : kids(prevTop, "trkseg").filter((sg) => kids(sg, pointTag).length);
+    const nextSegs = isRte ? [nextTop] : kids(nextTop, "trkseg").filter((sg) => kids(sg, pointTag).length);
+    const target = prevSegs[prevSegs.length - 1];
+    const [firstNext, ...restNext] = nextSegs;
+    const moving = kids(firstNext, pointTag);
+    const lastPt = kids(target, pointTag).pop();
+
+    // Står delepunktet i begge etaper (som når editoren deler "ved" et
+    // punkt), tages det kun med én gang.
+    const same = (a, b) => a && b &&
+      a.getAttribute("lat") === b.getAttribute("lat") &&
+      a.getAttribute("lon") === b.getAttribute("lon") &&
+      (firstText(a, "time") || "") === (firstText(b, "time") || "");
+    if (same(lastPt, moving[0])) moving.shift().remove();
+
+    let after = lastPt;
+    moving.forEach((pt) => {
+      target.insertBefore(pt, after.nextSibling);
+      after = pt;
+    });
+    restNext.forEach((sg) => prevTop.appendChild(sg));
+    nextTop.remove();
+    return true;
+  }
+
+  // Efter en ændring i XML'ens opbygning læses segmenterne forfra.
+  function reparseAfterStructureChange() {
+    const xmlStr = new XMLSerializer().serializeToString(state.xml);
+    restoreStateFromXml(xmlStr, currentFilename, false);
+    render._hasFitBounds = true;
+  }
+
+  // Fjern opdelingen mellem etape nr. k og k+1.
+  function mergeStageWithNext(k) {
+    const tops = fileStageTops();
+    if (k < 0 || k + 1 >= tops.length) return;
+    if (tops[k].localName !== tops[k + 1].localName) {
+      map.closePopup();
+      setStatus(t("Et spor og en rute kan ikke samles til én etape."));
+      return;
+    }
+    pushHistory();
+    mergeStageNodes(tops[k], tops[k + 1]);
+    reparseAfterStructureChange();
+    markDirty();
+    map.closePopup();
+    render();
+    setStatus(t("Etape {a} og {b} er samlet", { a: k + 1, b: k + 2 }));
+  }
+
+  // Fjern alle opdelinger: hver etape samles med den forrige, hvis de er
+  // af samme slags (<trk>/<rte>).
+  function mergeAllStages() {
+    if (!state) return;
+    const tops = fileStageTops();
+    if (tops.length < 2) {
+      setStatus(t("Filen har kun én etape."));
+      return;
+    }
+    pushHistory();
+    let base = tops[0];
+    let merged = 0, kept = 0;
+    tops.slice(1).forEach((top) => {
+      if (mergeStageNodes(base, top)) {
+        merged++;
+      } else {
+        base = top;
+        kept++;
+      }
+    });
+    if (!merged) {
+      historyStack.pop();
+      updateUndoRedoButtons();
+      setStatus(t("Et spor og en rute kan ikke samles til én etape."));
+      return;
+    }
+    reparseAfterStructureChange();
+    markDirty();
+    render();
+    setStatus(kept
+      ? t("Etaperne er samlet. Spor og ruter er holdt hver for sig ({n} etaper tilbage).", { n: kept + 1 })
+      : t("Alle etaper er samlet til én"));
   }
 
   function resetSplit() {
@@ -1548,10 +1668,16 @@
   }
 
   function trackpointPopupHtml(id) {
+    // Første/sidste punkt i en etape: opdelingen til naboetapen kan fjernes.
+    const edges = stageEdgesOfPoint(id);
+    const mergeBtn = (k, label) => k < 0 ? "" :
+      `<button data-action="merge-stage" data-stage="${k}">🔗 ${escapeHtml(label)}</button>`;
     return `
       <div class="gpx-popup">
         <div class="popup-buttons">
           <button class="primary" data-action="insert-wpt" data-id="${id}">➕ ${escapeHtml(t("Indsæt waypoint"))}</button>
+          ${mergeBtn(edges.prev, t("Saml med forrige etape"))}
+          ${mergeBtn(edges.next, t("Saml med næste etape"))}
           <button class="danger" data-action="delete-pt" data-id="${id}">🗑 ${escapeHtml(t("Slet punkt"))}</button>
         </div>
       </div>`;
@@ -1576,6 +1702,9 @@
       openInsertWaypointDialog(id);
     });
     popupEl.querySelector('[data-action="delete-pt"]').addEventListener("click", () => deleteTrackpoint(id));
+    popupEl.querySelectorAll('[data-action="merge-stage"]').forEach((btn) => {
+      btn.addEventListener("click", () => mergeStageWithNext(parseInt(btn.getAttribute("data-stage"), 10)));
+    });
   }
 
   // Hvor skal et NYT waypoint sættes? Enten på et eksisterende trackpoint
@@ -2724,6 +2853,7 @@
         menu.querySelectorAll('[data-menu="strip"], [data-menu="ele"], [data-menu="thin"]').forEach((b) => {
           b.disabled = !state || countPoints() === 0;
         });
+        menu.querySelector('[data-menu="mergeall"]').hidden = !state || fileStageTops().length < 2;
       }
     }
     btnMenu.addEventListener("click", (e) => {
@@ -2746,6 +2876,7 @@
       strip: openStripDialog,
       ele: openEleDialog,
       thin: openThinTool,
+      mergeall: mergeAllStages,
       help: () => helpDialog.showModal(),
       about: () => aboutDialog.showModal()
     };
