@@ -1,6 +1,6 @@
 {
   "name": "gpxed-app",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "GPXed as an app (Capacitor): web/ from the repo root with native open/save",
   "scripts": {

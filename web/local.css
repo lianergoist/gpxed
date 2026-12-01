@@ -119,3 +119,10 @@
     min-width: 36px;
   }
 }
+
+/* The version under the text in About the editor. */
+.about-version {
+  margin: -8px 20px 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
