@@ -184,13 +184,10 @@ I18N.add("de", {
   "🗑 Slet waypoint": "🗑 Wegpunkt löschen",
   "Links og billeder": "Links und Bilder",
   "Waypointets <link>-felter. Links til billeder på nettet vises som miniaturer. Træk i ⠿ for at ændre rækkefølgen.": "Die <link>-Felder des Wegpunkts. Links zu Bildern im Netz werden als Vorschaubilder angezeigt. Ziehe an ⠿, um die Reihenfolge zu ändern.",
-  "🔗 Tilføj link": "🔗 Link hinzufügen",
   "Træk for at ændre rækkefølge": "Ziehen, um die Reihenfolge zu ändern",
   "Tekst til linket": "Text zum Link",
   "Fjern link": "Link entfernen",
   "Link": "Link",
-  "Adresse (URL) på linket, fx et billede på nettet:": "Adresse (URL) des Links, z. B. ein Bild im Netz:",
-  "Linket skal begynde med https:// eller http://.": "Der Link muss mit https:// oder http:// beginnen.",
 
   // Metadata
   "Titlen skrives i filens <metadata> og som navn på det første spor eller den første rute. Beskrivelsen skrives i <metadata>. Du kan fortryde, og intet gemmes, før du trykker Gem.": "Der Titel wird in die <metadata> der Datei und als Name des ersten Tracks bzw. der ersten Route geschrieben. Die Beschreibung wird in <metadata> geschrieben. Du kannst es rückgängig machen, und nichts wird gespeichert, bevor du auf Speichern tippst.",

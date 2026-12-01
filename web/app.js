@@ -10,7 +10,8 @@
    - Ingen login, ingen platform: Gem skriver filen på enheden.
    - "Rediger metadata" retter filens egen <metadata> (navn/beskrivelse).
    - Markering og etaper gemmes som nye filer i stedet for nye ruter.
-   - Waypoints' <link> kan redigeres, men billeder uploades ikke.
+   - Der kan ikke indsættes billeder eller nye links. Waypoints' eksisterende
+     <link> bevares, når filen gemmes, og kan ses, byttes om og fjernes.
    - Ugemte ændringer gemmes løbende som kladde i localStorage og kan
      gendannes, hvis siden lukkes ved et uheld.
    - Nye, håndtegnede punkter får IKKE noget tidsstempel.
@@ -261,7 +262,7 @@
       }
 
       if (editMode === "waypoint") {
-        // Samme lille menu som på et trackpoint (Indsæt waypoint / Indsæt billede),
+        // Samme lille menu som på et trackpoint (Indsæt waypoint),
         // bare uden "Slet punkt". Waypointet oprettes først, når dialogen gemmes.
         openFreeWaypointPopup(e.latlng);
         setStatus(t("Giv waypointet et navn. Klik et nyt sted for at sætte flere, eller vælg Rute-tilstand for at tegne videre på ruten."));
@@ -1779,7 +1780,8 @@
     const w = state.waypoints.find((x) => x.id === waypointId);
     if (!w) return;
     insertWaypointContext = { mode: "edit", waypointId };
-    el("btn-links-insert-waypoint").hidden = false;
+    // Links kan ikke tilføjes, så knappen vises kun, når der er nogen.
+    el("btn-links-insert-waypoint").hidden = !(w.links && w.links.length);
     el("insert-waypoint-dialog-title").textContent = t("Rediger waypoint");
     el("insert-waypoint-name").value = w.name || "";
     el("insert-waypoint-desc").value = w.desc || "";
@@ -1839,9 +1841,9 @@
   }
 
   // ---------- Links-dialog (waypointets <link>-felter) ----------
-  // editImagesContext: { mode: "existing", waypointId }. Billeder kan ikke
-  // uploades i den lokale udgave, men links (fx til billeder på nettet)
-  // kan tilføjes, få tekst, byttes om og fjernes.
+  // editImagesContext: { mode: "existing", waypointId }. Kun links, der
+  // allerede står i filen (fx billeder fra MitSpor eller Locus), kan få
+  // tekst, byttes om og fjernes. Nye links/billeder kan ikke indsættes.
   let editImagesContext = null;
   let editImagesRows = []; // { key, href, text, type }
   let editImagesSortable = null;
@@ -1937,22 +1939,6 @@
     el("edit-images-dialog").close();
     editImagesContext = null;
     editImagesRows = [];
-  }
-
-  // Nyt link: adressen skrives ind. Er det et billede på nettet, vises det
-  // som miniature.
-  function addLinkToDialog() {
-    const href = (window.prompt(t("Adresse (URL) på linket, fx et billede på nettet:"), "https://") || "").trim();
-    if (!href || href === "https://") return;
-    if (!/^(https?:\/\/|mailto:)/i.test(href)) {
-      const errEl = el("edit-images-errors");
-      errEl.textContent = t("Linket skal begynde med https:// eller http://.");
-      errEl.hidden = false;
-      return;
-    }
-    el("edit-images-errors").hidden = true;
-    editImagesRows.push({ key: "new-" + nextId(), href, text: "", type: "" });
-    renderEditImagesRows();
   }
 
   function saveEditImagesDialog() {
@@ -2668,12 +2654,11 @@
       });
     }
 
-    // ---- Billed-dialog (indsæt/rediger billeder på et waypoint) ----
+    // ---- Links-dialog (rediger et waypoints eksisterende links) ----
     const editImagesDialog = el("edit-images-dialog");
     if (editImagesDialog) {
       el("edit-images-dialog-close").addEventListener("click", () => editImagesDialog.close());
       el("btn-save-edit-images").addEventListener("click", saveEditImagesDialog);
-      el("btn-add-link").addEventListener("click", addLinkToDialog);
       const deleteImagesWaypointBtn = el("btn-delete-edit-images-waypoint");
       if (deleteImagesWaypointBtn) deleteImagesWaypointBtn.addEventListener("click", deleteWaypointFromImagesDialog);
       editImagesDialog.addEventListener("click", (e) => {

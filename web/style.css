@@ -927,101 +927,11 @@ html {
 }
 
 /* ------------------------------ */
-/* Billed-dialog (sortérbar liste med thumbnails + kommentarer) */
+/* Links-dialog (sortérbar liste med thumbnails + kommentarer) */
 /* ------------------------------ */
 .images-dialog-hint {
   margin: 0;
   font-size: 12px;
-  color: var(--text-muted);
-}
-
-.images-dialog-add-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.image-picker-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-  align-content: start;
-  flex-shrink: 0;
-  gap: 8px;
-  max-height: 55vh;
-  overflow-y: auto;
-  padding: 4px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-/* Rullebjælken skal altid kunne ses: telefoner, appen og macOS skjuler den
-   ellers, indtil man ruller, så man ikke kan se, at der er flere billeder.
-   En stylet ::-webkit-scrollbar vises altid i Chrome, Safari og WebView. */
-.image-picker-grid::-webkit-scrollbar {
-  width: 10px;
-}
-.image-picker-grid::-webkit-scrollbar-track {
-  background: var(--surface-2);
-  border-radius: 5px;
-}
-.image-picker-grid::-webkit-scrollbar-thumb {
-  background: var(--scroll-thumb);
-  border-radius: 5px;
-  border: 2px solid var(--surface-2);
-}
-/* Firefox kender ikke ::-webkit-scrollbar. */
-@supports not selector(::-webkit-scrollbar) {
-  .image-picker-grid {
-    scrollbar-width: thin;
-    scrollbar-color: var(--scroll-thumb) var(--surface-2);
-  }
-}
-
-/* Feltet er kvadratisk og mindst 80 px højt, og billedet fylder det ud.
-   Størrelsen må ikke afhænge af billedets egen størrelse: så kan Firefox
-   klemme rækkerne sammen til tynde striber, så alt passer uden at rulle. */
-.image-picker-item {
-  position: relative;
-  cursor: pointer;
-  border: 2px solid transparent;
-  border-radius: 6px;
-  overflow: hidden;
-  line-height: 0;
-  background: var(--surface-2);
-  aspect-ratio: 1 / 1;
-  min-height: 80px;
-}
-.image-picker-item img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.image-picker-item.picked {
-  border-color: #2563eb;
-}
-.image-picker-item.picked::after {
-  content: "✓";
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #2563eb;
-  color: #ffffff;
-  font-size: 13px;
-  line-height: 20px;
-  text-align: center;
-}
-.image-picker-manage {
-  margin: 10px 0 0;
-  font-size: 13px;
-  color: var(--text-muted);
-  text-align: center;
-}
-
-.image-picker-empty {
-  font-size: 13px;
   color: var(--text-muted);
 }
 
