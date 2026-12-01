@@ -50,6 +50,7 @@
   let fileHandle = null; // File System Access-handle, når filen kan gemmes oven i sig selv
   let everSaved = false; // filen findes på enheden (åbnet derfra eller gemt mindst én gang)
   const DRAFT_KEY = "gpxed-kladde";
+  const SESSION_KEY = "gpxed-session";
   const THIN_SUGGEST_POINTS = 2000;
 
   function setRouteTitleLabel(title) {
@@ -554,6 +555,134 @@
     geometryDirty = false;
     updateSaveButtonState();
     clearDraft();
+  }
+
+  // ---------- Fanens session ----------
+  // Den åbne fil huskes i fanens sessionStorage (også uden ændringer), så
+  // den er der igen efter Opdater og ved tilbage/frem i browseren. Lukkes
+  // fanen, glemmes den (ugemte ændringer ligger stadig i kladden).
+  // Filens handle (Chrome/Edge) kan ikke stå i sessionStorage og gemmes i
+  // IndexedDB under fanens id, så Gem stadig kan skrive oven i filen.
+  const HANDLE_DB = "gpxed";
+  const HANDLE_STORE = "handles";
+
+  function tabId() {
+    try {
+      let id = sessionStorage.getItem("gpxed-tab");
+      if (!id) {
+        id = Date.now().toString(36) + Math.random().toString(36).slice(2);
+        sessionStorage.setItem("gpxed-tab", id);
+      }
+      return id;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function handleDb() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error("no indexedDB"));
+      const req = indexedDB.open(HANDLE_DB, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore(HANDLE_STORE);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  // Gemmer (eller fjerner, handle = null) fanens handle. Handles fra
+  // faner, der ikke er brugt i en uge, ryddes væk.
+  async function storeTabHandle(handle) {
+    const id = tabId();
+    if (!id) return;
+    try {
+      const db = await handleDb();
+      const tx = db.transaction(HANDLE_STORE, "readwrite");
+      const store = tx.objectStore(HANDLE_STORE);
+      if (handle) store.put({ handle, time: Date.now() }, id);
+      else store.delete(id);
+      const old = Date.now() - 7 * 24 * 3600 * 1000;
+      store.openCursor().onsuccess = (e) => {
+        const c = e.target.result;
+        if (!c) return;
+        if (c.key !== id && (!c.value || c.value.time < old)) c.delete();
+        c.continue();
+      };
+      tx.oncomplete = () => db.close();
+    } catch (e) {
+      /* ikke kritisk: Gem spørger så efter et filnavn */
+    }
+  }
+
+  async function readTabHandle() {
+    const id = tabId();
+    if (!id) return null;
+    try {
+      const db = await handleDb();
+      return await new Promise((resolve) => {
+        const req = db.transaction(HANDLE_STORE).objectStore(HANDLE_STORE).get(id);
+        req.onsuccess = () => { db.close(); resolve(req.result ? req.result.handle : null); };
+        req.onerror = () => { db.close(); resolve(null); };
+      });
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Er der intet at huske (en tom, ny rute), fjernes sessionen.
+  function saveSession() {
+    try {
+      if (!state || (!currentFilename && countPoints() === 0 && state.waypoints.length === 0 && !geometryDirty)) {
+        sessionStorage.removeItem(SESSION_KEY);
+        return;
+      }
+      const c = map ? map.getCenter() : null;
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+        name: currentFilename,
+        xml: serializeGPX(state),
+        dirty: geometryDirty,
+        everSaved,
+        // Appens handle er et almindeligt objekt ({ native, path }).
+        nativeHandle: fileHandle && fileHandle.native ? fileHandle : null,
+        view: c ? { lat: c.lat, lng: c.lng, zoom: map.getZoom() } : null
+      }));
+    } catch (e) {
+      /* for stor eller lagring utilgængelig: filen skal åbnes igen */
+    }
+  }
+
+  function readSession() {
+    try {
+      const d = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+      return d && typeof d.xml === "string" ? d : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Åbner fanens fil igen. Returnerer true, hvis det lykkedes.
+  async function restoreSession() {
+    const sess = readSession();
+    if (!sess) return false;
+    let parsed;
+    try {
+      parsed = parseGPX(sess.xml);
+    } catch (e) {
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (e2) { /* */ }
+      return false;
+    }
+    loadState(parsed, sess.name || null);
+    everSaved = !!sess.everSaved;
+    fileHandle = sess.nativeHandle || (await readTabHandle());
+    if (sess.dirty) markDirty();
+    else updateSaveButtonState();
+    if (sess.view) {
+      map.setView([sess.view.lat, sess.view.lng], sess.view.zoom, { animate: false });
+    }
+    updateTitleLabel();
+    setStatus(sess.name
+      ? t("{name} er åbnet igen", { name: sess.name })
+      : t("Ruten er åbnet igen"));
+    return true;
   }
 
   function isAnyDirty() {
@@ -2249,6 +2378,7 @@
 
     fileHandle = null;
     everSaved = false;
+    storeTabHandle(null);
     loadState(newState, null);
     render._hasFitBounds = true;
     updateTitleLabel();
@@ -2290,6 +2420,7 @@
     }
     fileHandle = file.handle || null;
     everSaved = true;
+    storeTabHandle(fileHandle && !fileHandle.native ? fileHandle : null);
     const thinned = await askThin(file.text, file.name);
     if (thinned) {
       // Udtyndingen er en almindelig, ugemt ændring: originalen ligger i
@@ -2305,6 +2436,7 @@
       setStatus(t("{name} er åbnet: {n} punkter og {w} waypoints", { name: file.name, n: fmtNum(n, 0), w: fmtNum(state.waypoints.length, 0) }));
     }
     updateTitleLabel();
+    saveSession();
   }
 
   // Spørger først, hvis der er ugemte ændringer.
@@ -2652,6 +2784,8 @@
       currentFilename = result.name;
       everSaved = true;
       markAllSaved();
+      if (result.handle && !result.handle.native) storeTabHandle(result.handle);
+      saveSession();
       updateTitleLabel();
       setStatus(result.message || {
         overwrite: t("Gemt i {name}", { name: result.name }),
@@ -2959,9 +3093,15 @@
     // Telefoner kan lukke en side i baggrunden uden varsel (og i appen
     // kommer der ingen beforeunload), så kladden gemmes med det samme, når
     // siden skjules.
+    // Fanens session gemmes også her (og ved pagehide, som kommer ved
+    // Opdater og ved tilbage/frem).
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden") saveDraft();
+      if (document.visibilityState === "hidden") {
+        saveDraft();
+        saveSession();
+      }
     });
+    window.addEventListener("pagehide", saveSession);
 
     window.addEventListener("beforeunload", (e) => {
       if (isAnyDirty()) {
@@ -3019,10 +3159,14 @@
   }
 
   // ---------- Start ----------
-  document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("DOMContentLoaded", async () => {
     initMap();
     bindUI();
     startNewRoute();
+
+    // Opdater / tilbage-frem: fanens fil åbnes igen (med evt. ugemte
+    // ændringer), og der spørges ikke om kladden.
+    if (await restoreSession()) return;
 
     // En kladde fra sidst (siden blev lukket med ugemte ændringer).
     const draft = readDraft();

@@ -80,6 +80,8 @@ I18N.add("es", {
   "Filen kunne ikke åbnes: {fejl}": "No se pudo abrir el archivo: {fejl}",
   "Kunne ikke åbne {name}: {fejl}": "No se pudo abrir {name}: {fejl}",
   "{name} er åbnet: {n} punkter og {w} waypoints": "{name} abierto: {n} puntos y {w} waypoints",
+  "{name} er åbnet igen": "{name} se ha vuelto a abrir",
+  "Ruten er åbnet igen": "La ruta se ha vuelto a abrir",
   "Filen er ikke en GPX-fil.": "El archivo no es un archivo GPX.",
   "Kunne ikke fortolke GPX-filen.": "No se pudo leer el archivo GPX.",
   "Kunne ikke fortolke GPX-filen. Se konsollen (F12) for detaljer.": "No se pudo leer el archivo GPX. Consulta la consola (F12) para más detalles.",
