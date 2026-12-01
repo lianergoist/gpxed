@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   GPX editor — local edition
+   GPXed — a GPX editor that works on local files
 
    Works directly on a GPX file on the user's own device: the file is
    opened, edited and saved again through GpxFile (file.js). Nothing is
@@ -59,7 +59,7 @@
     if (!label) return;
     label.textContent = title || t("New route (not saved yet)");
     label.title = title || "";
-    document.title = (title ? title + " – " : "") + t("GPX Editor");
+    document.title = (title ? title + " – " : "") + "GPXed";
   }
   let idCounter = 1;
 
@@ -2370,7 +2370,7 @@
     const doc = document.implementation.createDocument(ns, "gpx", null);
     const gpx = doc.documentElement;
     gpx.setAttribute("version", "1.1");
-    gpx.setAttribute("creator", "GPX-editor (rpix.dk/gpxed)");
+    gpx.setAttribute("creator", "GPXed (https://rpix.dk/gpxed)");
     return { xml: doc, ns: ns };
   }
 

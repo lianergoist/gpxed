@@ -1,4 +1,4 @@
-# Building the GPX editor app in Codemagic (https://codemagic.io).
+# Building the GPXed app in Codemagic (https://codemagic.io).
 # The app lives in mobile/ and is built from web/. Every script starts in the repo root.
 # Builds are started manually in Codemagic (no automatic triggers).
 

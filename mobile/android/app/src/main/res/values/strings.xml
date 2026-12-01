@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">GPX-editor</string>
-    <string name="title_activity_main">GPX-editor</string>
+    <string name="app_name">GPXed</string>
+    <string name="title_activity_main">GPXed</string>
     <string name="package_name">dk.rpix.gpxed</string>
     <string name="custom_url_scheme">dk.rpix.gpxed</string>
 </resources>

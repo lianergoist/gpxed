@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   I18N — languages in the GPX editor (English, Danish, German, French, Spanish).
+   I18N — languages in GPXed (English, Danish, German, French, Spanish).
 
    The English text is itself the key ("gettext" style): t("Track point moved")
    looks it up in the dictionary for the chosen language (i18n/<code>.js) and
@@ -102,7 +102,7 @@ window.I18N = (function () {
       const d = dicts[lang];
       el.innerHTML = (lang !== "en" && d && d[key]) || el.dataset.i18nOrig;
     });
-    document.title = t("GPX Editor");
+    document.title = "GPXed";
     const desc = document.querySelector('meta[name="description"]');
     if (desc) {
       if (!desc.dataset.i18nOrig) desc.dataset.i18nOrig = desc.content;

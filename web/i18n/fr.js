@@ -1,6 +1,5 @@
 /* French. The key is the English text (see i18n.js). */
 I18N.add("fr", {
-  "GPX Editor": "Éditeur GPX",
   "Open a GPX file from your device, edit it on the map and save it again. The file never leaves your device.": "Ouvrez un fichier GPX depuis votre appareil, modifiez-le sur la carte et enregistrez-le. Le fichier ne quitte jamais votre appareil.",
   "File": "Fichier",
   "File:": "Fichier :",
@@ -227,8 +226,8 @@ I18N.add("fr", {
   "Unexpected response from the elevation API": "Réponse inattendue de l'API d'altitude",
   "Remove all elevation data from the route?": "Retirer toutes les altitudes de l'itinéraire ?",
   "Removed {n} elevation value(s). Press Save to keep it": "{n} altitude(s) retirée(s). Appuyez sur Enregistrer pour conserver",
-  "Documents/GPX-editor": "Documents/GPX-editor",
-  "Files › On My iPhone › GPX-editor": "Fichiers › Sur mon iPhone › GPX-editor",
+  "Documents/GPXed": "Documents/GPXed",
+  "Files › On My iPhone › GPXed": "Fichiers › Sur mon iPhone › GPXed",
   "The app was not allowed to save to Documents.": "L'app n'a pas été autorisée à enregistrer dans Documents.",
   "Could not write {name}. Try \"Save as …\" with a different name.": "Impossible d'écrire {name}. Essayez « Enregistrer sous… » avec un autre nom.",
   "Saved to {place}": "Enregistré dans {place}",
@@ -243,9 +242,9 @@ I18N.add("fr", {
   "choose a GPX file on your phone or in a cloud service.": "choisissez un fichier GPX sur le téléphone ou dans un service cloud.",
   "saves the file in {place}. The first time an opened file is saved, it is placed there with the same name; after that it is saved over it. To put the file somewhere else, use Share file …": "enregistre le fichier dans {place}. La première fois qu'un fichier ouvert est enregistré, il y est placé sous le même nom ; ensuite, il est remplacé. Pour mettre le fichier ailleurs, utilisez Partager le fichier…",
   "@about": `
-    <p>Un éditeur GPX qui travaille directement sur les fichiers de votre propre appareil. Vous ouvrez un fichier GPX, le modifiez sur la carte et l'enregistrez à nouveau. Le fichier reste sur votre appareil et n'est envoyé à aucun serveur.</p>
+    <p>GPXed est un éditeur GPX qui travaille directement sur les fichiers de votre propre appareil. Vous ouvrez un fichier GPX, le modifiez sur la carte et l'enregistrez à nouveau. Le fichier reste sur votre appareil et n'est envoyé à aucun serveur.</p>
     <p>La carte provient d'OpenStreetMap. Si vous utilisez « Récupérer sur Internet » pour les altitudes, les coordonnées des points sont envoyées à Open Topo Data pour obtenir les altitudes.</p>
-    <p>L'éditeur est une version de l'éditeur GPX de <a href="https://mitspor.dk" target="_blank" rel="noopener">MitSpor</a>, où vous pouvez aussi enregistrer, afficher et partager vos itinéraires.</p>`,
+    <p>GPXed est basé sur l'éditeur GPX de <a href="https://mitspor.dk" target="_blank" rel="noopener">MitSpor</a>, où vous pouvez aussi enregistrer, afficher et partager vos itinéraires.</p>`,
   "@help": `
     <h3>Ouvrir et enregistrer</h3>
     <ul>

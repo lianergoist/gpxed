@@ -41,8 +41,8 @@
   // Runs after every translation of the page (start and language change).
   function fixHelp() {
     const where = window.Capacitor.getPlatform() === "ios"
-      ? t("Files › On My iPhone › GPX-editor")
-      : t("Documents/GPX-editor");
+      ? t("Files › On My iPhone › GPXed")
+      : t("Documents/GPXed");
     const open = document.querySelector('#help-dialog [data-help="open"]');
     const save = document.querySelector('#help-dialog [data-help="save"]');
     if (open) open.innerHTML = `<strong>${t("Open")}:</strong> ${t("choose a GPX file on your phone or in a cloud service.")}`;

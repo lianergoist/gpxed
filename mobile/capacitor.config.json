@@ -1,8 +1,8 @@
 {
   "appId": "dk.rpix.gpxed",
-  "appName": "GPX-editor",
+  "appName": "GPXed",
   "webDir": "www",
-  "appendUserAgent": "GPX-editor/0.1 (+https://rpix.dk/gpxed)",
+  "appendUserAgent": "GPXed/0.1 (+https://rpix.dk/gpxed)",
   "android": {
     "allowMixedContent": false
   }

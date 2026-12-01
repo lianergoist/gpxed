@@ -33,7 +33,6 @@ for (const m of html.matchAll(/<[^>]*data-i18n-attr="([^"]+)"[^>]*>/g)) {
   for (const a of m[1].split(",")) { const v = m[0].match(new RegExp(`\\s${a}="([^"]*)"`)); if (v) keys.add(decode(v[1])); }
 }
 keys.add(decode(html.match(/<meta name="description" content="([^"]+)"/)[1]));
-keys.add("GPX Editor");
 keys.add("@help"); keys.add("@about");
 keys.delete("");
 

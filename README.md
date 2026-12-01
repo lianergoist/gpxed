@@ -1,6 +1,6 @@
-# GPX Editor
+# GPXed
 
-A GPX editor that works directly on files on your own device: open a GPX file, edit it on the map and save it again. No login and no server — the file never leaves the device.
+GPXed is a GPX editor that works directly on files on your own device: open a GPX file, edit it on the map and save it again. No login and no server — the file never leaves the device.
 
 Try it: https://rpix.dk/gpxed/web/
 
@@ -61,7 +61,7 @@ The Android vectors in `mobile/android/app/src/main/res/drawable/` (`ic_launcher
 
 ## Background
 
-The editor started as a copy of the GPX editor in [MitSpor](https://mitspor.dk), a Danish platform for saving and sharing routes, adapted to work on local files: Open/New/Save instead of the platform's routes and groups, selections and stages are saved as new files, and there is no image upload. `style.css`, `assets/gpx-tools.js` and `assets/gpx-field-labels.js` are still shared with MitSpor.
+GPXed started as a copy of the GPX editor in [MitSpor](https://mitspor.dk), a Danish platform for saving and sharing routes, adapted to work on local files: Open/New/Save instead of the platform's routes and groups, selections and stages are saved as new files, and there is no image upload. `style.css`, `assets/gpx-tools.js` and `assets/gpx-field-labels.js` are still shared with MitSpor.
 
 ## Ideas
 

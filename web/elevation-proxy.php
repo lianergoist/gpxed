@@ -37,7 +37,7 @@ if ($port !== null && $port !== false) {
     $fromHost .= ':' . $port;
 }
 if ($host === '' || $fromHost !== $host) {
-    fail(403, 'Only for use from the GPX editor.');
+    fail(403, 'Only for use from GPXed.');
 }
 
 $locations = (string) ($_GET['locations'] ?? '');
@@ -79,7 +79,7 @@ $context = stream_context_create([
     'http' => [
         'method' => 'GET',
         'timeout' => 15,
-        'header' => "User-Agent: GPX-editor/1.0\r\n",
+        'header' => "User-Agent: GPXed/1.0 (+https://rpix.dk/gpxed)\r\n",
         'ignore_errors' => true,
     ],
 ]);

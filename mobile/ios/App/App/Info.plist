@@ -6,7 +6,7 @@
 	<string>$(CAPACITOR_DEBUG)</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
-	<!-- The app's Documents folder is shown in Files (On My iPhone › GPX-editor),
+	<!-- The app's Documents folder is shown in Files (On My iPhone › GPXed),
 	     so saved GPX files can be found and used by other apps. -->
 	<key>UIFileSharingEnabled</key>
 	<true/>
@@ -23,7 +23,7 @@
 		<string>es</string>
 	</array>
 	<key>CFBundleDisplayName</key>
-        <string>GPX-editor</string>
+        <string>GPXed</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

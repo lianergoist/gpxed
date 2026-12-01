@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   Settings for the GPX editor. Change them here, not in app.js.
+   Settings for GPXed. Change them here, not in app.js.
 
    In the app, mobile/www-app/config-app.js is applied on top of this file.
 

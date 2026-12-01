@@ -4,8 +4,8 @@
 
    - Open: the system file picker (@capawesome/capacitor-file-picker).
    - Save: the file is written to the app's folder under Documents:
-       Android: Documents/GPX-editor/<name>.gpx (the phone's shared folder)
-       iOS:     Files › On My iPhone › GPX-editor › <name>.gpx
+       Android: Documents/GPXed/<name>.gpx (the phone's shared folder)
+       iOS:     Files › On My iPhone › GPXed › <name>.gpx
      The chosen file cannot be saved over itself (the file picker only gives
      a copy), so the first Save of an opened file creates a file with the same name
      in the app's folder. After that it is saved over that one.
@@ -22,9 +22,9 @@
 
   const isIOS = window.Capacitor.getPlatform() === "ios";
   const DIR = "DOCUMENTS";
-  const FOLDER = isIOS ? "" : "GPX-editor/";
+  const FOLDER = isIOS ? "" : "GPXed/";
   const t = (text, params) => window.I18N.t(text, params);
-  const where = () => (isIOS ? t("Files › On My iPhone › GPX-editor") : t("Documents/GPX-editor"));
+  const where = () => (isIOS ? t("Files › On My iPhone › GPXed") : t("Documents/GPXed"));
 
   function isCancel(e) {
     return /cancel/i.test(String((e && (e.message || e.code)) || e));

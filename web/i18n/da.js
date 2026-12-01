@@ -1,6 +1,5 @@
 /* Danish. The key is the English text (see i18n.js). */
 I18N.add("da", {
-  "GPX Editor": "GPX-editor",
   "Open a GPX file from your device, edit it on the map and save it again. The file never leaves your device.": "Åbn en GPX-fil fra din enhed, redigér den på kortet, og gem den igen. Filen forlader ikke din enhed.",
   "File": "Fil",
   "File:": "Fil:",
@@ -227,8 +226,8 @@ I18N.add("da", {
   "Unexpected response from the elevation API": "Uventet svar fra højdedata-API'et",
   "Remove all elevation data from the route?": "Fjern al højdedata fra ruten?",
   "Removed {n} elevation value(s). Press Save to keep it": "Fjernede {n} højdeværdi(er). Tryk Gem for at beholde det",
-  "Documents/GPX-editor": "Dokumenter/GPX-editor",
-  "Files › On My iPhone › GPX-editor": "Filer › På min iPhone › GPX-editor",
+  "Documents/GPXed": "Dokumenter/GPXed",
+  "Files › On My iPhone › GPXed": "Filer › På min iPhone › GPXed",
   "The app was not allowed to save to Documents.": "Appen fik ikke lov til at gemme i Dokumenter.",
   "Could not write {name}. Try \"Save as …\" with a different name.": "Kunne ikke skrive {name}. Prøv \"Gem som …\" med et andet navn.",
   "Saved to {place}": "Gemt i {place}",
@@ -243,9 +242,9 @@ I18N.add("da", {
   "choose a GPX file on your phone or in a cloud service.": "vælg en GPX-fil på telefonen eller i en skytjeneste.",
   "saves the file in {place}. The first time an opened file is saved, it is placed there with the same name; after that it is saved over it. To put the file somewhere else, use Share file …": "gemmer filen i {place}. Første gang en åbnet fil gemmes, lægges den dér med samme navn; derefter gemmes der oven i den. Vil du have filen et andet sted hen, så brug Del filen …",
   "@about": `
-    <p>En GPX-editor, der arbejder direkte på filer på din egen enhed. Du åbner en GPX-fil, redigerer den på kortet og gemmer den igen. Filen bliver på din enhed og sendes ikke til nogen server.</p>
+    <p>GPXed er en GPX-editor, der arbejder direkte på filer på din egen enhed. Du åbner en GPX-fil, redigerer den på kortet og gemmer den igen. Filen bliver på din enhed og sendes ikke til nogen server.</p>
     <p>Kortet hentes fra OpenStreetMap. Bruger du "Hent fra internettet" under højdedata, sendes punkternes koordinater til Open Topo Data for at slå højderne op.</p>
-    <p>Editoren er en udgave af GPX-editoren fra <a href="https://mitspor.dk" target="_blank" rel="noopener">MitSpor</a>, hvor du også kan gemme, vise og dele dine ruter.</p>`,
+    <p>GPXed bygger på GPX-editoren fra <a href="https://mitspor.dk" target="_blank" rel="noopener">MitSpor</a>, hvor du også kan gemme, vise og dele dine ruter.</p>`,
   "@help": `
     <h3>Åbn og gem</h3>
     <ul>

@@ -2,7 +2,7 @@
   "name": "gpxed-app",
   "version": "0.1.0",
   "private": true,
-  "description": "The GPX editor as an app (Capacitor): web/ from the repo root with native open/save",
+  "description": "GPXed as an app (Capacitor): web/ from the repo root with native open/save",
   "scripts": {
     "web": "node scripts/copy-web.mjs",
     "sync": "npm run web && cap sync",

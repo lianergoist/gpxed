@@ -1,6 +1,5 @@
 /* German. The key is the English text (see i18n.js). */
 I18N.add("de", {
-  "GPX Editor": "GPX-Editor",
   "Open a GPX file from your device, edit it on the map and save it again. The file never leaves your device.": "Öffne eine GPX-Datei von deinem Gerät, bearbeite sie auf der Karte und speichere sie wieder. Die Datei verlässt dein Gerät nicht.",
   "File": "Datei",
   "File:": "Datei:",
@@ -227,8 +226,8 @@ I18N.add("de", {
   "Unexpected response from the elevation API": "Unerwartete Antwort der Höhen-API",
   "Remove all elevation data from the route?": "Alle Höhendaten aus der Route entfernen?",
   "Removed {n} elevation value(s). Press Save to keep it": "{n} Höhenwert(e) entfernt. Tippe auf Speichern, um es zu behalten",
-  "Documents/GPX-editor": "Documents/GPX-editor",
-  "Files › On My iPhone › GPX-editor": "Dateien › Auf meinem iPhone › GPX-editor",
+  "Documents/GPXed": "Documents/GPXed",
+  "Files › On My iPhone › GPXed": "Dateien › Auf meinem iPhone › GPXed",
   "The app was not allowed to save to Documents.": "Die App durfte nicht in Documents speichern.",
   "Could not write {name}. Try \"Save as …\" with a different name.": "{name} konnte nicht geschrieben werden. Versuche „Speichern unter …“ mit einem anderen Namen.",
   "Saved to {place}": "Gespeichert in {place}",
@@ -243,9 +242,9 @@ I18N.add("de", {
   "choose a GPX file on your phone or in a cloud service.": "wähle eine GPX-Datei auf dem Telefon oder in einem Cloud-Dienst.",
   "saves the file in {place}. The first time an opened file is saved, it is placed there with the same name; after that it is saved over it. To put the file somewhere else, use Share file …": "speichert die Datei in {place}. Beim ersten Speichern einer geöffneten Datei wird sie dort mit demselben Namen abgelegt; danach wird sie überschrieben. Soll die Datei woandershin, verwende Datei teilen …",
   "@about": `
-    <p>Ein GPX-Editor, der direkt mit Dateien auf deinem eigenen Gerät arbeitet. Du öffnest eine GPX-Datei, bearbeitest sie auf der Karte und speicherst sie wieder. Die Datei bleibt auf deinem Gerät und wird an keinen Server gesendet.</p>
+    <p>GPXed ist ein GPX-Editor, der direkt mit Dateien auf deinem eigenen Gerät arbeitet. Du öffnest eine GPX-Datei, bearbeitest sie auf der Karte und speicherst sie wieder. Die Datei bleibt auf deinem Gerät und wird an keinen Server gesendet.</p>
     <p>Die Karte wird von OpenStreetMap geladen. Wenn du bei den Höhendaten „Aus dem Internet laden“ verwendest, werden die Koordinaten der Punkte an Open Topo Data gesendet, um die Höhen nachzuschlagen.</p>
-    <p>Der Editor ist eine Version des GPX-Editors von <a href="https://mitspor.dk" target="_blank" rel="noopener">MitSpor</a>, wo du deine Routen auch speichern, anzeigen und teilen kannst.</p>`,
+    <p>GPXed basiert auf dem GPX-Editor von <a href="https://mitspor.dk" target="_blank" rel="noopener">MitSpor</a>, wo du deine Routen auch speichern, anzeigen und teilen kannst.</p>`,
   "@help": `
     <h3>Öffnen und speichern</h3>
     <ul>
