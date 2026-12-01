@@ -91,3 +91,31 @@
   .lang-picker { padding: 0 7px; }
   .lang-picker .tb-icon { display: none; }
 }
+
+/* The selection and split bars: on narrow screens and in languages with long
+   button texts (e.g. French) the buttons wrap onto more lines instead of
+   running off the screen. The bar takes the width of its content, at most the
+   screen's width (otherwise left: 50% only leaves it half the screen). */
+.selection-bar {
+  width: max-content;
+}
+.selection-buttons {
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
+  min-width: 0;
+}
+.selection-buttons button {
+  white-space: normal;
+}
+@media (max-width: 480px) {
+  .selection-bar {
+    padding: 8px;
+  }
+  .selection-buttons button {
+    padding: 6px 9px;
+  }
+  .selection-buttons .selection-clear {
+    min-width: 36px;
+  }
+}
