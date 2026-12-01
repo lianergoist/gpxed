@@ -73,7 +73,10 @@ workflows:
       node: 22
       xcode: 26.6
       groups:
-        # CERTIFICATE_PRIVATE_KEY: the private key for the Apple Distribution certificate
+        # CERTIFICATE_PRIVATE_KEY: the private key for the Apple Distribution certificate.
+        # The group must exist in THIS app's settings in Codemagic (Environment
+        # variables), or as a team group (Team settings → Global variables and
+        # secrets); MitSpor's app-level group is not visible here.
         - mitspor_ios
     scripts:
       - name: Install npm packages
@@ -117,7 +120,10 @@ workflows:
       node: 22
       xcode: 26.6
       groups:
-        # CERTIFICATE_PRIVATE_KEY: the private key for the Apple Distribution certificate
+        # CERTIFICATE_PRIVATE_KEY: the private key for the Apple Distribution certificate.
+        # The group must exist in THIS app's settings in Codemagic (Environment
+        # variables), or as a team group (Team settings → Global variables and
+        # secrets); MitSpor's app-level group is not visible here.
         - mitspor_ios
     scripts:
       - name: Install npm packages
