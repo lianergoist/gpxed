@@ -4,7 +4,7 @@ Bundle id: `dk.rpix.gpxed`. iPhone and iPad, iOS 15 or later. What App Store Con
 
 ## Building and uploading
 
-- Codemagic workflow `ios-appstore` (in `codemagic.yaml`) builds the app with an App Store profile and uploads it to App Store Connect. It uses the App Store Connect API key in the Codemagic integration `mitspor` and the distribution certificate's key in the group `mitspor_ios` (the same Apple developer account as MitSpor).
+- Codemagic workflow `ios-appstore` (in `codemagic.yaml`) builds the app with an App Store profile and uploads it to App Store Connect. It uses the App Store Connect API key in the Codemagic integration `mitspor` and the private key for GPXed's own Apple Distribution certificate as `CERTIFICATE_PRIVATE_KEY` in the group `gpxed_ios` (GPXed's Environment variables in Codemagic). The Apple developer account is the same as MitSpor's.
 - The build number (`CFBundleVersion`) is 1000 + the workflow's build number. The version (`MARKETING_VERSION`) is set in the Xcode project.
 - `Info.plist` has `ITSAppUsesNonExemptEncryption = false` (only HTTPS), so there are no export compliance questions per build.
 - An uploaded build shows up under TestFlight after Apple has processed it (usually 10–30 minutes). It is not submitted for review automatically.

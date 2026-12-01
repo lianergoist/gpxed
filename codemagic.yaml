@@ -73,11 +73,11 @@ workflows:
       node: 22
       xcode: 26.6
       groups:
-        # CERTIFICATE_PRIVATE_KEY: the private key for the Apple Distribution certificate.
-        # The group must exist in THIS app's settings in Codemagic (Environment
-        # variables), or as a team group (Team settings → Global variables and
-        # secrets); MitSpor's app-level group is not visible here.
-        - mitspor_ios
+        # CERTIFICATE_PRIVATE_KEY: the private key for GPXed's Apple Distribution
+        # certificate, in this app's settings in Codemagic (Environment variables,
+        # group gpxed_ios, Secure). fetch-signing-files --create makes the
+        # certificate for the key if Apple does not have it yet.
+        - gpxed_ios
     scripts:
       - name: Install npm packages
         script: |
@@ -120,11 +120,11 @@ workflows:
       node: 22
       xcode: 26.6
       groups:
-        # CERTIFICATE_PRIVATE_KEY: the private key for the Apple Distribution certificate.
-        # The group must exist in THIS app's settings in Codemagic (Environment
-        # variables), or as a team group (Team settings → Global variables and
-        # secrets); MitSpor's app-level group is not visible here.
-        - mitspor_ios
+        # CERTIFICATE_PRIVATE_KEY: the private key for GPXed's Apple Distribution
+        # certificate, in this app's settings in Codemagic (Environment variables,
+        # group gpxed_ios, Secure). fetch-signing-files --create makes the
+        # certificate for the key if Apple does not have it yet.
+        - gpxed_ios
     scripts:
       - name: Install npm packages
         script: |
