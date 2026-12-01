@@ -4,41 +4,42 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- The graphic (viewBox 0 0 180 180, as web/img/favicon.svg) is centred on
-         its own middle (87.5, 94) and scaled so the ends of the track stay
-         inside the 66 dp safe circle that launchers never crop. -->
+    <!-- The graphic from web/img/favicon.svg (viewBox 0 0 180 180), with a thicker
+         line, bigger dots and a bigger pointer so it reads at launcher size.
+         It is centred on its own middle (87.5, 94) and scaled so the ends of the
+         track stay inside the 66 dp safe circle that launchers never crop. -->
     <group
-        android:translateX="24.25"
-        android:translateY="22.04"
-        android:scaleX="0.34"
-        android:scaleY="0.34">
+        android:translateX="24.34"
+        android:translateY="22.13"
+        android:scaleX="0.339"
+        android:scaleY="0.339">
         <path
             android:pathData="M25,150L70,100L120,82L150,38"
             android:strokeColor="#000000"
-            android:strokeWidth="6"
+            android:strokeWidth="10"
             android:strokeLineCap="round"
             android:strokeLineJoin="round" />
         <path
             android:fillColor="#000000"
-            android:pathData="M15,150a10,10 0 1,0 20,0a10,10 0 1,0 -20,0z" />
+            android:pathData="M13,150a12,12 0 1,0 24,0a12,12 0 1,0 -24,0z" />
         <path
             android:fillColor="#000000"
-            android:pathData="M60,100a10,10 0 1,0 20,0a10,10 0 1,0 -20,0z" />
+            android:pathData="M58,100a12,12 0 1,0 24,0a12,12 0 1,0 -24,0z" />
         <path
             android:fillColor="#000000"
-            android:pathData="M140,38a10,10 0 1,0 20,0a10,10 0 1,0 -20,0z" />
+            android:pathData="M138,38a12,12 0 1,0 24,0a12,12 0 1,0 -24,0z" />
         <path
             android:fillColor="#000000"
-            android:pathData="M108,82a12,12 0 1,0 24,0a12,12 0 1,0 -24,0z" />
+            android:pathData="M105,82a15,15 0 1,0 30,0a15,15 0 1,0 -30,0z" />
         <group
             android:translateX="122"
             android:translateY="84"
-            android:scaleX="1.3"
-            android:scaleY="1.3">
+            android:scaleX="1.9"
+            android:scaleY="1.9">
             <path
                 android:fillColor="#000000"
                 android:strokeColor="#000000"
-                android:strokeWidth="2"
+                android:strokeWidth="1.5"
                 android:strokeLineJoin="round"
                 android:pathData="M0,0L0,26L7,20L12,31L17,29L12,18L21,18Z" />
         </group>
