@@ -1,3 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#0e3a5b"/><g transform="translate(512 512) scale(0.88) translate(-515 -451)"><path d="M340 735 C590 765 700 705 700 615 C700 515 330 540 330 430 C330 350 430 320 565 330" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="340" cy="735" r="60" fill="#e53935" stroke="#fff" stroke-width="20"/>
-<g transform="translate(600 345) scale(1.1)"><path d="M0 0 C-28 -46 -78 -86 -78 -136 A78 78 0 1 1 78 -136 C78 -86 28 -46 0 0Z" fill="#43a047" stroke="#fff" stroke-width="18" stroke-linejoin="round"/><circle cx="0" cy="-138" r="30" fill="#fff"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="512" height="512">
+  <rect width="180" height="180" rx="40" fill="#1E4F7A"/>
+  <polyline points="25,150 70,100 120,82 150,38" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="25" cy="150" r="10" fill="#FFFFFF" stroke="#1E4F7A" stroke-width="3"/>
+  <circle cx="70" cy="100" r="10" fill="#FFFFFF" stroke="#1E4F7A" stroke-width="3"/>
+  <circle cx="150" cy="38" r="10" fill="#FFFFFF" stroke="#1E4F7A" stroke-width="3"/>
+  <circle cx="120" cy="82" r="12" fill="#F2790F" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M0 0 L0 26 L7 20 L12 31 L17 29 L12 18 L21 18 Z" transform="translate(122 84) scale(1.3)" fill="#FFFFFF" stroke="#1F2A37" stroke-width="2" stroke-linejoin="round"/>
+</svg>
