@@ -1,0 +1,1 @@
+track,ruta,editor,gps,senderismo,ciclismo,waypoint,altitud,mapa,etapas,dividir,osm,correr,montaña

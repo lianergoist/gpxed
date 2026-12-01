@@ -1,0 +1,1 @@
+spor,rute,editor,gps,vandring,cykling,waypoint,højde,kort,etaper,løb,kajak,tur,friluft,osm,punkter

@@ -1,0 +1,1 @@
+Abre un archivo GPX, corrígelo en el mapa y vuelve a guardarlo. Mueve puntos, divide en etapas y limpia los datos. Sin cuenta ni anuncios: el archivo se queda contigo.

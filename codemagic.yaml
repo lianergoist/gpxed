@@ -102,3 +102,52 @@ workflows:
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
+
+  ios-appstore:
+    name: iOS App Store (upload to App Store Connect / TestFlight)
+    # Requires the app "GPXed" with bundle id dk.rpix.gpxed in App Store Connect.
+    # The build is uploaded to App Store Connect and shows up in TestFlight
+    # (internal testers) once Apple has processed it. It is not submitted for
+    # review; that is done by hand in App Store Connect.
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    integrations:
+      app_store_connect: mitspor
+    environment:
+      node: 22
+      xcode: 26.6
+      groups:
+        # CERTIFICATE_PRIVATE_KEY: the private key for the Apple Distribution certificate
+        - mitspor_ios
+    scripts:
+      - name: Install npm packages
+        script: |
+          cd mobile
+          npm ci
+      - name: Build www/ and copy it into the iOS project
+        script: |
+          cd mobile
+          npm run web
+          npx cap sync ios
+      - name: Fetch certificate and profile from Apple
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files dk.rpix.gpxed --type IOS_APP_STORE --strict-match-identifier --create
+          keychain add-certificates
+      - name: Use the signing profile in the Xcode project
+        script: xcode-project use-profiles
+      - name: Set build number
+        script: |
+          # Must grow for every upload; this workflow's own counter, from 1001.
+          cd mobile/ios/App
+          agvtool new-version -all "$((1000 + BUILD_NUMBER))"
+      - name: Build IPA
+        script: |
+          xcode-project build-ipa --project mobile/ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false

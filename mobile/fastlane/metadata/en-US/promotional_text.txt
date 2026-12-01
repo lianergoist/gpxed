@@ -1,0 +1,1 @@
+Open a GPX file, fix it on the map and save it again. Move points, split into stages, clean up data fields. No account, no ads – the file stays on your device.

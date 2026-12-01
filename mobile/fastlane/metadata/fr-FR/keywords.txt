@@ -1,0 +1,1 @@
+trace,itinéraire,éditeur,gps,randonnée,vélo,waypoint,altitude,carte,étapes,osm,course,rando

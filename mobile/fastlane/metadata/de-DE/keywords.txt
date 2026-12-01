@@ -1,0 +1,1 @@
+track,route,editor,gps,wandern,radfahren,wegpunkt,höhe,karte,etappen,teilen,osm,laufen,outdoor
