@@ -244,7 +244,8 @@ I18N.add("de", {
   "@about": `
     <p>GPXed ist ein GPX-Editor, der direkt mit Dateien auf deinem eigenen Gerät arbeitet. Du öffnest eine GPX-Datei, bearbeitest sie auf der Karte und speicherst sie wieder. Die Datei bleibt auf deinem Gerät und wird an keinen Server gesendet.</p>
     <p>Die Karte wird von OpenStreetMap geladen. Wenn du bei den Höhendaten „Aus dem Internet laden“ verwendest, werden die Koordinaten der Punkte an Open Topo Data gesendet, um die Höhen nachzuschlagen.</p>
-    <p>GPXed basiert auf dem GPX-Editor von <a href="https://mitspor.dk" target="_blank" rel="noopener">MitSpor</a>, wo du deine Routen auch speichern, anzeigen und teilen kannst.</p>`,
+    <p>GPXed basiert auf dem GPX-Editor von <a href="https://mitspor.dk" target="_blank" rel="noopener">MitSpor</a>, wo du deine Routen auch speichern, anzeigen und teilen kannst.</p>
+    <p><a href="https://gpxed.rpix.dk/privacy.html" target="_blank" rel="noopener">Datenschutzerklärung</a></p>`,
   "@help": `
     <h3>Öffnen und speichern</h3>
     <ul>

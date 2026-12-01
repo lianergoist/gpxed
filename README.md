@@ -20,6 +20,7 @@ Available as a web page and as an Android/iOS app (Capacitor, see [`mobile/`](mo
 
 - `web/`: the editor itself, plain HTML/JS/CSS without a build step. The app in `mobile/` is built from this folder.
   - `index.html`: the page.
+  - `privacy.html`: the privacy policy (web and app), https://gpxed.rpix.dk/privacy.html.
   - `app.js`: the editor.
   - `file.js`: `GpxFile`, all opening and saving of files. The app has its own version (`mobile/www-app/file-app.js`).
   - `config.js`: map tiles and the address for elevation lookups.

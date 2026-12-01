@@ -1,0 +1,27 @@
+GPXed est un éditeur GPX simple pour votre téléphone. Ouvrez un fichier GPX, corrigez-le sur la carte et enregistrez-le à nouveau. Pas de compte, pas de connexion, et le fichier ne quitte jamais votre téléphone.
+
+<b>Modifier l'itinéraire</b>
+• Ouvrez des fichiers GPX avec traces et itinéraires depuis le téléphone ou un service cloud
+• Déplacez, insérez et supprimez des points en touchant et en faisant glisser sur la carte
+• Dessinez un nouvel itinéraire en touchant la carte
+• Ajoutez, modifiez et déplacez des points d'intérêt (waypoints)
+• Annuler et rétablir, et un brouillon des modifications non enregistrées est conservé
+
+<b>Sélectionner, découper et fusionner</b>
+• Sélectionnez une portion pour voir sa distance, son temps, sa vitesse, son altitude et la fréquence cardiaque
+• Supprimez la portion ou enregistrez-la dans un nouveau fichier
+• Découpez un itinéraire en étapes et enregistrez chaque étape dans son propre fichier
+• Les fichiers à plusieurs traces sont affichés avec une couleur par étape, et les étapes peuvent être fusionnées à nouveau
+
+<b>Nettoyer le fichier</b>
+• Supprimez des champs de données comme la fréquence cardiaque, la cadence, le temps ou l'altitude
+• Récupérez les altitudes sur Internet ou supprimez-les
+• Allégez les points (Douglas-Peucker) dans les fichiers qui en ont beaucoup
+• Tout le reste du fichier – extensions, espaces de noms et liens – reste inchangé
+
+<b>Privé dès la conception</b>
+GPXed ne collecte aucune donnée. Pas de publicité, pas de pistage. La carte provient d'OpenStreetMap, et les tuiles déjà vues sont mises en cache pour s'afficher hors ligne. Ce n'est que si vous choisissez de récupérer les altitudes que les coordonnées des points sont envoyées à Open Topo Data.
+
+L'application est disponible en français, anglais, danois, allemand et espagnol. GPXed est open source (MIT) et fonctionne aussi dans le navigateur sur gpxed.rpix.dk.
+
+Données cartographiques © contributeurs OpenStreetMap.

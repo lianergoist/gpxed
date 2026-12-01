@@ -244,7 +244,8 @@ I18N.add("da", {
   "@about": `
     <p>GPXed er en GPX-editor, der arbejder direkte på filer på din egen enhed. Du åbner en GPX-fil, redigerer den på kortet og gemmer den igen. Filen bliver på din enhed og sendes ikke til nogen server.</p>
     <p>Kortet hentes fra OpenStreetMap. Bruger du "Hent fra internettet" under højdedata, sendes punkternes koordinater til Open Topo Data for at slå højderne op.</p>
-    <p>GPXed bygger på GPX-editoren fra <a href="https://mitspor.dk" target="_blank" rel="noopener">MitSpor</a>, hvor du også kan gemme, vise og dele dine ruter.</p>`,
+    <p>GPXed bygger på GPX-editoren fra <a href="https://mitspor.dk" target="_blank" rel="noopener">MitSpor</a>, hvor du også kan gemme, vise og dele dine ruter.</p>
+    <p><a href="https://gpxed.rpix.dk/privacy.html" target="_blank" rel="noopener">Privatlivspolitik</a></p>`,
   "@help": `
     <h3>Åbn og gem</h3>
     <ul>

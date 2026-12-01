@@ -1,0 +1,27 @@
+GPXed er en enkel GPX-editor til telefonen. Åbn en GPX-fil, ret den på kortet, og gem den igen. Der er ingen konto og intet login, og filen forlader aldrig din telefon.
+
+<b>Ret ruten</b>
+• Åbn GPX-filer med spor og ruter fra telefonen eller en skytjeneste
+• Flyt, indsæt og slet punkter ved at trykke og trække på kortet
+• Tegn en ny rute ved at trykke på kortet
+• Tilføj, ret og flyt waypoints
+• Fortryd og gentag, og ugemte ændringer gemmes som kladde
+
+<b>Markér, del og saml</b>
+• Markér et stykke, og se distance, tid, fart, højde og puls
+• Slet stykket, eller gem det som en ny fil
+• Del en rute i etaper, og gem hver etape som sin egen fil
+• Filer med flere spor vises med én farve pr. etape, og etaperne kan samles igen
+
+<b>Ryd op i filen</b>
+• Slet datafelter som puls, kadence, tid eller højde
+• Hent højdedata fra nettet, eller slet dem
+• Tynd ud i punkterne (Douglas-Peucker) i filer med rigtig mange punkter
+• Alt andet i filen – udvidelser, navnerum og links – bevares uændret
+
+<b>Privat fra starten</b>
+GPXed indsamler ingen data. Der er ingen reklamer og ingen sporing. Kortet kommer fra OpenStreetMap, og de kortbrikker, du har set, gemmes, så de kan vises uden net. Kun hvis du vælger at hente højdedata, sendes punkternes koordinater til Open Topo Data.
+
+Appen er på dansk, engelsk, tysk, fransk og spansk. GPXed er open source (MIT) og virker også i browseren på gpxed.rpix.dk.
+
+Kortdata © OpenStreetMap-bidragydere.

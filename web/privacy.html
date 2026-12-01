@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPXed – Privacy policy</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<meta name="description" content="Privacy policy for GPXed, the GPX editor for the web, Android and iOS.">
+<style>
+  :root { --bg: #fff; --fg: #1f2937; --muted: #4b5563; --link: #1d4ed8; --line: #e5e7eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111827; --fg: #e5e7eb; --muted: #9ca3af; --link: #93c5fd; --line: #374151; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  h1 { font-size: 1.8rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+  p, li { color: var(--fg); }
+  .muted { color: var(--muted); }
+  a { color: var(--link); }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0; }
+  nav a { margin-right: 1rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="#en">English</a><a href="#da">Dansk</a><a href="./">GPXed</a></nav>
+
+<section id="en" lang="en">
+<h1>Privacy policy for GPXed</h1>
+<p class="muted">Applies to the GPXed app for Android and iOS and the web version at gpxed.rpix.dk. Last updated 1 December 2026.</p>
+
+<h2>In short</h2>
+<p>GPXed does not collect any personal data. There is no account and no login, and there are no ads, analytics or tracking. The GPX files you open stay on your device and are never uploaded.</p>
+
+<h2>Your files</h2>
+<p>When you open a GPX file, it is read on your device. When you save, the file is written to your device (in the app: the Documents folder; in the browser: as a download or directly over the opened file). If you use "Share file", the file goes to the app you choose, and that app's privacy policy applies.</p>
+<p>To protect against lost work, GPXed keeps a draft of unsaved changes and the open file in the app's or browser's local storage on your device. It is never sent anywhere. It is deleted when you uninstall the app or clear the browser's data for the site.</p>
+
+<h2>The map</h2>
+<p>The map tiles are loaded from OpenStreetMap's tile servers (tile.openstreetmap.org). Like any website, these servers receive your IP address and which map tiles are requested, which shows the area you are looking at. See the <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation privacy policy</a>. Tiles you have seen are cached on your device so they can be shown offline.</p>
+
+<h2>Elevation data</h2>
+<p>Only if you choose "Fetch from the internet" under elevation data, the coordinates of the route's points are sent to <a href="https://www.opentopodata.org/">Open Topo Data</a> to look up the elevations. In the app they are sent directly to Open Topo Data. In the web version they go through a small relay on gpxed.rpix.dk, which passes them on; the request, including the coordinates, appears in the web server's access log like any other request (see below). Nothing else from the file (names, times, heart rate etc.) is sent.</p>
+
+<h2>The web server</h2>
+<p>The web version is served from gpxed.rpix.dk. Like most web servers, it keeps ordinary access logs (IP address, time, the requested address and the browser's user agent) for operation and security. To limit the use of the elevation relay, it also keeps the times of your recent lookups under a one-way hash of your IP address. The logs are not used for anything else, are not shared, and are deleted automatically after 31 days.</p>
+
+<h2>Permissions</h2>
+<p>On Android 8–10 the app asks for permission to write to storage so it can save files in the Documents folder. The app does not use your location, camera, contacts or any other personal information.</p>
+
+<h2>Children</h2>
+<p>GPXed is not directed at children and collects no data from anyone.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, the new version is published on this page. GPXed is open source; questions can be asked at <a href="https://github.com/lianergoist/gpxed/issues">github.com/lianergoist/gpxed</a>.</p>
+</section>
+
+<hr>
+
+<section id="da" lang="da">
+<h1>Privatlivspolitik for GPXed</h1>
+<p class="muted">Gælder GPXed-appen til Android og iOS og webudgaven på gpxed.rpix.dk. Senest opdateret 1. december 2026.</p>
+
+<h2>Kort fortalt</h2>
+<p>GPXed indsamler ingen personoplysninger. Der er ingen konto og intet login, og der er ingen reklamer, statistik eller sporing. De GPX-filer, du åbner, bliver på din enhed og uploades aldrig.</p>
+
+<h2>Dine filer</h2>
+<p>Når du åbner en GPX-fil, læses den på din enhed. Når du gemmer, skrives filen til din enhed (i appen: mappen Dokumenter; i browseren: som en download eller direkte oven i den åbnede fil). Bruger du "Del filen", går filen til den app, du vælger, og så gælder den apps privatlivspolitik.</p>
+<p>For at du ikke mister dit arbejde, gemmer GPXed en kladde af ugemte ændringer og den åbne fil i appens eller browserens lokale lager på din enhed. Den sendes aldrig nogen steder hen. Den slettes, når du afinstallerer appen eller rydder browserens data for siden.</p>
+
+<h2>Kortet</h2>
+<p>Kortet hentes fra OpenStreetMaps kortservere (tile.openstreetmap.org). Som ved enhver hjemmeside får serverne din IP-adresse og at vide, hvilke kortbrikker der hentes, og dermed hvilket område du ser på. Se <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundations privatlivspolitik</a>. Kortbrikker, du har set, gemmes på enheden, så de kan vises uden net.</p>
+
+<h2>Højdedata</h2>
+<p>Kun hvis du vælger "Hent fra internettet" under højdedata, sendes rutens punkters koordinater til <a href="https://www.opentopodata.org/">Open Topo Data</a> for at slå højderne op. I appen sendes de direkte til Open Topo Data. I webudgaven går de gennem et lille mellemled på gpxed.rpix.dk, som sender dem videre; forespørgslen, med koordinaterne, står i webserverens adgangslog som enhver anden forespørgsel (se nedenfor). Intet andet fra filen (navne, tider, puls osv.) sendes.</p>
+
+<h2>Webserveren</h2>
+<p>Webudgaven ligger på gpxed.rpix.dk. Som de fleste webservere fører den almindelige adgangslogs (IP-adresse, tidspunkt, den hentede adresse og browserens user agent) af hensyn til drift og sikkerhed. For at begrænse brugen af mellemleddet til højdedata gemmer det også tidspunkterne for dine seneste opslag under en envejs-hash af din IP-adresse. Logsene bruges ikke til andet, deles ikke og slettes automatisk efter 31 dage.</p>
+
+<h2>Tilladelser</h2>
+<p>På Android 8–10 beder appen om lov til at skrive til lageret, så den kan gemme filer i mappen Dokumenter. Appen bruger ikke din placering, dit kamera, dine kontakter eller andre personlige oplysninger.</p>
+
+<h2>Børn</h2>
+<p>GPXed er ikke rettet mod børn og indsamler ingen data fra nogen.</p>
+
+<h2>Ændringer og kontakt</h2>
+<p>Ændres politikken, offentliggøres den nye udgave på denne side. GPXed er open source; spørgsmål kan stilles på <a href="https://github.com/lianergoist/gpxed/issues">github.com/lianergoist/gpxed</a>.</p>
+</section>
+</main>
+</body>
+</html>

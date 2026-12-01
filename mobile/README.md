@@ -44,10 +44,12 @@ cd android && ./gradlew assembleDebug
 # -> android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
+Release builds for Google Play are made in Codemagic (`android-release`); see [google-play.md](google-play.md) for signing, the store listing and the Play Console's questions.
+
 Locally, Android needs `android/local.properties` with `sdk.dir=<path to the Android SDK>` (not in git). iOS is built in Codemagic (`codemagic.yaml` in the repo root).
 
 ## Still to do
 
 - "Open with": GPX files from other apps (Android intent filter, iOS document types).
 - Testing on real phones: file picker, Save in Documents (also Android 8–10), sharing, back button.
-- The app stores: a privacy policy (files never leave the phone; coordinates are sent to Open Topo Data for elevation lookups; map tiles from OSM).
+- The App Store listing (Google Play: see google-play.md).

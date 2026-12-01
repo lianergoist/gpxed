@@ -29,6 +29,36 @@ workflows:
       # installed directly on an Android phone (not for Google Play).
       - mobile/android/app/build/outputs/apk/debug/*.apk
 
+  android-release:
+    name: Android release (AAB for Google Play)
+    # Signed with the upload key "gpxed_upload" (Team settings → Code signing
+    # identities → Android keystores). Google Play re-signs the app with its own
+    # app signing key (Play App Signing).
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      node: 22
+      java: 21
+      android_signing:
+        - gpxed_upload
+    scripts:
+      - name: Install npm packages
+        script: |
+          cd mobile
+          npm ci
+      - name: Build www/ and copy it into the Android project
+        script: |
+          cd mobile
+          npm run web
+          npx cap sync android
+      - name: Build release AAB
+        script: |
+          # versionCode = this workflow's build number (must grow for every upload to Google Play).
+          cd mobile/android
+          ./gradlew bundleRelease
+    artifacts:
+      - mobile/android/app/build/outputs/bundle/release/*.aab
+
   ios-adhoc:
     name: iOS test build (ad hoc, for Diawi)
     # Requires the app id dk.rpix.gpxed to be registered with Apple (Identifiers),

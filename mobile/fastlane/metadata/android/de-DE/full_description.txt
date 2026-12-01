@@ -1,0 +1,27 @@
+GPXed ist ein einfacher GPX-Editor für dein Handy. Öffne eine GPX-Datei, korrigiere sie auf der Karte und speichere sie wieder. Es gibt kein Konto und keine Anmeldung, und die Datei verlässt nie dein Handy.
+
+<b>Route bearbeiten</b>
+• GPX-Dateien mit Tracks und Routen vom Handy oder aus einem Cloud-Dienst öffnen
+• Trackpunkte durch Tippen und Ziehen auf der Karte verschieben, einfügen und löschen
+• Eine neue Route durch Tippen auf die Karte zeichnen
+• Wegpunkte hinzufügen, bearbeiten und verschieben
+• Rückgängig und Wiederholen, und ungespeicherte Änderungen werden als Entwurf behalten
+
+<b>Auswählen, teilen und zusammenführen</b>
+• Einen Abschnitt auswählen und Distanz, Zeit, Tempo, Höhe und Puls sehen
+• Den Abschnitt löschen oder als neue Datei speichern
+• Eine Route in Etappen teilen und jede Etappe als eigene Datei speichern
+• Dateien mit mehreren Tracks werden mit einer Farbe pro Etappe gezeigt, und die Etappen lassen sich wieder zusammenführen
+
+<b>Datei aufräumen</b>
+• Datenfelder wie Puls, Trittfrequenz, Zeit oder Höhe löschen
+• Höhendaten aus dem Internet abrufen oder löschen
+• Punkte ausdünnen (Douglas-Peucker) in Dateien mit sehr vielen Punkten
+• Alles andere in der Datei – Erweiterungen, Namensräume und Links – bleibt unverändert
+
+<b>Privat von Anfang an</b>
+GPXed sammelt keine Daten. Es gibt keine Werbung und kein Tracking. Die Karte kommt von OpenStreetMap, und Kartenkacheln, die du gesehen hast, werden zwischengespeichert, damit sie auch offline angezeigt werden. Nur wenn du Höhendaten abrufst, werden die Koordinaten der Punkte an Open Topo Data gesendet.
+
+Die App gibt es auf Deutsch, Englisch, Dänisch, Französisch und Spanisch. GPXed ist Open Source (MIT) und funktioniert auch im Browser unter gpxed.rpix.dk.
+
+Kartendaten © OpenStreetMap-Mitwirkende.
