@@ -32,6 +32,12 @@ Dansk, engelsk, tysk, fransk og spansk. Den danske tekst er selv nøglen ("gette
 - Tal og datoer formateres efter sproget.
 - Ny tekst: skriv den på dansk med `t("...")` og tilføj den i alle fire ordbøger. Kør `node tools/i18n-tjek.mjs`, der finder manglende nøgler og forkerte `{pladsholdere}`.
 
+## Ikoner og splash-skærm
+
+Kilden er `web/grafik/favicon.svg` (viewBox 0 0 180 180, med en `<rect>` som baggrund). `tools/ikoner.sh` laver alle PNG-filerne ud fra den: favicon og apple-touch-icon, Android-ikonerne til Android 7 og iOS' app-ikon og splash-billeder. Det kræver `rsvg-convert` og ImageMagick (`apt install librsvg2-bin imagemagick`).
+
+Android-vektorerne i `mobile/android/app/src/main/res/drawable/` (`ic_launcher_background/foreground/monochrome.xml`) bruges til det adaptive ikon og splash-skærmen og skal rettes i hånden, hvis ikonet ændres.
+
 ## Forskelle fra MitSpors editor
 
 - **Åbn / Ny / Gem** i stedet for tilbage-pil og Vis side. Filer kan også trækkes ind på kortet.
