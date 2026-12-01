@@ -2,7 +2,7 @@
 
 GPXed is a GPX editor that works directly on files on your own device: open a GPX file, edit it on the map and save it again. No login and no server — the file never leaves the device.
 
-Try it: https://rpix.dk/gpxed/web/
+Try it: https://gpxed.rpix.dk/
 
 Available as a web page and as an Android/iOS app (Capacitor, see [`mobile/`](mobile/README.md)). The interface is in English, Danish, German, French and Spanish.
 

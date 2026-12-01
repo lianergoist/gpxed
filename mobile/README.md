@@ -28,7 +28,7 @@ iOS and Android app with GPXed. App id: `dk.rpix.gpxed`. Capacitor 8.
 
 ## Map tiles
 
-`web/tilecache.js` caches the tiles the user sees in IndexedDB according to OSM's tile usage policy (Cache-Control is followed, expired tiles are shown for at most 7 days offline, at most 100 MB). The app identifies itself to OSM with `appendUserAgent` in `capacitor.config.json` (`GPXed/0.1 (+https://rpix.dk/gpxed)`). Offline maps (downloading an area in advance) are not allowed with OSM's tiles.
+`web/tilecache.js` caches the tiles the user sees in IndexedDB according to OSM's tile usage policy (Cache-Control is followed, expired tiles are shown for at most 7 days offline, at most 100 MB). The app identifies itself to OSM with `appendUserAgent` in `capacitor.config.json` (`GPXed/0.1 (+https://gpxed.rpix.dk)`). Offline maps (downloading an area in advance) are not allowed with OSM's tiles.
 
 ## Icons and splash screen
 

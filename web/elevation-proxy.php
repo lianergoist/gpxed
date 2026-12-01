@@ -79,7 +79,7 @@ $context = stream_context_create([
     'http' => [
         'method' => 'GET',
         'timeout' => 15,
-        'header' => "User-Agent: GPXed/1.0 (+https://rpix.dk/gpxed)\r\n",
+        'header' => "User-Agent: GPXed/1.0 (+https://gpxed.rpix.dk)\r\n",
         'ignore_errors' => true,
     ],
 ]);

@@ -2,7 +2,7 @@
   "appId": "dk.rpix.gpxed",
   "appName": "GPXed",
   "webDir": "www",
-  "appendUserAgent": "GPXed/0.1 (+https://rpix.dk/gpxed)",
+  "appendUserAgent": "GPXed/0.1 (+https://gpxed.rpix.dk)",
   "android": {
     "allowMixedContent": false
   }

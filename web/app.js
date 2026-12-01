@@ -2370,7 +2370,7 @@
     const doc = document.implementation.createDocument(ns, "gpx", null);
     const gpx = doc.documentElement;
     gpx.setAttribute("version", "1.1");
-    gpx.setAttribute("creator", "GPXed (https://rpix.dk/gpxed)");
+    gpx.setAttribute("creator", "GPXed (https://gpxed.rpix.dk)");
     return { xml: doc, ns: ns };
   }
 
