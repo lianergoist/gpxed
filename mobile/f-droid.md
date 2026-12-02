@@ -93,6 +93,9 @@ When Node is upgraded, update `NODE`, `SHA` and the URL in `sudo` (from `SHASUMS
   separate list entries. They are joined with `; ` into one script, so the `cd` still applies.
 - **Lines with spaces longer than 80 characters** are wrapped by `fdroid rewritemeta`, which can change a
   command (e.g. the two spaces `sha256sum -c` needs). Keep them short; that is why `sudo` uses `NODE` and `SHA`.
+- **Scanner and `node_modules`:** F-Droid's scanner rejects archives, e.g. the `.tar.gz` templates in
+  `@capacitor/cli/assets/`. `cap sync` needs them, so they cannot go in `rm:` (which runs before
+  `prebuild`); `scandelete:` removes them after `prebuild`, before Gradle. Check after a Capacitor upgrade.
 - **Copy the raw file** (`raw.githubusercontent.com`), never the GitHub page: the first attempt put GitHub's
   HTML into the fork and every check failed with "mapping values are not allowed here".
 - Edit the file in the fork on the branch `dk.rpix.gpxed`, so the open merge request is updated.

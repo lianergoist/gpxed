@@ -37,6 +37,8 @@ Builds:
       - cd ../..
       - npm run web
       - npx cap sync android
+    scandelete:
+      - mobile/node_modules/@capacitor/cli/assets
 
 AllowedAPKSigningKeys: fda3137b137a4405cd02e67578a8c82ed1118779a3bc687aa42862ccc0ba6100
 
