@@ -9,8 +9,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Fixed in the source, so F-Droid can build the same version from the git tag.
         // Raise it for every release (Google Play and F-Droid/GitHub alike).
-        versionCode 101
-        versionName "1.0.1"  // also in web/index.html (About) and the iOS project
+        versionCode 102
+        versionName "1.0.2"  // also in web/index.html (About) and the iOS project
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

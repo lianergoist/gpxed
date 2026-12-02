@@ -1,0 +1,1 @@
+Alle Schaltflächen der Werkzeugleiste passen jetzt auch auf schmalen Handys in eine Zeile.

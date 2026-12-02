@@ -1,0 +1,1 @@
+Alle knapper i værktøjslinjen kan nu være på én linje på smalle telefoner.

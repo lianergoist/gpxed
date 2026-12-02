@@ -1,0 +1,1 @@
+Tous les boutons de la barre d’outils tiennent désormais sur une seule ligne sur les téléphones étroits.
