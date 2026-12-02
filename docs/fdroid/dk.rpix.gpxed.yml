@@ -1,0 +1,34 @@
+Categories:
+  - Navigation
+License: MIT
+AuthorName: lianergoist
+WebSite: https://gpxed.rpix.dk
+SourceCode: https://github.com/lianergoist/gpxed
+IssueTracker: https://github.com/lianergoist/gpxed/issues
+Changelog: https://github.com/lianergoist/gpxed/releases
+
+AutoName: GPXed
+
+RepoType: git
+Repo: https://github.com/lianergoist/gpxed.git
+Binaries: https://github.com/lianergoist/gpxed/releases/download/v%v/gpxed-%v.apk
+
+Builds:
+  - versionName: '1.0'
+    versionCode: 100
+    commit: COMMIT_OF_TAG_v1.0
+    subdir: mobile/android/app
+    sudo:
+      - apt-get update
+      - apt-get install -y npm
+    init: cd ../.. && npm ci
+    gradle:
+      - yes
+    prebuild: cd ../.. && npm run web && npx cap sync android
+
+AllowedAPKSigningKeys: fda3137b137a4405cd02e67578a8c82ed1118779a3bc687aa42862ccc0ba6100
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '1.0'
+CurrentVersionCode: 100

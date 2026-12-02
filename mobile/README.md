@@ -46,6 +46,8 @@ cd android && ./gradlew assembleDebug
 
 Release builds for Google Play are made in Codemagic (`android-release`); see [google-play.md](google-play.md) for signing, the store listing and the Play Console's questions.
 
+F-Droid and the APK on GitHub releases are built locally with our own release key; see [f-droid.md](f-droid.md).
+
 Locally, Android needs `android/local.properties` with `sdk.dir=<path to the Android SDK>` (not in git). iOS is built in Codemagic (`codemagic.yaml` in the repo root): `ios-adhoc` for test phones, `ios-appstore` for App Store Connect; see [app-store.md](app-store.md).
 
 ## Still to do

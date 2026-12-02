@@ -1,0 +1,1 @@
+Première version sur F-Droid. Ouvrez un fichier GPX, modifiez l’itinéraire et les points de repère sur la carte, puis enregistrez-le. Sans compte ni pistage.

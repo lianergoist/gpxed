@@ -7,8 +7,9 @@ android {
         applicationId "dk.rpix.gpxed"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        // Codemagic's build number, so every build gets a new number
-        versionCode((System.getenv("BUILD_NUMBER") ?: "1").toInteger())
+        // Fixed in the source, so F-Droid can build the same version from the git tag.
+        // Raise it for every release (Google Play and F-Droid/GitHub alike).
+        versionCode 100
         versionName "1.0"  // also in web/index.html (About) and the iOS project
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -17,27 +18,48 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // Release builds are signed with the upload key for Google Play. In Codemagic
-    // the key comes from the "android_signing" reference in codemagic.yaml, which
-    // sets the CM_KEYSTORE_* variables. Without them the release build is unsigned.
+    // Release builds are signed with one of two keys; without either they are unsigned
+    // (that is how F-Droid builds the app before comparing it with ours):
+    //  - Google Play: the upload key. In Codemagic it comes from the "android_signing"
+    //    reference in codemagic.yaml, which sets the CM_KEYSTORE_* variables.
+    //  - GitHub/F-Droid: the app's own release key, from GPXED_KEYSTORE,
+    //    GPXED_KEYSTORE_PASSWORD, GPXED_KEY_ALIAS and GPXED_KEY_PASSWORD in
+    //    ~/.gradle/gradle.properties (see mobile/f-droid.md).
+    def cmKeystore = System.getenv("CM_KEYSTORE_PATH")
+    def ownKeystore = project.findProperty("GPXED_KEYSTORE")
     signingConfigs {
         release {
-            if (System.getenv("CM_KEYSTORE_PATH")) {
-                storeFile file(System.getenv("CM_KEYSTORE_PATH"))
+            if (cmKeystore) {
+                storeFile file(cmKeystore)
                 storePassword System.getenv("CM_KEYSTORE_PASSWORD")
                 keyAlias System.getenv("CM_KEY_ALIAS")
                 keyPassword System.getenv("CM_KEY_PASSWORD")
+            } else if (ownKeystore) {
+                storeFile file(ownKeystore)
+                storePassword project.findProperty("GPXED_KEYSTORE_PASSWORD")
+                keyAlias project.findProperty("GPXED_KEY_ALIAS")
+                keyPassword project.findProperty("GPXED_KEY_PASSWORD")
             }
         }
     }
     buildTypes {
         release {
-            if (System.getenv("CM_KEYSTORE_PATH")) {
+            if (cmKeystore || ownKeystore) {
                 signingConfig signingConfigs.release
             }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // No git commit inside the APK, so F-Droid's build from the tag is
+            // identical to ours (reproducible builds).
+            vcsInfo {
+                include false
+            }
         }
+    }
+    // No encrypted dependency list in the APK (F-Droid cannot check it).
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 }
 
@@ -60,12 +82,3 @@ dependencies {
 }
 
 apply from: 'capacitor.build.gradle'
-
-try {
-    def servicesJSON = file('google-services.json')
-    if (servicesJSON.text) {
-        apply plugin: 'com.google.gms.google-services'
-    }
-} catch(Exception e) {
-    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
-}

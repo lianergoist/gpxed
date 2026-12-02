@@ -1,0 +1,1 @@
+Første udgave på F-Droid. Åbn en GPX-fil, ret ruten og waypoints på kortet, og gem den igen. Ingen konto, ingen sporing.

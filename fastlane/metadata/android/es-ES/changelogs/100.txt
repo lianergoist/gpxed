@@ -1,0 +1,1 @@
+Primera versión en F-Droid. Abre un archivo GPX, edita la ruta y los puntos de referencia en el mapa y vuelve a guardarlo. Sin cuenta ni rastreo.

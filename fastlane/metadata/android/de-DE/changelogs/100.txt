@@ -1,0 +1,1 @@
+Erste Version auf F-Droid. GPX-Datei öffnen, Route und Wegpunkte auf der Karte bearbeiten und wieder speichern. Kein Konto, kein Tracking.

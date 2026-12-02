@@ -1,0 +1,1 @@
+First release on F-Droid. Open a GPX file, edit the route and waypoints on the map, and save it again. No account, no tracking.

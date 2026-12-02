@@ -53,7 +53,8 @@ workflows:
           npx cap sync android
       - name: Build release AAB
         script: |
-          # versionCode = this workflow's build number (must grow for every upload to Google Play).
+          # versionCode and versionName are fixed in mobile/android/app/build.gradle
+          # (raise versionCode before every upload to Google Play).
           cd mobile/android
           ./gradlew bundleRelease
     artifacts:

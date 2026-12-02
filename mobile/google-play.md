@@ -7,11 +7,12 @@ App id: `dk.rpix.gpxed`. What the Play Console asks for, and the answers.
 - Codemagic workflow `android-release` (in `codemagic.yaml`) builds a signed AAB with `./gradlew bundleRelease`.
 - It is signed with the **upload key**, which Codemagic keeps under the reference `gpxed_upload` (Team settings → codemagic.yaml settings → Code signing identities → Android keystores). `app/build.gradle` reads it from the `CM_KEYSTORE_*` variables; without them the release build is unsigned.
 - Google Play signs the app for users with its own **app signing key** (Play App Signing, the default for new apps). If the upload key is lost, it can be reset in the Play Console (Setup → App signing).
-- `versionCode` is Codemagic's build number for the workflow, so it grows with every build. `versionName` is set in `app/build.gradle`.
+- `versionCode` and `versionName` are fixed in `android/app/build.gradle`, shared with the F-Droid/GitHub build (see [f-droid.md](f-droid.md)). Raise `versionCode` before every upload; Play refuses a number it has seen before.
+- Play signs with Google's app signing key, F-Droid and GitHub with GPXed's own release key, so users cannot switch between the Play version and the F-Droid/GitHub version without uninstalling.
 
 ## Store listing
 
-- Texts per language: `fastlane/metadata/android/<locale>/` (`title.txt` max 30 characters, `short_description.txt` max 80, `full_description.txt` max 4000). The layout is fastlane's, so they can later be uploaded with `fastlane supply`.
+- Texts per language: `fastlane/metadata/android/<locale>/` in the repo root (shared with F-Droid) (`title.txt` max 30 characters, `short_description.txt` max 80, `full_description.txt` max 4000). The layout is fastlane's, so they can later be uploaded with `fastlane supply`.
 - Graphics: app icon 512×512, feature graphic 1024×500, phone screenshots 1440×2880 and tablet screenshots 2560×1440 (7" and 10"), per language. They are made from the editor with demo files outside this repo.
 - Category: **Maps & Navigation**. Tags: e.g. GPS, hiking, cycling.
 - Privacy policy: <https://gpxed.rpix.dk/privacy.html> (`web/privacy.html`, also linked under Menu → About the editor).

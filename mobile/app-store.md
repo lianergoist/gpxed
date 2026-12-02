@@ -24,7 +24,7 @@ Bundle id: `dk.rpix.gpxed`. iPhone and iPad, iOS 15 or later. What App Store Con
 
 ## Store texts
 
-Per language in `fastlane/metadata/<locale>/` (`en-US`, `da`, `de-DE`, `fr-FR`, `es-ES`), in fastlane deliver's layout:
+Per language in `fastlane/metadata/<locale>/` in the repo root (`en-US`, `da`, `de-DE`, `fr-FR`, `es-ES`), in fastlane deliver's layout:
 
 | File | Field | Limit |
 |---|---|---|
