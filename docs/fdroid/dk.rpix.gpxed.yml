@@ -16,7 +16,7 @@ Binaries: https://github.com/lianergoist/gpxed/releases/download/v%v/gpxed-%v.ap
 Builds:
   - versionName: '1.0'
     versionCode: 100
-    commit: COMMIT_OF_TAG_v1.0
+    commit: d779ebf3aaff5f908beda5ebfe46e8fa0f9f77b1
     subdir: mobile/android/app
     sudo:
       - apt-get update
