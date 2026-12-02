@@ -32,8 +32,11 @@ key is lost, F-Droid users can never get an update signed by us again.
 - No Google Play Services or Firebase (the unused `google-services` Gradle plugin was removed, F-Droid's
   scanner rejects it). All Android dependencies are free and come from Google Maven and Maven Central.
 
-F-Droid's recipe (see the metadata): install `npm`, then in `mobile/` run `npm ci`, `npm run web` and
-`npx cap sync android`, and build `mobile/android/app` with Gradle, unsigned.
+F-Droid's recipe (see the metadata): install Node 22 from nodejs.org (checked with SHA-256; Debian's Node
+20 is too old for the Capacitor CLI), then in `mobile/` run `npm ci`, `npm run web` and
+`npx cap sync android`, and build `mobile/android/app` with Gradle, unsigned. F-Droid also strips the
+`signingConfig` lines from `build.gradle` before building; that still builds the same APK.
+When Node is upgraded, update `NODE`, `SHA` and the URL in `sudo` (from `SHASUMS256.txt` on nodejs.org).
 
 ## New version
 
@@ -86,6 +89,12 @@ F-Droid's recipe (see the metadata): install `npm`, then in `mobile/` run `npm c
 - **Quotes around version numbers:** `fdroid rewritemeta` requires them when the number would otherwise be
   read as a number, and rejects them otherwise. Two parts: `versionName: '1.1'` and `CurrentVersion: '1.1'`.
   Three parts: `versionName: 1.1.1` and `CurrentVersion: 1.1.1`.
+- **No `cd dir && …`** in `init`/`prebuild` (`fdroid lint` rejects it): put `cd ../..` and each command in
+  separate list entries. They are joined with `; ` into one script, so the `cd` still applies.
+- **Lines with spaces longer than 80 characters** are wrapped by `fdroid rewritemeta`, which can change a
+  command (e.g. the two spaces `sha256sum -c` needs). Keep them short; that is why `sudo` uses `NODE` and `SHA`.
+- **Copy the raw file** (`raw.githubusercontent.com`), never the GitHub page: the first attempt put GitHub's
+  HTML into the fork and every check failed with "mapping values are not allowed here".
 - Edit the file in the fork on the branch `dk.rpix.gpxed`, so the open merge request is updated.
 - If F-Droid's build differs from ours, the build log in the fdroiddata merge request or on
   https://monitor.f-droid.org shows the difference (diffoscope). Disable that build with
