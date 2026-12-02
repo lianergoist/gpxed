@@ -39,7 +39,9 @@ Per language in `fastlane/metadata/<locale>/` (`en-US`, `da`, `de-DE`, `fr-FR`, 
 
 `copyright.txt` is the Copyright field. Add the other languages under App Information → Localizable information (Danish, German, French, Spanish (Spain)).
 
-Screenshots: iPhone 6.9" (1320×2868) and iPad 13" (2752×2064, landscape), 7 per language. They are made from the editor with demo files outside this repo. Smaller device sizes are scaled from these by Apple.
+Screenshots: iPhone 1206×2622 (6.3"; App Store Connect also takes 1179×2556 and the landscape versions of both) and iPad 13" (2752×2064, landscape), 7 per language. They are made from the editor with demo files outside this repo (`node compose.mjs iphone63` for the iPhone size). App previews (videos), if any, are 886×1920 or 1920×886.
+
+Header assets (the background of the product page and in search results): `mobile/store/header-5244x2950.png` and `mobile/store/header-3840x1646.png`, made by `node tools/store-header.mjs`. No text, since the App Store puts the name, icon and button on top; the key element (the orange point and pointer) is in the centre, so it stays in view in every orientation.
 
 ## App Privacy
 
