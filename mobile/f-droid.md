@@ -52,9 +52,9 @@ When Node is upgraded, update `NODE`, `SHA` and the URL in `sudo` (from `SHASUMS
    cd /tmp/gpxed-v1.1/mobile
    npm ci && npm run web && npx cap sync android
    cd android
-   echo "sdk.dir=/root/android-sdk" > local.properties
+   echo "sdk.dir=/opt/android-sdk" > local.properties
    ./gradlew clean :app:assembleRelease
-   BT=$(ls -d /root/android-sdk/build-tools/* | tail -1)
+   BT=$(ls -d /opt/android-sdk/build-tools/* | tail -1)
    $BT/apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk   # SHA-256 fda3137b…
    ```
 
