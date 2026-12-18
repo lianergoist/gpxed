@@ -24,7 +24,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'mobile', 'store');
 const SIZES = [[5244, 2950], [3840, 1646]];
 
-const BLUE = '#1E4F7A';
+const BLUE = '#0E3A5B';
 const BLUE_DARK = '#123552';
 const ORANGE = '#F2790F';
 const INK = '#1F2A37';

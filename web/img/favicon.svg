@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="512" height="512">
-  <rect width="180" height="180" rx="40" fill="#1E4F7A"/>
+  <rect width="180" height="180" rx="40" fill="#0E3A5B"/>
   <polyline points="25,150 70,100 120,82 150,38" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="25" cy="150" r="10" fill="#FFFFFF" stroke="#1E4F7A" stroke-width="3"/>
-  <circle cx="70" cy="100" r="10" fill="#FFFFFF" stroke="#1E4F7A" stroke-width="3"/>
-  <circle cx="150" cy="38" r="10" fill="#FFFFFF" stroke="#1E4F7A" stroke-width="3"/>
+  <circle cx="25" cy="150" r="10" fill="#FFFFFF" stroke="#0E3A5B" stroke-width="3"/>
+  <circle cx="70" cy="100" r="10" fill="#FFFFFF" stroke="#0E3A5B" stroke-width="3"/>
+  <circle cx="150" cy="38" r="10" fill="#FFFFFF" stroke="#0E3A5B" stroke-width="3"/>
   <circle cx="120" cy="82" r="12" fill="#F2790F" stroke="#FFFFFF" stroke-width="3"/>
   <path d="M0 0 L0 26 L7 20 L12 31 L17 29 L12 18 L21 18 Z" transform="translate(122 84) scale(1.3)" fill="#FFFFFF" stroke="#1F2A37" stroke-width="2" stroke-linejoin="round"/>
 </svg>

@@ -19,7 +19,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$ROOT/web/img/favicon.svg"
 RES="$ROOT/mobile/android/app/src/main/res"
 IOS="$ROOT/mobile/ios/App/App/Assets.xcassets"
-BG="#1E4F7A"
+BG="#0E3A5B"
 
 for cmd in rsvg-convert magick; do
   command -v "$cmd" >/dev/null || { echo "Missing $cmd (apt install librsvg2-bin imagemagick)" >&2; exit 1; }
@@ -63,6 +63,9 @@ for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
   png rounded "${d#*:}" "$RES/mipmap-${d%%:*}/ic_launcher.png"
   png circle "${d#*:}" "$RES/mipmap-${d%%:*}/ic_launcher_round.png"
 done
+
+echo "F-Droid:"
+png square 512 "$ROOT/fastlane/metadata/android/en-US/images/icon.png" opaque
 
 echo "iOS:"
 png square 1024 "$IOS/AppIcon.appiconset/AppIcon-512@2x.png" opaque
